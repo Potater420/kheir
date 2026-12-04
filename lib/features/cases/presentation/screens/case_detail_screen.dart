@@ -1,0 +1,255 @@
+import 'dart:async';
+
+import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+
+import '../../../../core/l10n/generated/app_localizations.dart';
+import '../../../../core/theme/app_colors.dart';
+import '../../../../core/theme/app_spacing.dart';
+import '../../../../core/utils/formatters.dart';
+import '../../../../core/utils/localized_messages.dart';
+import '../../../../core/widgets/error_view.dart';
+import '../../domain/entities/charity_case.dart';
+import '../bloc/case_detail/case_detail_cubit.dart';
+import '../case_labels.dart';
+import '../widgets/case_widgets.dart';
+
+class CaseDetailScreen extends StatelessWidget {
+  const CaseDetailScreen({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
+    final theme = Theme.of(context);
+    final scheme = theme.colorScheme;
+
+    return BlocBuilder<CaseDetailCubit, CaseDetailState>(
+      builder: (context, state) {
+        final item = state.item;
+        return Scaffold(
+          appBar: AppBar(
+            title: Text(l10n.caseDetailTitle),
+            backgroundColor: theme.scaffoldBackgroundColor,
+            surfaceTintColor: Colors.transparent,
+            scrolledUnderElevation: 0,
+          ),
+          bottomNavigationBar: item == null
+              ? null
+              : SafeArea(
+                  child: Container(
+                    color: scheme.surface,
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: AppSpacing.xl,
+                      vertical: AppSpacing.m,
+                    ),
+                    child: item.acceptsDonations
+                        ? SizedBox(
+                            height: 52,
+                            child: FilledButton(
+                              style: FilledButton.styleFrom(
+                                backgroundColor: scheme.secondary,
+                                foregroundColor: scheme.onSecondary,
+                                shape: RoundedRectangleBorder(
+                                  borderRadius: BorderRadius.circular(
+                                    AppRadius.m,
+                                  ),
+                                ),
+                                textStyle: theme.textTheme.labelLarge,
+                              ),
+                              // The donation flow is built in Phase 3.
+                              onPressed: () {},
+                              child: Text(
+                                l10n.caseDonateNow(
+                                  formatEgp(context, item.remaining),
+                                ),
+                              ),
+                            ),
+                          )
+                        : Padding(
+                            padding: const EdgeInsets.symmetric(
+                              vertical: AppSpacing.m,
+                            ),
+                            child: Text(
+                              item.status == CaseStatus.completed
+                                  ? l10n.caseCompletedNote
+                                  : l10n.caseClosedNote,
+                              textAlign: TextAlign.center,
+                              style: theme.textTheme.labelMedium?.copyWith(
+                                color: scheme.primary,
+                              ),
+                            ),
+                          ),
+                  ),
+                ),
+          body: switch (state.status) {
+            CaseDetailStatus.loading =>
+              const Center(child: CircularProgressIndicator()),
+            CaseDetailStatus.failure => ErrorView(
+                message: failureMessage(l10n, state.failure!),
+                onRetry: () =>
+                    unawaited(context.read<CaseDetailCubit>().load()),
+              ),
+            CaseDetailStatus.loaded => _Body(item: item!),
+          },
+        );
+      },
+    );
+  }
+}
+
+class _Body extends StatelessWidget {
+  const _Body({required this.item});
+
+  final CharityCase item;
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
+    final theme = Theme.of(context);
+    final scheme = theme.colorScheme;
+    final badge = statusLabel(l10n, item.status);
+
+    return SingleChildScrollView(
+      padding: const EdgeInsets.fromLTRB(
+        AppSpacing.xl,
+        AppSpacing.s,
+        AppSpacing.xl,
+        AppSpacing.xxl,
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          // There are no case photos in the mock data yet.
+          Container(
+            height: 190,
+            decoration: BoxDecoration(
+              color: scheme.primaryContainer,
+              borderRadius: BorderRadius.circular(AppRadius.l),
+            ),
+            child: Center(
+              child: Icon(
+                categoryIcon(item.category),
+                size: 64,
+                color: scheme.primary,
+              ),
+            ),
+          ),
+          const SizedBox(height: AppSpacing.m),
+          Container(
+            padding: const EdgeInsets.symmetric(
+              horizontal: AppSpacing.l,
+              vertical: AppSpacing.s,
+            ),
+            decoration: BoxDecoration(
+              color: scheme.primaryContainer,
+              borderRadius: BorderRadius.circular(AppRadius.pill),
+            ),
+            child: Row(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                Icon(Icons.verified_outlined, size: 18, color: scheme.primary),
+                const SizedBox(width: AppSpacing.xs),
+                Text(
+                  l10n.caseVerifiedBadge,
+                  style: theme.textTheme.labelMedium?.copyWith(
+                    color: scheme.primary,
+                  ),
+                ),
+              ],
+            ),
+          ),
+          const SizedBox(height: AppSpacing.l),
+          Text(item.title, style: theme.textTheme.headlineSmall),
+          const SizedBox(height: AppSpacing.s),
+          Row(
+            children: [
+              if (badge != null) ...[
+                StatusBadge(
+                  label: badge,
+                  color: statusColors(
+                    item.status == CaseStatus.urgent,
+                    item.status == CaseStatus.completed,
+                  ),
+                ),
+                const SizedBox(width: AppSpacing.m),
+              ],
+              Expanded(
+                child: Text(
+                  '${categoryLabel(l10n, item.category)} • ${item.city} '
+                  '• #${item.code}',
+                  style: theme.textTheme.bodySmall,
+                ),
+              ),
+            ],
+          ),
+          const SizedBox(height: AppSpacing.l),
+          Container(
+            padding: const EdgeInsets.all(AppSpacing.l),
+            decoration: BoxDecoration(
+              color: scheme.surface,
+              borderRadius: BorderRadius.circular(AppRadius.l),
+              border: Border.all(color: scheme.outline),
+            ),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                FundingProgress(value: item.progress),
+                const SizedBox(height: AppSpacing.m),
+                Text(
+                  l10n.caseRaisedOfTarget(
+                    formatEgp(context, item.raisedAmount),
+                    formatEgp(context, item.targetAmount),
+                  ),
+                  style: theme.textTheme.titleMedium,
+                ),
+                const SizedBox(height: AppSpacing.xs),
+                Text(
+                  l10n.caseRemainingFunded(
+                    formatEgp(context, item.remaining),
+                    item.percent,
+                  ),
+                  style: theme.textTheme.bodySmall?.copyWith(
+                    color: scheme.primary,
+                  ),
+                ),
+              ],
+            ),
+          ),
+          const SizedBox(height: AppSpacing.l),
+          Text(
+            item.description,
+            style: theme.textTheme.bodyMedium?.copyWith(
+              color: scheme.onSurfaceVariant,
+            ),
+          ),
+          if (item.updates.isNotEmpty) ...[
+            const SizedBox(height: AppSpacing.xl),
+            Text(l10n.caseUpdatesTitle, style: theme.textTheme.titleMedium),
+            const SizedBox(height: AppSpacing.m),
+            for (final update in item.updates)
+              Padding(
+                padding: const EdgeInsets.only(bottom: AppSpacing.s),
+                child: Row(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    const Icon(
+                      Icons.check_circle_outline,
+                      size: 18,
+                      color: AppColors.success,
+                    ),
+                    const SizedBox(width: AppSpacing.s),
+                    Expanded(
+                      child: Text(
+                        '${formatDay(context, update.date)} • ${update.text}',
+                        style: theme.textTheme.bodySmall,
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+          ],
+        ],
+      ),
+    );
+  }
+}

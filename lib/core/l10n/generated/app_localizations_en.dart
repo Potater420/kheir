@@ -195,4 +195,126 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get verifyIncomplete => 'Enter the full code';
+
+  @override
+  String get navHome => 'Home';
+
+  @override
+  String get navCases => 'Cases';
+
+  @override
+  String get navAssistant => 'Assistant';
+
+  @override
+  String get navVolunteer => 'Volunteer';
+
+  @override
+  String get navProfile => 'Profile';
+
+  @override
+  String get comingSoonTitle => 'Coming soon';
+
+  @override
+  String get comingSoonMessage => 'This part of the app is being built.';
+
+  @override
+  String get commonRetry => 'Try again';
+
+  @override
+  String amountEgp(String amount) {
+    return 'EGP $amount';
+  }
+
+  @override
+  String homeGreeting(String name) {
+    return 'Hello, $name';
+  }
+
+  @override
+  String get homeImpactTitle => 'Your kindness so far';
+
+  @override
+  String homeImpactDetail(int cases, int hours) {
+    return '$cases cases · $hours volunteer hours';
+  }
+
+  @override
+  String get homeAssistantPrompt => 'Ask: Where is my donation?';
+
+  @override
+  String get homeUrgentTitle => 'Urgent needs, real hope';
+
+  @override
+  String get categoryAll => 'All';
+
+  @override
+  String get categoryHealth => 'Health';
+
+  @override
+  String get categoryEducation => 'Education';
+
+  @override
+  String get categoryFood => 'Food';
+
+  @override
+  String get categoryHousing => 'Housing';
+
+  @override
+  String get statusUrgent => 'Urgent';
+
+  @override
+  String get statusCompleted => 'Completed';
+
+  @override
+  String get statusClosed => 'Closed';
+
+  @override
+  String get casesTitle => 'Cases that deserve a chance';
+
+  @override
+  String get casesSearchHint => 'Search by case name or city...';
+
+  @override
+  String casesVerifiedCount(int count) {
+    return '$count verified cases';
+  }
+
+  @override
+  String get casesSortUrgent => 'Most urgent first';
+
+  @override
+  String get casesEmptyTitle => 'No cases found';
+
+  @override
+  String get casesEmptyMessage => 'Try a different search or category.';
+
+  @override
+  String get caseDetailTitle => 'Case details';
+
+  @override
+  String get caseVerifiedBadge => 'Verified by Kheir';
+
+  @override
+  String caseRaisedOfTarget(String raised, String target) {
+    return '$raised of $target';
+  }
+
+  @override
+  String caseRemainingFunded(String remaining, int percent) {
+    return '$remaining remaining · $percent% funded';
+  }
+
+  @override
+  String get caseUpdatesTitle => 'Latest updates';
+
+  @override
+  String caseDonateNow(String amount) {
+    return 'Donate now · $amount remaining';
+  }
+
+  @override
+  String get caseCompletedNote => 'This case is fully funded. Thank you!';
+
+  @override
+  String get caseClosedNote => 'This case is closed.';
 }

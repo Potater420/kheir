@@ -10,6 +10,13 @@ import '../../features/auth/domain/usecases/login_user.dart';
 import '../../features/auth/domain/usecases/logout_user.dart';
 import '../../features/auth/domain/usecases/register_user.dart';
 import '../../features/auth/domain/usecases/request_registration_code.dart';
+import '../../features/cases/data/datasources/cases_remote_datasource.dart';
+import '../../features/cases/data/datasources/mock_cases_datasource.dart';
+import '../../features/cases/data/repositories/cases_repository_impl.dart';
+import '../../features/cases/domain/repositories/cases_repository.dart';
+import '../../features/cases/domain/usecases/get_case.dart';
+import '../../features/cases/domain/usecases/get_cases.dart';
+import '../../features/cases/domain/usecases/get_impact_summary.dart';
 import '../network/api_client.dart';
 import '../network/session_events.dart';
 import '../storage/token_storage.dart';
@@ -21,6 +28,7 @@ final GetIt sl = GetIt.instance;
 Future<void> initDependencies() async {
   _registerCore();
   _registerAuth();
+  _registerCases();
 }
 
 void _registerCore() {
@@ -44,4 +52,14 @@ void _registerAuth() {
     ..registerLazySingleton(() => LogoutUser(sl()))
     ..registerLazySingleton(() => RegisterUser(sl()))
     ..registerLazySingleton(() => RequestRegistrationCode(sl()));
+}
+
+void _registerCases() {
+  sl
+    // Phase 8: replace MockCasesDataSource with the Dio implementation.
+    ..registerLazySingleton<CasesRemoteDataSource>(MockCasesDataSource.new)
+    ..registerLazySingleton<CasesRepository>(() => CasesRepositoryImpl(sl()))
+    ..registerLazySingleton(() => GetCases(sl()))
+    ..registerLazySingleton(() => GetCase(sl()))
+    ..registerLazySingleton(() => GetImpactSummary(sl()));
 }

@@ -1,3 +1,6 @@
+import 'dart:async';
+
+import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 
@@ -8,7 +11,15 @@ import '../../features/auth/presentation/bloc/verify_code/verify_code_cubit.dart
 import '../../features/auth/presentation/screens/login_screen.dart';
 import '../../features/auth/presentation/screens/register_screen.dart';
 import '../../features/auth/presentation/screens/verify_email_screen.dart';
-import '../../features/home/presentation/screens/home_placeholder_screen.dart';
+import '../../features/cases/presentation/bloc/case_detail/case_detail_cubit.dart';
+import '../../features/cases/presentation/bloc/cases/cases_cubit.dart';
+import '../../features/cases/presentation/bloc/home/home_cubit.dart';
+import '../../features/cases/presentation/screens/case_detail_screen.dart';
+import '../../features/cases/presentation/screens/cases_screen.dart';
+import '../../features/cases/presentation/screens/home_screen.dart';
+import '../../features/profile/presentation/screens/profile_screen.dart';
+import '../../features/shell/presentation/app_shell.dart';
+import '../../features/shell/presentation/screens/coming_soon_screen.dart';
 import '../../features/splash/presentation/screens/splash_screen.dart';
 import '../di/injection_container.dart';
 
@@ -19,10 +30,22 @@ abstract final class AppRoutes {
   static const String register = '/register';
   static const String verifyEmail = '/verify-email';
   static const String home = '/home';
+  static const String cases = '/cases';
+  static const String assistant = '/assistant';
+  static const String volunteer = '/volunteer';
+  static const String profile = '/profile';
+  static const String caseDetail = '/cases/:id';
+
+  static String caseDetailPath(String id) => '/cases/$id';
 }
+
+final GlobalKey<NavigatorState> _rootNavigatorKey = GlobalKey<NavigatorState>(
+  debugLabel: 'root',
+);
 
 GoRouter createRouter() {
   return GoRouter(
+    navigatorKey: _rootNavigatorKey,
     initialLocation: AppRoutes.splash,
     routes: [
       GoRoute(
@@ -61,9 +84,87 @@ GoRouter createRouter() {
           );
         },
       ),
+      StatefulShellRoute.indexedStack(
+        builder: (context, state, navigationShell) => BlocProvider(
+          create: (_) {
+            final cubit = CasesCubit(sl());
+            unawaited(cubit.load());
+            return cubit;
+          },
+          child: AppShell(navigationShell: navigationShell),
+        ),
+        branches: [
+          StatefulShellBranch(
+            routes: [
+              GoRoute(
+                path: AppRoutes.home,
+                builder: (context, state) => BlocProvider(
+                  create: (_) {
+                    final cubit = HomeCubit(
+                      getCases: sl(),
+                      getImpactSummary: sl(),
+                    );
+                    unawaited(cubit.load());
+                    return cubit;
+                  },
+                  child: const HomeScreen(),
+                ),
+              ),
+            ],
+          ),
+          StatefulShellBranch(
+            routes: [
+              GoRoute(
+                path: AppRoutes.cases,
+                builder: (context, state) => const CasesScreen(),
+              ),
+            ],
+          ),
+          StatefulShellBranch(
+            routes: [
+              GoRoute(
+                path: AppRoutes.assistant,
+                builder: (context, state) => const ComingSoonScreen(
+                  section: ComingSoonSection.assistant,
+                ),
+              ),
+            ],
+          ),
+          StatefulShellBranch(
+            routes: [
+              GoRoute(
+                path: AppRoutes.volunteer,
+                builder: (context, state) => const ComingSoonScreen(
+                  section: ComingSoonSection.volunteer,
+                ),
+              ),
+            ],
+          ),
+          StatefulShellBranch(
+            routes: [
+              GoRoute(
+                path: AppRoutes.profile,
+                builder: (context, state) => const ProfileScreen(),
+              ),
+            ],
+          ),
+        ],
+      ),
+      // Opens above the tabs, without the bottom navigation bar.
       GoRoute(
-        path: AppRoutes.home,
-        builder: (context, state) => const HomePlaceholderScreen(),
+        path: AppRoutes.caseDetail,
+        parentNavigatorKey: _rootNavigatorKey,
+        builder: (context, state) => BlocProvider(
+          create: (_) {
+            final cubit = CaseDetailCubit(
+              getCase: sl(),
+              caseId: state.pathParameters['id']!,
+            );
+            unawaited(cubit.load());
+            return cubit;
+          },
+          child: const CaseDetailScreen(),
+        ),
       ),
     ],
   );
