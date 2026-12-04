@@ -67,5 +67,79 @@
   "verifyChangeEmail": "Change email",
   "verifySecurityNotice": "Never share this code with anyone, even if they say they're from Kheir.",
   "verifyConfirm": "Confirm and continue",
-  "verifyIncomplete": "Enter the full code"
+  "verifyIncomplete": "Enter the full code",
+    "navHome": "Home",
+  "navCases": "Cases",
+  "navAssistant": "Assistant",
+  "navVolunteer": "Volunteer",
+  "navProfile": "Profile",
+  "comingSoonTitle": "Coming soon",
+  "comingSoonMessage": "This part of the app is being built.",
+  "commonRetry": "Try again",
+  "amountEgp": "EGP {amount}",
+  "@amountEgp": {
+    "placeholders": {
+      "amount": {"type": "String"}
+    }
+  },
+  "homeGreeting": "Hello, {name}",
+  "@homeGreeting": {
+    "placeholders": {
+      "name": {"type": "String"}
+    }
+  },
+  "homeImpactTitle": "Your kindness so far",
+  "homeImpactDetail": "{cases} cases · {hours} volunteer hours",
+  "@homeImpactDetail": {
+    "placeholders": {
+      "cases": {"type": "int"},
+      "hours": {"type": "int"}
+    }
+  },
+  "homeAssistantPrompt": "Ask: Where is my donation?",
+  "homeUrgentTitle": "Urgent needs, real hope",
+  "categoryAll": "All",
+  "categoryHealth": "Health",
+  "categoryEducation": "Education",
+  "categoryFood": "Food",
+  "categoryHousing": "Housing",
+  "statusUrgent": "Urgent",
+  "statusCompleted": "Completed",
+  "statusClosed": "Closed",
+  "casesTitle": "Cases that deserve a chance",
+  "casesSearchHint": "Search by case name or city...",
+  "casesVerifiedCount": "{count} verified cases",
+  "@casesVerifiedCount": {
+    "placeholders": {
+      "count": {"type": "int"}
+    }
+  },
+  "casesSortUrgent": "Most urgent first",
+  "casesEmptyTitle": "No cases found",
+  "casesEmptyMessage": "Try a different search or category.",
+  "caseDetailTitle": "Case details",
+  "caseVerifiedBadge": "Verified by Kheir",
+  "caseRaisedOfTarget": "{raised} of {target}",
+  "@caseRaisedOfTarget": {
+    "placeholders": {
+      "raised": {"type": "String"},
+      "target": {"type": "String"}
+    }
+  },
+  "caseRemainingFunded": "{remaining} remaining · {percent}% funded",
+  "@caseRemainingFunded": {
+    "placeholders": {
+      "remaining": {"type": "String"},
+      "percent": {"type": "int"}
+    }
+  },
+  "caseUpdatesTitle": "Latest updates",
+  "caseDonateNow": "Donate now · {amount} remaining",
+  "@caseDonateNow": {
+    "placeholders": {
+      "amount": {"type": "String"}
+    }
+  },
+  "caseCompletedNote": "This case is fully funded. Thank you!",
+  "caseClosedNote": "This case is closed."
 }

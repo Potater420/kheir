@@ -439,6 +439,222 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Enter the full code'**
   String get verifyIncomplete;
+
+  /// No description provided for @navHome.
+  ///
+  /// In en, this message translates to:
+  /// **'Home'**
+  String get navHome;
+
+  /// No description provided for @navCases.
+  ///
+  /// In en, this message translates to:
+  /// **'Cases'**
+  String get navCases;
+
+  /// No description provided for @navAssistant.
+  ///
+  /// In en, this message translates to:
+  /// **'Assistant'**
+  String get navAssistant;
+
+  /// No description provided for @navVolunteer.
+  ///
+  /// In en, this message translates to:
+  /// **'Volunteer'**
+  String get navVolunteer;
+
+  /// No description provided for @navProfile.
+  ///
+  /// In en, this message translates to:
+  /// **'Profile'**
+  String get navProfile;
+
+  /// No description provided for @comingSoonTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Coming soon'**
+  String get comingSoonTitle;
+
+  /// No description provided for @comingSoonMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'This part of the app is being built.'**
+  String get comingSoonMessage;
+
+  /// No description provided for @commonRetry.
+  ///
+  /// In en, this message translates to:
+  /// **'Try again'**
+  String get commonRetry;
+
+  /// No description provided for @amountEgp.
+  ///
+  /// In en, this message translates to:
+  /// **'EGP {amount}'**
+  String amountEgp(String amount);
+
+  /// No description provided for @homeGreeting.
+  ///
+  /// In en, this message translates to:
+  /// **'Hello, {name}'**
+  String homeGreeting(String name);
+
+  /// No description provided for @homeImpactTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Your kindness so far'**
+  String get homeImpactTitle;
+
+  /// No description provided for @homeImpactDetail.
+  ///
+  /// In en, this message translates to:
+  /// **'{cases} cases · {hours} volunteer hours'**
+  String homeImpactDetail(int cases, int hours);
+
+  /// No description provided for @homeAssistantPrompt.
+  ///
+  /// In en, this message translates to:
+  /// **'Ask: Where is my donation?'**
+  String get homeAssistantPrompt;
+
+  /// No description provided for @homeUrgentTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Urgent needs, real hope'**
+  String get homeUrgentTitle;
+
+  /// No description provided for @categoryAll.
+  ///
+  /// In en, this message translates to:
+  /// **'All'**
+  String get categoryAll;
+
+  /// No description provided for @categoryHealth.
+  ///
+  /// In en, this message translates to:
+  /// **'Health'**
+  String get categoryHealth;
+
+  /// No description provided for @categoryEducation.
+  ///
+  /// In en, this message translates to:
+  /// **'Education'**
+  String get categoryEducation;
+
+  /// No description provided for @categoryFood.
+  ///
+  /// In en, this message translates to:
+  /// **'Food'**
+  String get categoryFood;
+
+  /// No description provided for @categoryHousing.
+  ///
+  /// In en, this message translates to:
+  /// **'Housing'**
+  String get categoryHousing;
+
+  /// No description provided for @statusUrgent.
+  ///
+  /// In en, this message translates to:
+  /// **'Urgent'**
+  String get statusUrgent;
+
+  /// No description provided for @statusCompleted.
+  ///
+  /// In en, this message translates to:
+  /// **'Completed'**
+  String get statusCompleted;
+
+  /// No description provided for @statusClosed.
+  ///
+  /// In en, this message translates to:
+  /// **'Closed'**
+  String get statusClosed;
+
+  /// No description provided for @casesTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Cases that deserve a chance'**
+  String get casesTitle;
+
+  /// No description provided for @casesSearchHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Search by case name or city...'**
+  String get casesSearchHint;
+
+  /// No description provided for @casesVerifiedCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} verified cases'**
+  String casesVerifiedCount(int count);
+
+  /// No description provided for @casesSortUrgent.
+  ///
+  /// In en, this message translates to:
+  /// **'Most urgent first'**
+  String get casesSortUrgent;
+
+  /// No description provided for @casesEmptyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'No cases found'**
+  String get casesEmptyTitle;
+
+  /// No description provided for @casesEmptyMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Try a different search or category.'**
+  String get casesEmptyMessage;
+
+  /// No description provided for @caseDetailTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Case details'**
+  String get caseDetailTitle;
+
+  /// No description provided for @caseVerifiedBadge.
+  ///
+  /// In en, this message translates to:
+  /// **'Verified by Kheir'**
+  String get caseVerifiedBadge;
+
+  /// No description provided for @caseRaisedOfTarget.
+  ///
+  /// In en, this message translates to:
+  /// **'{raised} of {target}'**
+  String caseRaisedOfTarget(String raised, String target);
+
+  /// No description provided for @caseRemainingFunded.
+  ///
+  /// In en, this message translates to:
+  /// **'{remaining} remaining · {percent}% funded'**
+  String caseRemainingFunded(String remaining, int percent);
+
+  /// No description provided for @caseUpdatesTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Latest updates'**
+  String get caseUpdatesTitle;
+
+  /// No description provided for @caseDonateNow.
+  ///
+  /// In en, this message translates to:
+  /// **'Donate now · {amount} remaining'**
+  String caseDonateNow(String amount);
+
+  /// No description provided for @caseCompletedNote.
+  ///
+  /// In en, this message translates to:
+  /// **'This case is fully funded. Thank you!'**
+  String get caseCompletedNote;
+
+  /// No description provided for @caseClosedNote.
+  ///
+  /// In en, this message translates to:
+  /// **'This case is closed.'**
+  String get caseClosedNote;
 }
 
 class _AppLocalizationsDelegate

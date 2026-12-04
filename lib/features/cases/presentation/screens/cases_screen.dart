@@ -1,0 +1,203 @@
+import 'dart:async';
+
+import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:go_router/go_router.dart';
+
+import '../../../../core/l10n/generated/app_localizations.dart';
+import '../../../../core/router/app_router.dart';
+import '../../../../core/theme/app_spacing.dart';
+import '../../../../core/utils/localized_messages.dart';
+import '../../../../core/widgets/error_view.dart';
+import '../../domain/entities/charity_case.dart';
+import '../bloc/cases/cases_cubit.dart';
+import '../case_labels.dart';
+import '../widgets/case_card.dart';
+import '../widgets/case_widgets.dart';
+
+class CasesScreen extends StatefulWidget {
+  const CasesScreen({super.key});
+
+  @override
+  State<CasesScreen> createState() => _CasesScreenState();
+}
+
+class _CasesScreenState extends State<CasesScreen> {
+  final _searchController = TextEditingController();
+
+  @override
+  void dispose() {
+    _searchController.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
+    final theme = Theme.of(context);
+    final scheme = theme.colorScheme;
+    final cubit = context.read<CasesCubit>();
+
+    OutlineInputBorder searchBorder() => OutlineInputBorder(
+          borderRadius: BorderRadius.circular(AppRadius.m),
+          borderSide: BorderSide(color: scheme.outline),
+        );
+
+    return Scaffold(
+      body: SafeArea(
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Padding(
+              padding: const EdgeInsets.fromLTRB(
+                AppSpacing.xl,
+                AppSpacing.l,
+                AppSpacing.xl,
+                AppSpacing.l,
+              ),
+              child: Text(
+                l10n.casesTitle,
+                style: theme.textTheme.headlineSmall,
+              ),
+            ),
+            Padding(
+              padding: const EdgeInsets.symmetric(horizontal: AppSpacing.xl),
+              child: TextField(
+                controller: _searchController,
+                onChanged: (value) => unawaited(cubit.setQuery(value)),
+                textInputAction: TextInputAction.search,
+                decoration: InputDecoration(
+                  hintText: l10n.casesSearchHint,
+                  prefixIcon: const Icon(Icons.search),
+                  filled: true,
+                  fillColor: scheme.surface,
+                  border: searchBorder(),
+                  enabledBorder: searchBorder(),
+                  focusedBorder: OutlineInputBorder(
+                    borderRadius: BorderRadius.circular(AppRadius.m),
+                    borderSide: BorderSide(color: scheme.primary, width: 2),
+                  ),
+                ),
+              ),
+            ),
+            const SizedBox(height: AppSpacing.m),
+            BlocBuilder<CasesCubit, CasesState>(
+              buildWhen: (previous, current) =>
+                  previous.category != current.category,
+              builder: (context, state) {
+                final options = <CaseCategory?>[null, ...CaseCategory.values];
+                return SizedBox(
+                  height: 44,
+                  child: ListView.separated(
+                    scrollDirection: Axis.horizontal,
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: AppSpacing.xl,
+                    ),
+                    itemCount: options.length,
+                    separatorBuilder: (_, _) =>
+                        const SizedBox(width: AppSpacing.s),
+                    itemBuilder: (context, index) {
+                      final option = options[index];
+                      return CategoryChip(
+                        label: option == null
+                            ? l10n.categoryAll
+                            : categoryLabel(l10n, option),
+                        selected: option == state.category,
+                        onTap: () => unawaited(cubit.setCategory(option)),
+                      );
+                    },
+                  ),
+                );
+              },
+            ),
+            const SizedBox(height: AppSpacing.s),
+            Expanded(
+              child: BlocBuilder<CasesCubit, CasesState>(
+                builder: (context, state) {
+                  if (state.status == CasesStatus.failure) {
+                    return ErrorView(
+                      message: failureMessage(l10n, state.failure!),
+                      onRetry: () => unawaited(cubit.load()),
+                    );
+                  }
+                  if (state.cases.isEmpty) {
+                    if (state.status == CasesStatus.loading) {
+                      return const Center(child: CircularProgressIndicator());
+                    }
+                    return Center(
+                      child: Padding(
+                        padding: const EdgeInsets.all(AppSpacing.xxl),
+                        child: Column(
+                          mainAxisSize: MainAxisSize.min,
+                          children: [
+                            Icon(
+                              Icons.search_off,
+                              size: 48,
+                              color: scheme.onSurfaceVariant,
+                            ),
+                            const SizedBox(height: AppSpacing.l),
+                            Text(
+                              l10n.casesEmptyTitle,
+                              style: theme.textTheme.titleMedium,
+                            ),
+                            const SizedBox(height: AppSpacing.xs),
+                            Text(
+                              l10n.casesEmptyMessage,
+                              textAlign: TextAlign.center,
+                              style: theme.textTheme.bodySmall,
+                            ),
+                          ],
+                        ),
+                      ),
+                    );
+                  }
+                  return RefreshIndicator(
+                    onRefresh: cubit.load,
+                    child: ListView.separated(
+                      padding: const EdgeInsets.fromLTRB(
+                        AppSpacing.xl,
+                        AppSpacing.s,
+                        AppSpacing.xl,
+                        AppSpacing.xxl,
+                      ),
+                      itemCount: state.cases.length + 1,
+                      separatorBuilder: (_, _) =>
+                          const SizedBox(height: AppSpacing.l),
+                      itemBuilder: (context, index) {
+                        if (index == 0) {
+                          return Row(
+                            children: [
+                              Expanded(
+                                child: Text(
+                                  l10n.casesVerifiedCount(state.cases.length),
+                                  style: theme.textTheme.titleMedium,
+                                ),
+                              ),
+                              Text(
+                                l10n.casesSortUrgent,
+                                style: theme.textTheme.bodySmall?.copyWith(
+                                  color: scheme.primary,
+                                ),
+                              ),
+                            ],
+                          );
+                        }
+                        final item = state.cases[index - 1];
+                        return CaseCard(
+                          item: item,
+                          onTap: () => unawaited(
+                            context.push(AppRoutes.caseDetailPath(item.id)),
+                          ),
+                        );
+                      },
+                    ),
+                  );
+                },
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}

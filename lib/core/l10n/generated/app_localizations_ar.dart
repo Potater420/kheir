@@ -191,4 +191,126 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get verifyIncomplete => 'اكتب الرمز كامل';
+
+  @override
+  String get navHome => 'الرئيسية';
+
+  @override
+  String get navCases => 'الحالات';
+
+  @override
+  String get navAssistant => 'المساعد';
+
+  @override
+  String get navVolunteer => 'تطوع';
+
+  @override
+  String get navProfile => 'حسابي';
+
+  @override
+  String get comingSoonTitle => 'قريبًا';
+
+  @override
+  String get comingSoonMessage => 'الجزء ده لسه بنشتغل عليه.';
+
+  @override
+  String get commonRetry => 'حاول تاني';
+
+  @override
+  String amountEgp(String amount) {
+    return '$amount ج.م';
+  }
+
+  @override
+  String homeGreeting(String name) {
+    return 'أهلاً يا $name';
+  }
+
+  @override
+  String get homeImpactTitle => 'خيرك لحد دلوقتي';
+
+  @override
+  String homeImpactDetail(int cases, int hours) {
+    return '$cases حالة · $hours ساعة تطوع';
+  }
+
+  @override
+  String get homeAssistantPrompt => 'اسأل: فين تبرعي؟';
+
+  @override
+  String get homeUrgentTitle => 'حالات محتاجة دعمك دلوقتي';
+
+  @override
+  String get categoryAll => 'الكل';
+
+  @override
+  String get categoryHealth => 'صحة';
+
+  @override
+  String get categoryEducation => 'تعليم';
+
+  @override
+  String get categoryFood => 'غذاء';
+
+  @override
+  String get categoryHousing => 'سكن';
+
+  @override
+  String get statusUrgent => 'عاجلة';
+
+  @override
+  String get statusCompleted => 'مكتملة';
+
+  @override
+  String get statusClosed => 'مغلقة';
+
+  @override
+  String get casesTitle => 'حالات تستاهل فرصة';
+
+  @override
+  String get casesSearchHint => 'ابحث باسم الحالة أو المدينة...';
+
+  @override
+  String casesVerifiedCount(int count) {
+    return '$count حالة موثقة';
+  }
+
+  @override
+  String get casesSortUrgent => 'الأكثر إلحاحًا أولًا';
+
+  @override
+  String get casesEmptyTitle => 'مفيش حالات مطابقة';
+
+  @override
+  String get casesEmptyMessage => 'جرّب بحث أو فئة تانية.';
+
+  @override
+  String get caseDetailTitle => 'تفاصيل الحالة';
+
+  @override
+  String get caseVerifiedBadge => 'موثّقة من خير';
+
+  @override
+  String caseRaisedOfTarget(String raised, String target) {
+    return '$raised من $target';
+  }
+
+  @override
+  String caseRemainingFunded(String remaining, int percent) {
+    return 'متبقي $remaining · اكتمل $percent٪';
+  }
+
+  @override
+  String get caseUpdatesTitle => 'آخر التحديثات';
+
+  @override
+  String caseDonateNow(String amount) {
+    return 'تبرع الآن • متبقي $amount';
+  }
+
+  @override
+  String get caseCompletedNote => 'الحالة اكتمل تمويلها. شكرًا ليك!';
+
+  @override
+  String get caseClosedNote => 'الحالة دي اتقفلت.';
 }
