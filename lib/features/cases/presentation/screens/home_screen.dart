@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
+import 'package:lucide_icons_flutter/lucide_icons.dart';
 
 import '../../../../core/l10n/generated/app_localizations.dart';
 import '../../../../core/router/app_router.dart';
@@ -97,32 +98,23 @@ class HomeScreen extends StatelessWidget {
                         ),
                       ),
                       const SizedBox(height: AppSpacing.l),
-                      Material(
-                        color: scheme.primaryContainer,
-                        borderRadius: BorderRadius.circular(AppRadius.l),
-                        child: InkWell(
-                          onTap: () => context.go(AppRoutes.assistant),
-                          borderRadius: BorderRadius.circular(AppRadius.l),
-                          child: Padding(
-                            padding: const EdgeInsets.all(AppSpacing.l),
-                            child: Center(
-                              child: Text(
-                                l10n.homeAssistantPrompt,
-                                style: theme.textTheme.labelMedium?.copyWith(
-                                  color: scheme.primary,
-                                ),
-                              ),
-                            ),
-                          ),
-                        ),
+                      _AssistantPrompt(
+                        label: l10n.homeAssistantPrompt,
+                        onTap: () => context.go(AppRoutes.assistant),
                       ),
                       const SizedBox(height: AppSpacing.l),
-                      Wrap(
-                        spacing: AppSpacing.s,
-                        runSpacing: AppSpacing.s,
-                        children: [
-                          for (final category in CaseCategory.values)
-                            CategoryChip(
+                      // One horizontal row, like the cases screen, instead of a
+                      // Wrap that spills onto a second line.
+                      SizedBox(
+                        height: 44,
+                        child: ListView.separated(
+                          scrollDirection: Axis.horizontal,
+                          itemCount: CaseCategory.values.length,
+                          separatorBuilder: (_, _) =>
+                              const SizedBox(width: AppSpacing.s),
+                          itemBuilder: (context, index) {
+                            final category = CaseCategory.values[index];
+                            return CategoryChip(
                               label: categoryLabel(l10n, category),
                               onTap: () {
                                 unawaited(
@@ -132,8 +124,9 @@ class HomeScreen extends StatelessWidget {
                                 );
                                 context.go(AppRoutes.cases);
                               },
-                            ),
-                        ],
+                            );
+                          },
+                        ),
                       ),
                       const SizedBox(height: AppSpacing.xxl),
                       Text(
@@ -155,6 +148,54 @@ class HomeScreen extends StatelessWidget {
                 );
             }
           },
+        ),
+      ),
+    );
+  }
+}
+
+/// "Ask the assistant" quick prompt. Figma "Quick assistant prompt": sparkles
+/// at the start, bold label, chevron at the end, 12 padding, 12 radius,
+/// 48 minimum height.
+class _AssistantPrompt extends StatelessWidget {
+  const _AssistantPrompt({required this.label, required this.onTap});
+
+  final String label;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    final scheme = theme.colorScheme;
+    final isRtl = Directionality.of(context) == TextDirection.rtl;
+    final radius = BorderRadius.circular(AppRadius.m);
+
+    return Material(
+      color: scheme.primaryContainer,
+      borderRadius: radius,
+      child: InkWell(
+        onTap: onTap,
+        borderRadius: radius,
+        child: ConstrainedBox(
+          constraints: const BoxConstraints(minHeight: 48),
+          child: Padding(
+            padding: const EdgeInsets.all(AppSpacing.m),
+            child: Row(
+              children: [
+                Icon(LucideIcons.sparkles, size: 22, color: scheme.primary),
+                const SizedBox(width: AppSpacing.s),
+                Expanded(
+                  child: Text(label, style: theme.textTheme.labelMedium),
+                ),
+                const SizedBox(width: AppSpacing.s),
+                Icon(
+                  isRtl ? LucideIcons.chevronLeft : LucideIcons.chevronRight,
+                  size: 18,
+                  color: scheme.primary,
+                ),
+              ],
+            ),
+          ),
         ),
       ),
     );

@@ -655,6 +655,438 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'This case is closed.'**
   String get caseClosedNote;
+
+  /// No description provided for @currencyEgp.
+  ///
+  /// In en, this message translates to:
+  /// **'EGP'**
+  String get currencyEgp;
+
+  /// No description provided for @donationTitleAmount.
+  ///
+  /// In en, this message translates to:
+  /// **'Your donation makes a difference'**
+  String get donationTitleAmount;
+
+  /// No description provided for @donationTitleMethod.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose payment method'**
+  String get donationTitleMethod;
+
+  /// No description provided for @donationTitleReview.
+  ///
+  /// In en, this message translates to:
+  /// **'Review your donation'**
+  String get donationTitleReview;
+
+  /// No description provided for @donationTitleGateway.
+  ///
+  /// In en, this message translates to:
+  /// **'Secure payment gateway'**
+  String get donationTitleGateway;
+
+  /// No description provided for @donationTitleSuccess.
+  ///
+  /// In en, this message translates to:
+  /// **'Your kindness arrived.. thank you'**
+  String get donationTitleSuccess;
+
+  /// No description provided for @donationTitleFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Payment could not be completed'**
+  String get donationTitleFailed;
+
+  /// No description provided for @donationTitlePending.
+  ///
+  /// In en, this message translates to:
+  /// **'Confirming payment'**
+  String get donationTitlePending;
+
+  /// No description provided for @donationStepAmount.
+  ///
+  /// In en, this message translates to:
+  /// **'Amount'**
+  String get donationStepAmount;
+
+  /// No description provided for @donationStepPayment.
+  ///
+  /// In en, this message translates to:
+  /// **'Payment'**
+  String get donationStepPayment;
+
+  /// No description provided for @donationStepConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Confirm'**
+  String get donationStepConfirm;
+
+  /// No description provided for @donationCaseChip.
+  ///
+  /// In en, this message translates to:
+  /// **'{category} • Case #{code}'**
+  String donationCaseChip(String category, String code);
+
+  /// No description provided for @donationRemainingOfTarget.
+  ///
+  /// In en, this message translates to:
+  /// **'{remaining} remaining of a {target} goal'**
+  String donationRemainingOfTarget(String remaining, String target);
+
+  /// No description provided for @donationHowMuch.
+  ///
+  /// In en, this message translates to:
+  /// **'How much would you like to give?'**
+  String get donationHowMuch;
+
+  /// No description provided for @donationOtherAmount.
+  ///
+  /// In en, this message translates to:
+  /// **'Or enter another amount'**
+  String get donationOtherAmount;
+
+  /// No description provided for @donationAmountRange.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter an amount between {min} and {max}'**
+  String donationAmountRange(String min, String max);
+
+  /// No description provided for @donationAnonymous.
+  ///
+  /// In en, this message translates to:
+  /// **'Donate without showing my name'**
+  String get donationAnonymous;
+
+  /// No description provided for @donationAnonymousNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Your name will only appear on your own receipt'**
+  String get donationAnonymousNote;
+
+  /// No description provided for @donationMessageLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Support message (optional)'**
+  String get donationMessageLabel;
+
+  /// No description provided for @donationAmountNotice.
+  ///
+  /// In en, this message translates to:
+  /// **'Every contribution brings us closer to the goal, whatever the amount.'**
+  String get donationAmountNotice;
+
+  /// No description provided for @donationContinue.
+  ///
+  /// In en, this message translates to:
+  /// **'Continue • {amount}'**
+  String donationContinue(String amount);
+
+  /// No description provided for @paymentCardTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Bank card'**
+  String get paymentCardTitle;
+
+  /// No description provided for @paymentCardSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Visa or Mastercard • external payment gateway'**
+  String get paymentCardSubtitle;
+
+  /// No description provided for @paymentWalletTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'E-wallet'**
+  String get paymentWalletTitle;
+
+  /// No description provided for @paymentWalletSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Any Egyptian wallet on your mobile number'**
+  String get paymentWalletSubtitle;
+
+  /// No description provided for @paymentFawryTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Fawry'**
+  String get paymentFawryTitle;
+
+  /// No description provided for @paymentFawrySubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Pay with a reference number within 24 hours'**
+  String get paymentFawrySubtitle;
+
+  /// No description provided for @paymentInstapayTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'InstaPay'**
+  String get paymentInstapayTitle;
+
+  /// No description provided for @paymentInstapaySubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Transfer to the charity account, then proof is reviewed'**
+  String get paymentInstapaySubtitle;
+
+  /// No description provided for @donationSecureNotice.
+  ///
+  /// In en, this message translates to:
+  /// **'Payment is secure and encrypted. We never store card details; they are entered on the payment gateway only.'**
+  String get donationSecureNotice;
+
+  /// No description provided for @donationReviewButton.
+  ///
+  /// In en, this message translates to:
+  /// **'Review donation'**
+  String get donationReviewButton;
+
+  /// No description provided for @donationReviewHeading.
+  ///
+  /// In en, this message translates to:
+  /// **'One last step for good'**
+  String get donationReviewHeading;
+
+  /// No description provided for @donationReviewSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Review the details before moving to the secure payment gateway.'**
+  String get donationReviewSubtitle;
+
+  /// No description provided for @donationRowCase.
+  ///
+  /// In en, this message translates to:
+  /// **'Case'**
+  String get donationRowCase;
+
+  /// No description provided for @donationRowAmount.
+  ///
+  /// In en, this message translates to:
+  /// **'Amount'**
+  String get donationRowAmount;
+
+  /// No description provided for @donationRowMethod.
+  ///
+  /// In en, this message translates to:
+  /// **'Payment method'**
+  String get donationRowMethod;
+
+  /// No description provided for @donationRowDonor.
+  ///
+  /// In en, this message translates to:
+  /// **'Donor name'**
+  String get donationRowDonor;
+
+  /// No description provided for @donationNoFees.
+  ///
+  /// In en, this message translates to:
+  /// **'{amount} • no extra fees'**
+  String donationNoFees(String amount);
+
+  /// No description provided for @donationAnonymousDonor.
+  ///
+  /// In en, this message translates to:
+  /// **'Anonymous donor'**
+  String get donationAnonymousDonor;
+
+  /// No description provided for @donationYourMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Your message: “{message}”'**
+  String donationYourMessage(String message);
+
+  /// No description provided for @donationTermsNotice.
+  ///
+  /// In en, this message translates to:
+  /// **'By continuing, you agree to the donation terms and refund policy.'**
+  String get donationTermsNotice;
+
+  /// No description provided for @donationConfirmPay.
+  ///
+  /// In en, this message translates to:
+  /// **'Confirm and pay {amount}'**
+  String donationConfirmPay(String amount);
+
+  /// No description provided for @gatewayExternalNotice.
+  ///
+  /// In en, this message translates to:
+  /// **'External encrypted page • payments.example.eg'**
+  String get gatewayExternalNotice;
+
+  /// No description provided for @gatewaySecurePayment.
+  ///
+  /// In en, this message translates to:
+  /// **'Secure payment'**
+  String get gatewaySecurePayment;
+
+  /// No description provided for @gatewayBeneficiary.
+  ///
+  /// In en, this message translates to:
+  /// **'Beneficiary charity: Ahl Al Khair'**
+  String get gatewayBeneficiary;
+
+  /// No description provided for @gatewayAreaTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Payment gateway area'**
+  String get gatewayAreaTitle;
+
+  /// No description provided for @gatewayAreaMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Card details are entered on the approved payment provider\'s page, not inside the Kheir app.'**
+  String get gatewayAreaMessage;
+
+  /// No description provided for @gatewayContinue.
+  ///
+  /// In en, this message translates to:
+  /// **'Continue payment with provider'**
+  String get gatewayContinue;
+
+  /// No description provided for @gatewayReturnNote.
+  ///
+  /// In en, this message translates to:
+  /// **'After completing, you will return to Kheir automatically'**
+  String get gatewayReturnNote;
+
+  /// No description provided for @gatewayBackWithoutPaying.
+  ///
+  /// In en, this message translates to:
+  /// **'Back without paying'**
+  String get gatewayBackWithoutPaying;
+
+  /// No description provided for @donationSuccessHeading.
+  ///
+  /// In en, this message translates to:
+  /// **'{amount}.. and great hope'**
+  String donationSuccessHeading(String amount);
+
+  /// No description provided for @donationSuccessMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Payment done and the charity confirmed receipt. We will keep you posted until the support reaches the beneficiary.'**
+  String get donationSuccessMessage;
+
+  /// No description provided for @donationStatusConfirmed.
+  ///
+  /// In en, this message translates to:
+  /// **'Confirmed'**
+  String get donationStatusConfirmed;
+
+  /// No description provided for @donationReceiptNumber.
+  ///
+  /// In en, this message translates to:
+  /// **'Receipt #{number}'**
+  String donationReceiptNumber(String number);
+
+  /// No description provided for @donationPaidVia.
+  ///
+  /// In en, this message translates to:
+  /// **'{method} • external payment gateway'**
+  String donationPaidVia(String method);
+
+  /// No description provided for @donationDonatedAs.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} • donated under your name'**
+  String donationDonatedAs(String name);
+
+  /// No description provided for @donationShareReceipt.
+  ///
+  /// In en, this message translates to:
+  /// **'Share receipt'**
+  String get donationShareReceipt;
+
+  /// No description provided for @donationBackHome.
+  ///
+  /// In en, this message translates to:
+  /// **'Back to home'**
+  String get donationBackHome;
+
+  /// No description provided for @donationTrack.
+  ///
+  /// In en, this message translates to:
+  /// **'Track my donation'**
+  String get donationTrack;
+
+  /// No description provided for @donationFailedHeading.
+  ///
+  /// In en, this message translates to:
+  /// **'Donation not completed'**
+  String get donationFailedHeading;
+
+  /// No description provided for @donationFailedMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'The bank declined the operation. {amount} was not charged. You can try again or choose a different payment method.'**
+  String donationFailedMessage(String amount);
+
+  /// No description provided for @donationAttempt.
+  ///
+  /// In en, this message translates to:
+  /// **'Attempt #{number} • {date}'**
+  String donationAttempt(String number, String date);
+
+  /// No description provided for @donationStatusFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Payment failed'**
+  String get donationStatusFailed;
+
+  /// No description provided for @donationChangeMethod.
+  ///
+  /// In en, this message translates to:
+  /// **'Change payment method'**
+  String get donationChangeMethod;
+
+  /// No description provided for @donationContactSupport.
+  ///
+  /// In en, this message translates to:
+  /// **'Contact support'**
+  String get donationContactSupport;
+
+  /// No description provided for @donationTryAgain.
+  ///
+  /// In en, this message translates to:
+  /// **'Try again'**
+  String get donationTryAgain;
+
+  /// No description provided for @donationPendingHeading.
+  ///
+  /// In en, this message translates to:
+  /// **'Your donation is under review'**
+  String get donationPendingHeading;
+
+  /// No description provided for @donationPendingMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'We received your {amount} request. We are waiting for the payment provider\'s confirmation and will notify you once it is confirmed.'**
+  String donationPendingMessage(String amount);
+
+  /// No description provided for @donationOrder.
+  ///
+  /// In en, this message translates to:
+  /// **'Order #{number} • {date}'**
+  String donationOrder(String number, String date);
+
+  /// No description provided for @donationStatusPending.
+  ///
+  /// In en, this message translates to:
+  /// **'Pending'**
+  String get donationStatusPending;
+
+  /// No description provided for @donationPendingNotice.
+  ///
+  /// In en, this message translates to:
+  /// **'Do not pay again for the same order. Confirmation usually takes up to 15 minutes.'**
+  String get donationPendingNotice;
+
+  /// No description provided for @donationFollowStatus.
+  ///
+  /// In en, this message translates to:
+  /// **'Follow donation status'**
+  String get donationFollowStatus;
 }
 
 class _AppLocalizationsDelegate

@@ -29,7 +29,7 @@ class CategoryChip extends StatelessWidget {
         borderRadius: BorderRadius.circular(AppRadius.pill),
         child: Padding(
           padding: const EdgeInsets.symmetric(
-            horizontal: AppSpacing.xl,
+            horizontal: AppSpacing.m,
             vertical: AppSpacing.m,
           ),
           child: Text(

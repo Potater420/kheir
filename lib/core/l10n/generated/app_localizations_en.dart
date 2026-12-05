@@ -317,4 +317,264 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get caseClosedNote => 'This case is closed.';
+
+  @override
+  String get currencyEgp => 'EGP';
+
+  @override
+  String get donationTitleAmount => 'Your donation makes a difference';
+
+  @override
+  String get donationTitleMethod => 'Choose payment method';
+
+  @override
+  String get donationTitleReview => 'Review your donation';
+
+  @override
+  String get donationTitleGateway => 'Secure payment gateway';
+
+  @override
+  String get donationTitleSuccess => 'Your kindness arrived.. thank you';
+
+  @override
+  String get donationTitleFailed => 'Payment could not be completed';
+
+  @override
+  String get donationTitlePending => 'Confirming payment';
+
+  @override
+  String get donationStepAmount => 'Amount';
+
+  @override
+  String get donationStepPayment => 'Payment';
+
+  @override
+  String get donationStepConfirm => 'Confirm';
+
+  @override
+  String donationCaseChip(String category, String code) {
+    return '$category • Case #$code';
+  }
+
+  @override
+  String donationRemainingOfTarget(String remaining, String target) {
+    return '$remaining remaining of a $target goal';
+  }
+
+  @override
+  String get donationHowMuch => 'How much would you like to give?';
+
+  @override
+  String get donationOtherAmount => 'Or enter another amount';
+
+  @override
+  String donationAmountRange(String min, String max) {
+    return 'Enter an amount between $min and $max';
+  }
+
+  @override
+  String get donationAnonymous => 'Donate without showing my name';
+
+  @override
+  String get donationAnonymousNote =>
+      'Your name will only appear on your own receipt';
+
+  @override
+  String get donationMessageLabel => 'Support message (optional)';
+
+  @override
+  String get donationAmountNotice =>
+      'Every contribution brings us closer to the goal, whatever the amount.';
+
+  @override
+  String donationContinue(String amount) {
+    return 'Continue • $amount';
+  }
+
+  @override
+  String get paymentCardTitle => 'Bank card';
+
+  @override
+  String get paymentCardSubtitle =>
+      'Visa or Mastercard • external payment gateway';
+
+  @override
+  String get paymentWalletTitle => 'E-wallet';
+
+  @override
+  String get paymentWalletSubtitle =>
+      'Any Egyptian wallet on your mobile number';
+
+  @override
+  String get paymentFawryTitle => 'Fawry';
+
+  @override
+  String get paymentFawrySubtitle =>
+      'Pay with a reference number within 24 hours';
+
+  @override
+  String get paymentInstapayTitle => 'InstaPay';
+
+  @override
+  String get paymentInstapaySubtitle =>
+      'Transfer to the charity account, then proof is reviewed';
+
+  @override
+  String get donationSecureNotice =>
+      'Payment is secure and encrypted. We never store card details; they are entered on the payment gateway only.';
+
+  @override
+  String get donationReviewButton => 'Review donation';
+
+  @override
+  String get donationReviewHeading => 'One last step for good';
+
+  @override
+  String get donationReviewSubtitle =>
+      'Review the details before moving to the secure payment gateway.';
+
+  @override
+  String get donationRowCase => 'Case';
+
+  @override
+  String get donationRowAmount => 'Amount';
+
+  @override
+  String get donationRowMethod => 'Payment method';
+
+  @override
+  String get donationRowDonor => 'Donor name';
+
+  @override
+  String donationNoFees(String amount) {
+    return '$amount • no extra fees';
+  }
+
+  @override
+  String get donationAnonymousDonor => 'Anonymous donor';
+
+  @override
+  String donationYourMessage(String message) {
+    return 'Your message: “$message”';
+  }
+
+  @override
+  String get donationTermsNotice =>
+      'By continuing, you agree to the donation terms and refund policy.';
+
+  @override
+  String donationConfirmPay(String amount) {
+    return 'Confirm and pay $amount';
+  }
+
+  @override
+  String get gatewayExternalNotice =>
+      'External encrypted page • payments.example.eg';
+
+  @override
+  String get gatewaySecurePayment => 'Secure payment';
+
+  @override
+  String get gatewayBeneficiary => 'Beneficiary charity: Ahl Al Khair';
+
+  @override
+  String get gatewayAreaTitle => 'Payment gateway area';
+
+  @override
+  String get gatewayAreaMessage =>
+      'Card details are entered on the approved payment provider\'s page, not inside the Kheir app.';
+
+  @override
+  String get gatewayContinue => 'Continue payment with provider';
+
+  @override
+  String get gatewayReturnNote =>
+      'After completing, you will return to Kheir automatically';
+
+  @override
+  String get gatewayBackWithoutPaying => 'Back without paying';
+
+  @override
+  String donationSuccessHeading(String amount) {
+    return '$amount.. and great hope';
+  }
+
+  @override
+  String get donationSuccessMessage =>
+      'Payment done and the charity confirmed receipt. We will keep you posted until the support reaches the beneficiary.';
+
+  @override
+  String get donationStatusConfirmed => 'Confirmed';
+
+  @override
+  String donationReceiptNumber(String number) {
+    return 'Receipt #$number';
+  }
+
+  @override
+  String donationPaidVia(String method) {
+    return '$method • external payment gateway';
+  }
+
+  @override
+  String donationDonatedAs(String name) {
+    return '$name • donated under your name';
+  }
+
+  @override
+  String get donationShareReceipt => 'Share receipt';
+
+  @override
+  String get donationBackHome => 'Back to home';
+
+  @override
+  String get donationTrack => 'Track my donation';
+
+  @override
+  String get donationFailedHeading => 'Donation not completed';
+
+  @override
+  String donationFailedMessage(String amount) {
+    return 'The bank declined the operation. $amount was not charged. You can try again or choose a different payment method.';
+  }
+
+  @override
+  String donationAttempt(String number, String date) {
+    return 'Attempt #$number • $date';
+  }
+
+  @override
+  String get donationStatusFailed => 'Payment failed';
+
+  @override
+  String get donationChangeMethod => 'Change payment method';
+
+  @override
+  String get donationContactSupport => 'Contact support';
+
+  @override
+  String get donationTryAgain => 'Try again';
+
+  @override
+  String get donationPendingHeading => 'Your donation is under review';
+
+  @override
+  String donationPendingMessage(String amount) {
+    return 'We received your $amount request. We are waiting for the payment provider\'s confirmation and will notify you once it is confirmed.';
+  }
+
+  @override
+  String donationOrder(String number, String date) {
+    return 'Order #$number • $date';
+  }
+
+  @override
+  String get donationStatusPending => 'Pending';
+
+  @override
+  String get donationPendingNotice =>
+      'Do not pay again for the same order. Confirmation usually takes up to 15 minutes.';
+
+  @override
+  String get donationFollowStatus => 'Follow donation status';
 }

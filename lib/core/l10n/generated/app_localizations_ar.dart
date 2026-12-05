@@ -313,4 +313,257 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get caseClosedNote => 'الحالة دي اتقفلت.';
+
+  @override
+  String get currencyEgp => 'ج.م';
+
+  @override
+  String get donationTitleAmount => 'تبرعك يصنع فرق';
+
+  @override
+  String get donationTitleMethod => 'اختار طريقة الدفع';
+
+  @override
+  String get donationTitleReview => 'راجع تبرعك';
+
+  @override
+  String get donationTitleGateway => 'بوابة الدفع الآمنة';
+
+  @override
+  String get donationTitleSuccess => 'خيرك وصل.. شكرًا ليك';
+
+  @override
+  String get donationTitleFailed => 'تعذّر إتمام الدفع';
+
+  @override
+  String get donationTitlePending => 'جاري تأكيد الدفع';
+
+  @override
+  String get donationStepAmount => 'المبلغ';
+
+  @override
+  String get donationStepPayment => 'الدفع';
+
+  @override
+  String get donationStepConfirm => 'التأكيد';
+
+  @override
+  String donationCaseChip(String category, String code) {
+    return '$category • حالة #$code';
+  }
+
+  @override
+  String donationRemainingOfTarget(String remaining, String target) {
+    return 'متبقي $remaining من هدف $target';
+  }
+
+  @override
+  String get donationHowMuch => 'تحب تساهم بكام؟';
+
+  @override
+  String get donationOtherAmount => 'أو اكتب مبلغ تاني';
+
+  @override
+  String donationAmountRange(String min, String max) {
+    return 'اكتب مبلغ بين $min و$max';
+  }
+
+  @override
+  String get donationAnonymous => 'تبرع بدون إظهار اسمي';
+
+  @override
+  String get donationAnonymousNote => 'هيظهر اسمك في الإيصال الخاص بيك فقط';
+
+  @override
+  String get donationMessageLabel => 'رسالة دعم (اختياري)';
+
+  @override
+  String get donationAmountNotice =>
+      'كل مساهمة بتقربنا من الهدف، مهما كان المبلغ.';
+
+  @override
+  String donationContinue(String amount) {
+    return 'متابعة • $amount';
+  }
+
+  @override
+  String get paymentCardTitle => 'بطاقة بنكية';
+
+  @override
+  String get paymentCardSubtitle => 'فيزا أو ماستركارد • بوابة دفع خارجية';
+
+  @override
+  String get paymentWalletTitle => 'محفظة إلكترونية';
+
+  @override
+  String get paymentWalletSubtitle => 'أي محفظة مصرية على رقم موبايلك';
+
+  @override
+  String get paymentFawryTitle => 'فوري';
+
+  @override
+  String get paymentFawrySubtitle => 'ادفع بالرقم المرجعي خلال 24 ساعة';
+
+  @override
+  String get paymentInstapayTitle => 'إنستا باي';
+
+  @override
+  String get paymentInstapaySubtitle => 'تحويل لحساب الجمعية ثم مراجعة الإثبات';
+
+  @override
+  String get donationSecureNotice =>
+      'الدفع آمن ومشفّر. لا نحفظ بيانات البطاقة أبدًا؛ يتم إدخالها على بوابة الدفع فقط.';
+
+  @override
+  String get donationReviewButton => 'مراجعة التبرع';
+
+  @override
+  String get donationReviewHeading => 'خطوة أخيرة للخير';
+
+  @override
+  String get donationReviewSubtitle =>
+      'راجع التفاصيل قبل الانتقال لبوابة الدفع الآمنة.';
+
+  @override
+  String get donationRowCase => 'الحالة';
+
+  @override
+  String get donationRowAmount => 'المبلغ';
+
+  @override
+  String get donationRowMethod => 'طريقة الدفع';
+
+  @override
+  String get donationRowDonor => 'اسم المتبرع';
+
+  @override
+  String donationNoFees(String amount) {
+    return '$amount • بدون رسوم إضافية';
+  }
+
+  @override
+  String get donationAnonymousDonor => 'متبرع مجهول';
+
+  @override
+  String donationYourMessage(String message) {
+    return 'رسالتك: «$message»';
+  }
+
+  @override
+  String get donationTermsNotice =>
+      'بالاستمرار، توافق على شروط التبرع وسياسة الاسترداد.';
+
+  @override
+  String donationConfirmPay(String amount) {
+    return 'تأكيد ودفع $amount';
+  }
+
+  @override
+  String get gatewayExternalNotice => 'صفحة خارجية مشفرة • payments.example.eg';
+
+  @override
+  String get gatewaySecurePayment => 'دفع آمن';
+
+  @override
+  String get gatewayBeneficiary => 'الجمعية المستفيدة: أهل الخير';
+
+  @override
+  String get gatewayAreaTitle => 'مساحة بوابة الدفع';
+
+  @override
+  String get gatewayAreaMessage =>
+      'سيتم إدخال بيانات البطاقة داخل صفحة مزوّد الدفع المعتمد، وليس داخل تطبيق خير.';
+
+  @override
+  String get gatewayContinue => 'متابعة الدفع لدى المزوّد';
+
+  @override
+  String get gatewayReturnNote => 'بعد إتمام العملية هترجع تلقائيًا إلى خير';
+
+  @override
+  String get gatewayBackWithoutPaying => 'العودة بدون دفع';
+
+  @override
+  String donationSuccessHeading(String amount) {
+    return '$amount.. وأمل كبير';
+  }
+
+  @override
+  String get donationSuccessMessage =>
+      'تم الدفع وتأكيد استلام الجمعية. هنبلغك بكل جديد لحد وصول الدعم للمستفيد.';
+
+  @override
+  String get donationStatusConfirmed => 'مؤكد';
+
+  @override
+  String donationReceiptNumber(String number) {
+    return 'إيصال #$number';
+  }
+
+  @override
+  String donationPaidVia(String method) {
+    return '$method • بوابة دفع خارجية';
+  }
+
+  @override
+  String donationDonatedAs(String name) {
+    return '$name • تبرع باسمك';
+  }
+
+  @override
+  String get donationShareReceipt => 'مشاركة الإيصال';
+
+  @override
+  String get donationBackHome => 'العودة للرئيسية';
+
+  @override
+  String get donationTrack => 'تتبع تبرعي';
+
+  @override
+  String get donationFailedHeading => 'التبرع لسه ما تمش';
+
+  @override
+  String donationFailedMessage(String amount) {
+    return 'البنك رفض العملية. لم يتم خصم $amount. تقدر تجرب تاني أو تختار طريقة دفع مختلفة.';
+  }
+
+  @override
+  String donationAttempt(String number, String date) {
+    return 'محاولة #$number • $date';
+  }
+
+  @override
+  String get donationStatusFailed => 'فشل الدفع';
+
+  @override
+  String get donationChangeMethod => 'تغيير طريقة الدفع';
+
+  @override
+  String get donationContactSupport => 'تواصل مع الدعم';
+
+  @override
+  String get donationTryAgain => 'حاول مرة تانية';
+
+  @override
+  String get donationPendingHeading => 'تبرعك قيد المراجعة';
+
+  @override
+  String donationPendingMessage(String amount) {
+    return 'استلمنا طلبك بقيمة $amount. بنستنى تأكيد مزوّد الدفع، وهنبعتلك إشعار أول ما يتأكد.';
+  }
+
+  @override
+  String donationOrder(String number, String date) {
+    return 'طلب #$number • $date';
+  }
+
+  @override
+  String get donationStatusPending => 'قيد الانتظار';
+
+  @override
+  String get donationPendingNotice =>
+      'ما تعيدش الدفع لنفس الطلب. التأكيد عادة بيتم خلال 15 دقيقة.';
+
+  @override
+  String get donationFollowStatus => 'متابعة حالة التبرع';
 }
