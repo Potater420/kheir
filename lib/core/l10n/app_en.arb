@@ -48,19 +48,25 @@
   "errorForbidden": "You don't have permission to do that.",
   "errorTooManyRequests": "Too many attempts. Please try again later.",
   "errorServer": "The server had a problem. Please try again later.",
-    "verifyTitle": "Verify your email",
+  "verifyTitle": "Verify your email",
   "verifyHeading": "We sent you a code",
   "verifyInstruction": "Enter the {count}-digit code sent to {email}",
   "@verifyInstruction": {
     "placeholders": {
-      "count": {"type": "int"},
-      "email": {"type": "String"}
+      "count": {
+        "type": "int"
+      },
+      "email": {
+        "type": "String"
+      }
     }
   },
   "verifyResendIn": "Resend code in {time}",
   "@verifyResendIn": {
     "placeholders": {
-      "time": {"type": "String"}
+      "time": {
+        "type": "String"
+      }
     }
   },
   "verifyResend": "Resend code",
@@ -68,7 +74,7 @@
   "verifySecurityNotice": "Never share this code with anyone, even if they say they're from Kheir.",
   "verifyConfirm": "Confirm and continue",
   "verifyIncomplete": "Enter the full code",
-    "navHome": "Home",
+  "navHome": "Home",
   "navCases": "Cases",
   "navAssistant": "Assistant",
   "navVolunteer": "Volunteer",
@@ -79,21 +85,29 @@
   "amountEgp": "EGP {amount}",
   "@amountEgp": {
     "placeholders": {
-      "amount": {"type": "String"}
+      "amount": {
+        "type": "String"
+      }
     }
   },
   "homeGreeting": "Hello, {name}",
   "@homeGreeting": {
     "placeholders": {
-      "name": {"type": "String"}
+      "name": {
+        "type": "String"
+      }
     }
   },
   "homeImpactTitle": "Your kindness so far",
   "homeImpactDetail": "{cases} cases · {hours} volunteer hours",
   "@homeImpactDetail": {
     "placeholders": {
-      "cases": {"type": "int"},
-      "hours": {"type": "int"}
+      "cases": {
+        "type": "int"
+      },
+      "hours": {
+        "type": "int"
+      }
     }
   },
   "homeAssistantPrompt": "Ask: Where is my donation?",
@@ -111,7 +125,9 @@
   "casesVerifiedCount": "{count} verified cases",
   "@casesVerifiedCount": {
     "placeholders": {
-      "count": {"type": "int"}
+      "count": {
+        "type": "int"
+      }
     }
   },
   "casesSortUrgent": "Most urgent first",
@@ -122,27 +138,37 @@
   "caseRaisedOfTarget": "{raised} of {target}",
   "@caseRaisedOfTarget": {
     "placeholders": {
-      "raised": {"type": "String"},
-      "target": {"type": "String"}
+      "raised": {
+        "type": "String"
+      },
+      "target": {
+        "type": "String"
+      }
     }
   },
   "caseRemainingFunded": "{remaining} remaining · {percent}% funded",
   "@caseRemainingFunded": {
     "placeholders": {
-      "remaining": {"type": "String"},
-      "percent": {"type": "int"}
+      "remaining": {
+        "type": "String"
+      },
+      "percent": {
+        "type": "int"
+      }
     }
   },
   "caseUpdatesTitle": "Latest updates",
   "caseDonateNow": "Donate now · {amount} remaining",
   "@caseDonateNow": {
     "placeholders": {
-      "amount": {"type": "String"}
+      "amount": {
+        "type": "String"
+      }
     }
   },
   "caseCompletedNote": "This case is fully funded. Thank you!",
   "caseClosedNote": "This case is closed.",
-    "currencyEgp": "EGP",
+  "currencyEgp": "EGP",
   "donationTitleAmount": "Your donation makes a difference",
   "donationTitleMethod": "Choose payment method",
   "donationTitleReview": "Review your donation",
@@ -156,15 +182,23 @@
   "donationCaseChip": "{category} • Case #{code}",
   "@donationCaseChip": {
     "placeholders": {
-      "category": {"type": "String"},
-      "code": {"type": "String"}
+      "category": {
+        "type": "String"
+      },
+      "code": {
+        "type": "String"
+      }
     }
   },
   "donationRemainingOfTarget": "{remaining} remaining of a {target} goal",
   "@donationRemainingOfTarget": {
     "placeholders": {
-      "remaining": {"type": "String"},
-      "target": {"type": "String"}
+      "remaining": {
+        "type": "String"
+      },
+      "target": {
+        "type": "String"
+      }
     }
   },
   "donationHowMuch": "How much would you like to give?",
@@ -172,8 +206,12 @@
   "donationAmountRange": "Enter an amount between {min} and {max}",
   "@donationAmountRange": {
     "placeholders": {
-      "min": {"type": "String"},
-      "max": {"type": "String"}
+      "min": {
+        "type": "String"
+      },
+      "max": {
+        "type": "String"
+      }
     }
   },
   "donationAnonymous": "Donate without showing my name",
@@ -183,7 +221,9 @@
   "donationContinue": "Continue • {amount}",
   "@donationContinue": {
     "placeholders": {
-      "amount": {"type": "String"}
+      "amount": {
+        "type": "String"
+      }
     }
   },
   "paymentCardTitle": "Bank card",
@@ -205,21 +245,27 @@
   "donationNoFees": "{amount} • no extra fees",
   "@donationNoFees": {
     "placeholders": {
-      "amount": {"type": "String"}
+      "amount": {
+        "type": "String"
+      }
     }
   },
   "donationAnonymousDonor": "Anonymous donor",
   "donationYourMessage": "Your message: “{message}”",
   "@donationYourMessage": {
     "placeholders": {
-      "message": {"type": "String"}
+      "message": {
+        "type": "String"
+      }
     }
   },
   "donationTermsNotice": "By continuing, you agree to the donation terms and refund policy.",
   "donationConfirmPay": "Confirm and pay {amount}",
   "@donationConfirmPay": {
     "placeholders": {
-      "amount": {"type": "String"}
+      "amount": {
+        "type": "String"
+      }
     }
   },
   "gatewayExternalNotice": "External encrypted page • payments.example.eg",
@@ -233,7 +279,9 @@
   "donationSuccessHeading": "{amount}.. and great hope",
   "@donationSuccessHeading": {
     "placeholders": {
-      "amount": {"type": "String"}
+      "amount": {
+        "type": "String"
+      }
     }
   },
   "donationSuccessMessage": "Payment done and the charity confirmed receipt. We will keep you posted until the support reaches the beneficiary.",
@@ -241,19 +289,25 @@
   "donationReceiptNumber": "Receipt #{number}",
   "@donationReceiptNumber": {
     "placeholders": {
-      "number": {"type": "String"}
+      "number": {
+        "type": "String"
+      }
     }
   },
   "donationPaidVia": "{method} • external payment gateway",
   "@donationPaidVia": {
     "placeholders": {
-      "method": {"type": "String"}
+      "method": {
+        "type": "String"
+      }
     }
   },
   "donationDonatedAs": "{name} • donated under your name",
   "@donationDonatedAs": {
     "placeholders": {
-      "name": {"type": "String"}
+      "name": {
+        "type": "String"
+      }
     }
   },
   "donationShareReceipt": "Share receipt",
@@ -263,14 +317,20 @@
   "donationFailedMessage": "The bank declined the operation. {amount} was not charged. You can try again or choose a different payment method.",
   "@donationFailedMessage": {
     "placeholders": {
-      "amount": {"type": "String"}
+      "amount": {
+        "type": "String"
+      }
     }
   },
   "donationAttempt": "Attempt #{number} • {date}",
   "@donationAttempt": {
     "placeholders": {
-      "number": {"type": "String"},
-      "date": {"type": "String"}
+      "number": {
+        "type": "String"
+      },
+      "date": {
+        "type": "String"
+      }
     }
   },
   "donationStatusFailed": "Payment failed",
@@ -281,17 +341,118 @@
   "donationPendingMessage": "We received your {amount} request. We are waiting for the payment provider's confirmation and will notify you once it is confirmed.",
   "@donationPendingMessage": {
     "placeholders": {
-      "amount": {"type": "String"}
+      "amount": {
+        "type": "String"
+      }
     }
   },
   "donationOrder": "Order #{number} • {date}",
   "@donationOrder": {
     "placeholders": {
-      "number": {"type": "String"},
-      "date": {"type": "String"}
+      "number": {
+        "type": "String"
+      },
+      "date": {
+        "type": "String"
+      }
     }
   },
   "donationStatusPending": "Pending",
   "donationPendingNotice": "Do not pay again for the same order. Confirmation usually takes up to 15 minutes.",
-  "donationFollowStatus": "Follow donation status"
+  "donationFollowStatus": "Follow donation status",
+  "profileMyDonations": "My donations",
+  "donationStatusRefunded": "Refunded",
+  "historyTitle": "My donations.. stories of good",
+  "historyAll": "All donations",
+  "historyFilterStatus": "Status",
+  "historyFilterTitle": "Filter by status",
+  "historySummary": "Confirmed total {total} · {count, plural, =1{1 donation} other{{count} donations}}",
+  "@historySummary": {
+    "placeholders": {
+      "total": {
+        "type": "String"
+      },
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "historyEmptyTitle": "No donations yet",
+  "historyEmptyMessage": "Your donations will appear here.",
+  "historyItemMeta": "#{number} • {date}",
+  "@historyItemMeta": {
+    "placeholders": {
+      "number": {
+        "type": "String"
+      },
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "detailTitle": "Track your donation",
+  "detailJourney": "Your donation journey",
+  "detailCharityLine": "Ahl Al Khair charity • Case #{code}",
+  "@detailCharityLine": {
+    "placeholders": {
+      "code": {
+        "type": "String"
+      }
+    }
+  },
+  "detailPaidLine": "Paid with {method} • {date}",
+  "@detailPaidLine": {
+    "placeholders": {
+      "method": {
+        "type": "String"
+      },
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "detailQuestion": "I have a question about this donation",
+  "detailDownload": "Download receipt",
+  "detailShare": "Share",
+  "timelineCreated": "Donation created",
+  "timelineDone": "Paid securely",
+  "timelineReceived": "Charity confirmed receipt",
+  "timelineDelivered": "Support delivered to the beneficiary",
+  "timelineDeliveredNext": "Next step • we will notify you",
+  "timelineAwaiting": "Waiting for the payment provider",
+  "timelineAwaitingHint": "We will notify you once it is confirmed",
+  "timelineFailed": "Payment was declined",
+  "timelineRefunded": "Amount refunded",
+  "notificationsTitle": "Notifications",
+  "notificationsMarkAll": "Mark all as read",
+  "notificationsNewCount": "{count} new",
+  "@notificationsNewCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "notificationsToday": "Today",
+  "notificationsEarlier": "Earlier",
+  "notificationsEmptyTitle": "You are all caught up",
+  "notificationsEmptyMessage": "New notifications will show up here.",
+  "notificationsDismiss": "Dismiss",
+  "timeNow": "Just now",
+  "timeMinutesAgo": "{count, plural, =1{1 minute ago} other{{count} minutes ago}}",
+  "@timeMinutesAgo": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "timeHoursAgo": "{count, plural, =1{1 hour ago} other{{count} hours ago}}",
+  "@timeHoursAgo": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  }
 }

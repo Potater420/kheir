@@ -10,9 +10,23 @@ class DonationsRepositoryImpl implements DonationsRepository {
   final DonationsRemoteDataSource _remote;
 
   @override
-  Future<Result<Donation>> createDonation(DonationRequest request) async {
+  Future<Result<Donation>> createDonation(DonationRequest request) {
+    return _guard(() => _remote.createDonation(request));
+  }
+
+  @override
+  Future<Result<List<Donation>>> getDonations() {
+    return _guard(_remote.getDonations);
+  }
+
+  @override
+  Future<Result<Donation>> getDonation(String id) {
+    return _guard(() => _remote.getDonation(id));
+  }
+
+  Future<Result<T>> _guard<T>(Future<T> Function() action) async {
     try {
-      return Success(await _remote.createDonation(request));
+      return Success(await action());
     } on FailureException catch (error) {
       return Err(error.failure);
     }

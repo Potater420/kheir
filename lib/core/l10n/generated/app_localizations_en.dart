@@ -577,4 +577,148 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get donationFollowStatus => 'Follow donation status';
+
+  @override
+  String get profileMyDonations => 'My donations';
+
+  @override
+  String get donationStatusRefunded => 'Refunded';
+
+  @override
+  String get historyTitle => 'My donations.. stories of good';
+
+  @override
+  String get historyAll => 'All donations';
+
+  @override
+  String get historyFilterStatus => 'Status';
+
+  @override
+  String get historyFilterTitle => 'Filter by status';
+
+  @override
+  String historySummary(String total, int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count donations',
+      one: '1 donation',
+    );
+    return 'Confirmed total $total · $_temp0';
+  }
+
+  @override
+  String get historyEmptyTitle => 'No donations yet';
+
+  @override
+  String get historyEmptyMessage => 'Your donations will appear here.';
+
+  @override
+  String historyItemMeta(String number, String date) {
+    return '#$number • $date';
+  }
+
+  @override
+  String get detailTitle => 'Track your donation';
+
+  @override
+  String get detailJourney => 'Your donation journey';
+
+  @override
+  String detailCharityLine(String code) {
+    return 'Ahl Al Khair charity • Case #$code';
+  }
+
+  @override
+  String detailPaidLine(String method, String date) {
+    return 'Paid with $method • $date';
+  }
+
+  @override
+  String get detailQuestion => 'I have a question about this donation';
+
+  @override
+  String get detailDownload => 'Download receipt';
+
+  @override
+  String get detailShare => 'Share';
+
+  @override
+  String get timelineCreated => 'Donation created';
+
+  @override
+  String get timelineDone => 'Paid securely';
+
+  @override
+  String get timelineReceived => 'Charity confirmed receipt';
+
+  @override
+  String get timelineDelivered => 'Support delivered to the beneficiary';
+
+  @override
+  String get timelineDeliveredNext => 'Next step • we will notify you';
+
+  @override
+  String get timelineAwaiting => 'Waiting for the payment provider';
+
+  @override
+  String get timelineAwaitingHint => 'We will notify you once it is confirmed';
+
+  @override
+  String get timelineFailed => 'Payment was declined';
+
+  @override
+  String get timelineRefunded => 'Amount refunded';
+
+  @override
+  String get notificationsTitle => 'Notifications';
+
+  @override
+  String get notificationsMarkAll => 'Mark all as read';
+
+  @override
+  String notificationsNewCount(int count) {
+    return '$count new';
+  }
+
+  @override
+  String get notificationsToday => 'Today';
+
+  @override
+  String get notificationsEarlier => 'Earlier';
+
+  @override
+  String get notificationsEmptyTitle => 'You are all caught up';
+
+  @override
+  String get notificationsEmptyMessage =>
+      'New notifications will show up here.';
+
+  @override
+  String get notificationsDismiss => 'Dismiss';
+
+  @override
+  String get timeNow => 'Just now';
+
+  @override
+  String timeMinutesAgo(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count minutes ago',
+      one: '1 minute ago',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String timeHoursAgo(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count hours ago',
+      one: '1 hour ago',
+    );
+    return '$_temp0';
+  }
 }

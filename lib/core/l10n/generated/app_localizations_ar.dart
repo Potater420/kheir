@@ -566,4 +566,157 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get donationFollowStatus => 'متابعة حالة التبرع';
+
+  @override
+  String get profileMyDonations => 'تبرعاتي';
+
+  @override
+  String get donationStatusRefunded => 'مسترد';
+
+  @override
+  String get historyTitle => 'تبرعاتي.. حكايات خير';
+
+  @override
+  String get historyAll => 'كل التبرعات';
+
+  @override
+  String get historyFilterStatus => 'الحالة';
+
+  @override
+  String get historyFilterTitle => 'تصفية حسب الحالة';
+
+  @override
+  String historySummary(String total, int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count تبرع',
+      many: '$count تبرعًا',
+      few: '$count تبرعات',
+      two: 'تبرعان',
+      one: 'تبرع واحد',
+      zero: 'لا تبرعات',
+    );
+    return 'إجمالي مؤكد $total · $_temp0';
+  }
+
+  @override
+  String get historyEmptyTitle => 'لسه مفيش تبرعات';
+
+  @override
+  String get historyEmptyMessage => 'تبرعاتك هتظهر هنا.';
+
+  @override
+  String historyItemMeta(String number, String date) {
+    return '#$number • $date';
+  }
+
+  @override
+  String get detailTitle => 'تتبع تبرعك';
+
+  @override
+  String get detailJourney => 'رحلة تبرعك';
+
+  @override
+  String detailCharityLine(String code) {
+    return 'جمعية أهل الخير • حالة #$code';
+  }
+
+  @override
+  String detailPaidLine(String method, String date) {
+    return 'دفع بـ$method • $date';
+  }
+
+  @override
+  String get detailQuestion => 'عندي سؤال عن التبرع';
+
+  @override
+  String get detailDownload => 'تحميل الإيصال';
+
+  @override
+  String get detailShare => 'مشاركة';
+
+  @override
+  String get timelineCreated => 'تم إنشاء التبرع';
+
+  @override
+  String get timelineDone => 'تم الدفع بأمان';
+
+  @override
+  String get timelineReceived => 'أكدت الجمعية الاستلام';
+
+  @override
+  String get timelineDelivered => 'توصيل الدعم للمستفيد';
+
+  @override
+  String get timelineDeliveredNext => 'الخطوة التالية • هنبعتلك إشعار';
+
+  @override
+  String get timelineAwaiting => 'في انتظار مزوّد الدفع';
+
+  @override
+  String get timelineAwaitingHint => 'هنبعتلك إشعار أول ما يتأكد';
+
+  @override
+  String get timelineFailed => 'تم رفض الدفع';
+
+  @override
+  String get timelineRefunded => 'تم استرداد المبلغ';
+
+  @override
+  String get notificationsTitle => 'إشعارات الخير';
+
+  @override
+  String get notificationsMarkAll => 'تحديد الكل كمقروء';
+
+  @override
+  String notificationsNewCount(int count) {
+    return '$count جديدة';
+  }
+
+  @override
+  String get notificationsToday => 'النهارده';
+
+  @override
+  String get notificationsEarlier => 'قبل كده';
+
+  @override
+  String get notificationsEmptyTitle => 'مفيش إشعارات جديدة';
+
+  @override
+  String get notificationsEmptyMessage => 'الإشعارات الجديدة هتظهر هنا.';
+
+  @override
+  String get notificationsDismiss => 'إخفاء';
+
+  @override
+  String get timeNow => 'دلوقتي';
+
+  @override
+  String timeMinutesAgo(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'منذ $count دقيقة',
+      many: 'منذ $count دقيقة',
+      few: 'منذ $count دقائق',
+      two: 'منذ دقيقتين',
+      one: 'منذ دقيقة',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String timeHoursAgo(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'منذ $count ساعة',
+      many: 'منذ $count ساعة',
+      few: 'منذ $count ساعات',
+      two: 'منذ ساعتين',
+      one: 'منذ ساعة',
+    );
+    return '$_temp0';
+  }
 }

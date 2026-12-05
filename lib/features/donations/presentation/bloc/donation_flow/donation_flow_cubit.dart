@@ -12,14 +12,12 @@ part 'donation_flow_state.dart';
 /// Runs the whole donation flow on one screen: amount, payment method,
 /// review, gateway and the result.
 class DonationFlowCubit extends Cubit<DonationFlowState> {
-  DonationFlowCubit({
-    required this._createDonation,
-    required this.charityCase,
-  }) : super(
-          DonationFlowState(
-            amount: charityCase.remaining >= 500 ? 500 : charityCase.remaining,
-          ),
-        );
+  DonationFlowCubit({required this._createDonation, required this.charityCase})
+    : super(
+        DonationFlowState(
+          amount: charityCase.remaining >= 500 ? 500 : charityCase.remaining,
+        ),
+      );
 
   final CreateDonation _createDonation;
   final CharityCase charityCase;
@@ -53,8 +51,7 @@ class DonationFlowCubit extends Cubit<DonationFlowState> {
       DonationStep.gateway ||
       DonationStep.success ||
       DonationStep.failed ||
-      DonationStep.pending =>
-        null,
+      DonationStep.pending => null,
     };
     if (target != null) emit(state.copyWith(step: target));
   }
@@ -70,8 +67,7 @@ class DonationFlowCubit extends Cubit<DonationFlowState> {
       DonationStep.amount ||
       DonationStep.success ||
       DonationStep.failed ||
-      DonationStep.pending =>
-        null,
+      DonationStep.pending => null,
     };
     if (target == null) return false;
     emit(state.copyWith(step: target));
@@ -92,6 +88,8 @@ class DonationFlowCubit extends Cubit<DonationFlowState> {
     final result = await _createDonation(
       DonationRequest(
         caseId: charityCase.id,
+        caseTitle: charityCase.title,
+        caseCode: charityCase.code,
         amount: amount,
         method: state.method,
         anonymous: state.anonymous,
@@ -110,6 +108,7 @@ class DonationFlowCubit extends Cubit<DonationFlowState> {
             step: switch (value.status) {
               DonationStatus.confirmed => DonationStep.success,
               DonationStatus.failed => DonationStep.failed,
+              DonationStatus.refunded => DonationStep.failed,
               DonationStatus.pending => DonationStep.pending,
             },
           ),

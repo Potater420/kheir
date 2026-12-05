@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
@@ -5,18 +7,32 @@ import 'package:go_router/go_router.dart';
 import '../../../core/l10n/generated/app_localizations.dart';
 import '../../../core/router/app_router.dart';
 import '../../auth/presentation/bloc/auth_session/auth_session_cubit.dart';
+import '../../notifications/presentation/bloc/notifications/notifications_cubit.dart';
 
 /// The frame around the five main tabs. It also acts as the session guard:
 /// if the session ends anywhere in the app, it sends the person to login.
-class AppShell extends StatelessWidget {
+class AppShell extends StatefulWidget {
   const AppShell({required this.navigationShell, super.key});
 
   final StatefulNavigationShell navigationShell;
 
   @override
+  State<AppShell> createState() => _AppShellState();
+}
+
+class _AppShellState extends State<AppShell> {
+  @override
+  void initState() {
+    super.initState();
+    // The bell on Home needs the unread count as soon as the tabs open.
+    unawaited(context.read<NotificationsCubit>().load());
+  }
+
+  @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
     final scheme = Theme.of(context).colorScheme;
+    final navigationShell = widget.navigationShell;
 
     return BlocListener<AuthSessionCubit, AuthSessionState>(
       listenWhen: (previous, current) =>

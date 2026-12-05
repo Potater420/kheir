@@ -13,6 +13,7 @@ import '../../../../core/utils/formatters.dart';
 import '../../../../core/utils/localized_messages.dart';
 import '../../../../core/widgets/error_view.dart';
 import '../../../auth/presentation/bloc/auth_session/auth_session_cubit.dart';
+import '../../../notifications/presentation/bloc/notifications/notifications_cubit.dart';
 import '../../domain/entities/charity_case.dart';
 import '../bloc/cases/cases_cubit.dart';
 import '../bloc/home/home_cubit.dart';
@@ -57,9 +58,31 @@ class HomeScreen extends StatelessWidget {
                       AppSpacing.xxl,
                     ),
                     children: [
-                      Text(
-                        l10n.homeGreeting(firstName),
-                        style: theme.textTheme.headlineSmall,
+                      Row(
+                        children: [
+                          Expanded(
+                            child: Text(
+                              l10n.homeGreeting(firstName),
+                              style: theme.textTheme.headlineSmall,
+                            ),
+                          ),
+                          BlocBuilder<NotificationsCubit, NotificationsState>(
+                            builder: (context, notifications) => IconButton(
+                              tooltip: l10n.notificationsTitle,
+                              onPressed: () => unawaited(
+                                context.push(AppRoutes.notifications),
+                              ),
+                              icon: Badge(
+                                isLabelVisible: notifications.unreadCount > 0,
+                                label: Text('${notifications.unreadCount}'),
+                                child: const Icon(
+                                  Icons.notifications_none,
+                                  size: 26,
+                                ),
+                              ),
+                            ),
+                          ),
+                        ],
                       ),
                       const SizedBox(height: AppSpacing.l),
                       Container(
@@ -118,9 +141,9 @@ class HomeScreen extends StatelessWidget {
                               label: categoryLabel(l10n, category),
                               onTap: () {
                                 unawaited(
-                                  context
-                                      .read<CasesCubit>()
-                                      .setCategory(category),
+                                  context.read<CasesCubit>().setCategory(
+                                    category,
+                                  ),
                                 );
                                 context.go(AppRoutes.cases);
                               },
