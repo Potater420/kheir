@@ -2,8 +2,10 @@ import 'dart:async';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:go_router/go_router.dart';
 
 import '../../../../core/l10n/generated/app_localizations.dart';
+import '../../../../core/router/app_router.dart';
 import '../../../../core/theme/app_colors.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/utils/formatters.dart';
@@ -56,8 +58,12 @@ class CaseDetailScreen extends StatelessWidget {
                                 ),
                                 textStyle: theme.textTheme.labelLarge,
                               ),
-                              // The donation flow is built in Phase 3.
-                              onPressed: () {},
+                              onPressed: () => unawaited(
+                                context.push(
+                                  AppRoutes.donatePath(item.id),
+                                  extra: item,
+                                ),
+                              ),
                               child: Text(
                                 l10n.caseDonateNow(
                                   formatEgp(context, item.remaining),
@@ -82,13 +88,13 @@ class CaseDetailScreen extends StatelessWidget {
                   ),
                 ),
           body: switch (state.status) {
-            CaseDetailStatus.loading =>
-              const Center(child: CircularProgressIndicator()),
+            CaseDetailStatus.loading => const Center(
+              child: CircularProgressIndicator(),
+            ),
             CaseDetailStatus.failure => ErrorView(
-                message: failureMessage(l10n, state.failure!),
-                onRetry: () =>
-                    unawaited(context.read<CaseDetailCubit>().load()),
-              ),
+              message: failureMessage(l10n, state.failure!),
+              onRetry: () => unawaited(context.read<CaseDetailCubit>().load()),
+            ),
             CaseDetailStatus.loaded => _Body(item: item!),
           },
         );

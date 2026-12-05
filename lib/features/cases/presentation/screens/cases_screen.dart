@@ -24,9 +24,11 @@ class CasesScreen extends StatefulWidget {
 
 class _CasesScreenState extends State<CasesScreen> {
   final _searchController = TextEditingController();
+  Timer? _debounce;
 
   @override
   void dispose() {
+    _debounce?.cancel();
     _searchController.dispose();
     super.dispose();
   }
@@ -39,9 +41,9 @@ class _CasesScreenState extends State<CasesScreen> {
     final cubit = context.read<CasesCubit>();
 
     OutlineInputBorder searchBorder() => OutlineInputBorder(
-          borderRadius: BorderRadius.circular(AppRadius.m),
-          borderSide: BorderSide(color: scheme.outline),
-        );
+      borderRadius: BorderRadius.circular(AppRadius.m),
+      borderSide: BorderSide(color: scheme.outline),
+    );
 
     return Scaffold(
       body: SafeArea(
@@ -64,7 +66,14 @@ class _CasesScreenState extends State<CasesScreen> {
               padding: const EdgeInsets.symmetric(horizontal: AppSpacing.xl),
               child: TextField(
                 controller: _searchController,
-                onChanged: (value) => unawaited(cubit.setQuery(value)),
+                onChanged: (value) {
+                  // Wait until the person stops typing before searching.
+                  _debounce?.cancel();
+                  _debounce = Timer(
+                    const Duration(milliseconds: 350),
+                    () => unawaited(cubit.setQuery(value)),
+                  );
+                },
                 textInputAction: TextInputAction.search,
                 decoration: InputDecoration(
                   hintText: l10n.casesSearchHint,
@@ -111,6 +120,16 @@ class _CasesScreenState extends State<CasesScreen> {
               },
             ),
             const SizedBox(height: AppSpacing.s),
+            BlocBuilder<CasesCubit, CasesState>(
+              buildWhen: (previous, current) =>
+                  previous.status != current.status,
+              builder: (context, state) => SizedBox(
+                height: 3,
+                child: state.status == CasesStatus.loading
+                    ? const LinearProgressIndicator(minHeight: 3)
+                    : null,
+              ),
+            ),
             Expanded(
               child: BlocBuilder<CasesCubit, CasesState>(
                 builder: (context, state) {

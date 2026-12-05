@@ -11,12 +11,15 @@ import '../../features/auth/presentation/bloc/verify_code/verify_code_cubit.dart
 import '../../features/auth/presentation/screens/login_screen.dart';
 import '../../features/auth/presentation/screens/register_screen.dart';
 import '../../features/auth/presentation/screens/verify_email_screen.dart';
+import '../../features/cases/domain/entities/charity_case.dart';
 import '../../features/cases/presentation/bloc/case_detail/case_detail_cubit.dart';
 import '../../features/cases/presentation/bloc/cases/cases_cubit.dart';
 import '../../features/cases/presentation/bloc/home/home_cubit.dart';
 import '../../features/cases/presentation/screens/case_detail_screen.dart';
 import '../../features/cases/presentation/screens/cases_screen.dart';
 import '../../features/cases/presentation/screens/home_screen.dart';
+import '../../features/donations/presentation/bloc/donation_flow/donation_flow_cubit.dart';
+import '../../features/donations/presentation/screens/donation_flow_screen.dart';
 import '../../features/profile/presentation/screens/profile_screen.dart';
 import '../../features/shell/presentation/app_shell.dart';
 import '../../features/shell/presentation/screens/coming_soon_screen.dart';
@@ -35,6 +38,10 @@ abstract final class AppRoutes {
   static const String volunteer = '/volunteer';
   static const String profile = '/profile';
   static const String caseDetail = '/cases/:id';
+
+  static const String donate = '/cases/:id/donate';
+
+  static String donatePath(String id) => '/cases/$id/donate';
 
   static String caseDetailPath(String id) => '/cases/$id';
 }
@@ -164,6 +171,21 @@ GoRouter createRouter() {
             return cubit;
           },
           child: const CaseDetailScreen(),
+        ),
+      ),
+      GoRoute(
+        path: AppRoutes.donate,
+        parentNavigatorKey: _rootNavigatorKey,
+        // Without the case (for example after a restart) go back to its page.
+        redirect: (context, state) => state.extra is CharityCase
+            ? null
+            : AppRoutes.caseDetailPath(state.pathParameters['id']!),
+        builder: (context, state) => BlocProvider(
+          create: (_) => DonationFlowCubit(
+            createDonation: sl(),
+            charityCase: state.extra! as CharityCase,
+          ),
+          child: const DonationFlowScreen(),
         ),
       ),
     ],

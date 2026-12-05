@@ -17,6 +17,11 @@ import '../../features/cases/domain/repositories/cases_repository.dart';
 import '../../features/cases/domain/usecases/get_case.dart';
 import '../../features/cases/domain/usecases/get_cases.dart';
 import '../../features/cases/domain/usecases/get_impact_summary.dart';
+import '../../features/donations/data/datasources/donations_remote_datasource.dart';
+import '../../features/donations/data/datasources/mock_donations_datasource.dart';
+import '../../features/donations/data/repositories/donations_repository_impl.dart';
+import '../../features/donations/domain/repositories/donations_repository.dart';
+import '../../features/donations/domain/usecases/create_donation.dart';
 import '../network/api_client.dart';
 import '../network/session_events.dart';
 import '../storage/token_storage.dart';
@@ -29,6 +34,7 @@ Future<void> initDependencies() async {
   _registerCore();
   _registerAuth();
   _registerCases();
+  _registerDonations();
 }
 
 void _registerCore() {
@@ -62,4 +68,16 @@ void _registerCases() {
     ..registerLazySingleton(() => GetCases(sl()))
     ..registerLazySingleton(() => GetCase(sl()))
     ..registerLazySingleton(() => GetImpactSummary(sl()));
+}
+
+void _registerDonations() {
+  sl
+    // Later: replace MockDonationsDataSource with the Dio + real gateway one.
+    ..registerLazySingleton<DonationsRemoteDataSource>(
+      MockDonationsDataSource.new,
+    )
+    ..registerLazySingleton<DonationsRepository>(
+      () => DonationsRepositoryImpl(sl()),
+    )
+    ..registerLazySingleton(() => CreateDonation(sl()));
 }

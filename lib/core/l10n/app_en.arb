@@ -141,5 +141,157 @@
     }
   },
   "caseCompletedNote": "This case is fully funded. Thank you!",
-  "caseClosedNote": "This case is closed."
+  "caseClosedNote": "This case is closed.",
+    "currencyEgp": "EGP",
+  "donationTitleAmount": "Your donation makes a difference",
+  "donationTitleMethod": "Choose payment method",
+  "donationTitleReview": "Review your donation",
+  "donationTitleGateway": "Secure payment gateway",
+  "donationTitleSuccess": "Your kindness arrived.. thank you",
+  "donationTitleFailed": "Payment could not be completed",
+  "donationTitlePending": "Confirming payment",
+  "donationStepAmount": "Amount",
+  "donationStepPayment": "Payment",
+  "donationStepConfirm": "Confirm",
+  "donationCaseChip": "{category} • Case #{code}",
+  "@donationCaseChip": {
+    "placeholders": {
+      "category": {"type": "String"},
+      "code": {"type": "String"}
+    }
+  },
+  "donationRemainingOfTarget": "{remaining} remaining of a {target} goal",
+  "@donationRemainingOfTarget": {
+    "placeholders": {
+      "remaining": {"type": "String"},
+      "target": {"type": "String"}
+    }
+  },
+  "donationHowMuch": "How much would you like to give?",
+  "donationOtherAmount": "Or enter another amount",
+  "donationAmountRange": "Enter an amount between {min} and {max}",
+  "@donationAmountRange": {
+    "placeholders": {
+      "min": {"type": "String"},
+      "max": {"type": "String"}
+    }
+  },
+  "donationAnonymous": "Donate without showing my name",
+  "donationAnonymousNote": "Your name will only appear on your own receipt",
+  "donationMessageLabel": "Support message (optional)",
+  "donationAmountNotice": "Every contribution brings us closer to the goal, whatever the amount.",
+  "donationContinue": "Continue • {amount}",
+  "@donationContinue": {
+    "placeholders": {
+      "amount": {"type": "String"}
+    }
+  },
+  "paymentCardTitle": "Bank card",
+  "paymentCardSubtitle": "Visa or Mastercard • external payment gateway",
+  "paymentWalletTitle": "E-wallet",
+  "paymentWalletSubtitle": "Any Egyptian wallet on your mobile number",
+  "paymentFawryTitle": "Fawry",
+  "paymentFawrySubtitle": "Pay with a reference number within 24 hours",
+  "paymentInstapayTitle": "InstaPay",
+  "paymentInstapaySubtitle": "Transfer to the charity account, then proof is reviewed",
+  "donationSecureNotice": "Payment is secure and encrypted. We never store card details; they are entered on the payment gateway only.",
+  "donationReviewButton": "Review donation",
+  "donationReviewHeading": "One last step for good",
+  "donationReviewSubtitle": "Review the details before moving to the secure payment gateway.",
+  "donationRowCase": "Case",
+  "donationRowAmount": "Amount",
+  "donationRowMethod": "Payment method",
+  "donationRowDonor": "Donor name",
+  "donationNoFees": "{amount} • no extra fees",
+  "@donationNoFees": {
+    "placeholders": {
+      "amount": {"type": "String"}
+    }
+  },
+  "donationAnonymousDonor": "Anonymous donor",
+  "donationYourMessage": "Your message: “{message}”",
+  "@donationYourMessage": {
+    "placeholders": {
+      "message": {"type": "String"}
+    }
+  },
+  "donationTermsNotice": "By continuing, you agree to the donation terms and refund policy.",
+  "donationConfirmPay": "Confirm and pay {amount}",
+  "@donationConfirmPay": {
+    "placeholders": {
+      "amount": {"type": "String"}
+    }
+  },
+  "gatewayExternalNotice": "External encrypted page • payments.example.eg",
+  "gatewaySecurePayment": "Secure payment",
+  "gatewayBeneficiary": "Beneficiary charity: Ahl Al Khair",
+  "gatewayAreaTitle": "Payment gateway area",
+  "gatewayAreaMessage": "Card details are entered on the approved payment provider's page, not inside the Kheir app.",
+  "gatewayContinue": "Continue payment with provider",
+  "gatewayReturnNote": "After completing, you will return to Kheir automatically",
+  "gatewayBackWithoutPaying": "Back without paying",
+  "donationSuccessHeading": "{amount}.. and great hope",
+  "@donationSuccessHeading": {
+    "placeholders": {
+      "amount": {"type": "String"}
+    }
+  },
+  "donationSuccessMessage": "Payment done and the charity confirmed receipt. We will keep you posted until the support reaches the beneficiary.",
+  "donationStatusConfirmed": "Confirmed",
+  "donationReceiptNumber": "Receipt #{number}",
+  "@donationReceiptNumber": {
+    "placeholders": {
+      "number": {"type": "String"}
+    }
+  },
+  "donationPaidVia": "{method} • external payment gateway",
+  "@donationPaidVia": {
+    "placeholders": {
+      "method": {"type": "String"}
+    }
+  },
+  "donationDonatedAs": "{name} • donated under your name",
+  "@donationDonatedAs": {
+    "placeholders": {
+      "name": {"type": "String"}
+    }
+  },
+  "donationShareReceipt": "Share receipt",
+  "donationBackHome": "Back to home",
+  "donationTrack": "Track my donation",
+  "donationFailedHeading": "Donation not completed",
+  "donationFailedMessage": "The bank declined the operation. {amount} was not charged. You can try again or choose a different payment method.",
+  "@donationFailedMessage": {
+    "placeholders": {
+      "amount": {"type": "String"}
+    }
+  },
+  "donationAttempt": "Attempt #{number} • {date}",
+  "@donationAttempt": {
+    "placeholders": {
+      "number": {"type": "String"},
+      "date": {"type": "String"}
+    }
+  },
+  "donationStatusFailed": "Payment failed",
+  "donationChangeMethod": "Change payment method",
+  "donationContactSupport": "Contact support",
+  "donationTryAgain": "Try again",
+  "donationPendingHeading": "Your donation is under review",
+  "donationPendingMessage": "We received your {amount} request. We are waiting for the payment provider's confirmation and will notify you once it is confirmed.",
+  "@donationPendingMessage": {
+    "placeholders": {
+      "amount": {"type": "String"}
+    }
+  },
+  "donationOrder": "Order #{number} • {date}",
+  "@donationOrder": {
+    "placeholders": {
+      "number": {"type": "String"},
+      "date": {"type": "String"}
+    }
+  },
+  "donationStatusPending": "Pending",
+  "donationPendingNotice": "Do not pay again for the same order. Confirmation usually takes up to 15 minutes.",
+  "donationFollowStatus": "Follow donation status"
 }
