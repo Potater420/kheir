@@ -2,9 +2,12 @@ import 'dart:async';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:go_router/go_router.dart';
 
 import '../../../../core/l10n/generated/app_localizations.dart';
+import '../../../../core/router/app_router.dart';
 import '../../../../core/theme/app_spacing.dart';
+import '../../../../core/widgets/app_buttons.dart';
 import '../../../../core/widgets/primary_button.dart';
 import '../../../auth/presentation/bloc/auth_session/auth_session_cubit.dart';
 
@@ -51,6 +54,11 @@ class ProfileScreen extends StatelessWidget {
                   (user?.email as String?) ?? '',
                   style: theme.textTheme.bodySmall,
                 ),
+              ),
+              const SizedBox(height: AppSpacing.xxl),
+              SecondaryButton(
+                label: l10n.profileMyDonations,
+                onPressed: () => unawaited(context.push(AppRoutes.donations)),
               ),
               const Spacer(),
               PrimaryButton(

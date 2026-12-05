@@ -1,0 +1,85 @@
+import 'package:equatable/equatable.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+
+import '../../../../../core/error/failure.dart';
+import '../../../../../core/utils/results.dart';
+import '../../../domain/entities/app_notification.dart';
+import '../../../domain/usecases/notification_usecases.dart';
+
+part 'notifications_state.dart';
+
+/// One instance for the whole app (registered in the DI container), because
+/// the bell on Home and the notifications screen share it.
+class NotificationsCubit extends Cubit<NotificationsState> {
+  NotificationsCubit({
+    required this._getNotifications,
+    required this._markRead,
+    required this._markAllRead,
+    required this._dismiss,
+  }) : super(const NotificationsState());
+
+  final GetNotifications _getNotifications;
+  final MarkNotificationRead _markRead;
+  final MarkAllNotificationsRead _markAllRead;
+  final DismissNotification _dismiss;
+
+  Future<void> load() async {
+    if (state.status == NotificationsStatus.failure) {
+      emit(const NotificationsState());
+    }
+    final result = await _getNotifications();
+    if (isClosed) return;
+
+    switch (result) {
+      case Success(:final value):
+        emit(
+          NotificationsState(
+            status: NotificationsStatus.loaded,
+            items: value,
+          ),
+        );
+      case Err(:final failure):
+        emit(
+          NotificationsState(
+            status: NotificationsStatus.failure,
+            failure: failure,
+          ),
+        );
+    }
+  }
+
+  // The three actions below update the screen first, then tell the server.
+
+  Future<void> markRead(String id) async {
+    emit(
+      NotificationsState(
+        status: state.status,
+        items: [
+          for (final item in state.items)
+            item.id == id ? item.copyWith(isRead: true) : item,
+        ],
+      ),
+    );
+    await _markRead(id);
+  }
+
+  Future<void> markAllRead() async {
+    emit(
+      NotificationsState(
+        status: state.status,
+        items: [for (final item in state.items) item.copyWith(isRead: true)],
+      ),
+    );
+    await _markAllRead();
+  }
+
+  Future<void> dismiss(String id) async {
+    emit(
+      NotificationsState(
+        status: state.status,
+        items: state.items.where((item) => item.id != id).toList(),
+      ),
+    );
+    await _dismiss(id);
+  }
+}

@@ -62,10 +62,10 @@ class ResultStep extends StatelessWidget {
         pillBackground = AppColors.dangerSubtle;
         pillForeground = AppColors.onDangerSubtle;
       case DonationStep.amount ||
-            DonationStep.method ||
-            DonationStep.review ||
-            DonationStep.gateway ||
-            DonationStep.pending:
+          DonationStep.method ||
+          DonationStep.review ||
+          DonationStep.gateway ||
+          DonationStep.pending:
         medallionBackground = AppColors.donateSubtle;
         medallionColor = AppColors.donate;
         icon = Icons.schedule;
@@ -124,10 +124,10 @@ class ResultStep extends StatelessWidget {
           pill,
         ];
       case DonationStep.amount ||
-            DonationStep.method ||
-            DonationStep.review ||
-            DonationStep.gateway ||
-            DonationStep.pending:
+          DonationStep.method ||
+          DonationStep.review ||
+          DonationStep.gateway ||
+          DonationStep.pending:
         card = [
           Text(item.title, style: theme.textTheme.titleMedium),
           Text(
@@ -140,17 +140,21 @@ class ResultStep extends StatelessWidget {
 
     void goHome() => context.go(AppRoutes.home);
 
+    // Replaces the donation flow with the donation's tracking screen, so
+    // going back returns to the case instead of to the finished flow.
+        void track() =>
+        context.pushReplacement(AppRoutes.donationDetailPath(donation.id));
+
     final List<Widget> actions;
     final Widget sticky;
     switch (step) {
       case DonationStep.success:
         actions = [
-          // Sharing a receipt arrives with the donations history in Phase 4.
+          // Sharing a receipt arrives with the real backend.
           SecondaryButton(label: l10n.donationShareReceipt, onPressed: () {}),
           GhostButton(label: l10n.donationBackHome, onPressed: goHome),
         ];
-        // "Track my donation" points to the history screen in Phase 4.
-        sticky = PrimaryButton(label: l10n.donationTrack, onPressed: goHome);
+        sticky = PrimaryButton(label: l10n.donationTrack, onPressed: track);
       case DonationStep.failed:
         actions = [
           SecondaryButton(
@@ -164,17 +168,17 @@ class ResultStep extends StatelessWidget {
           onPressed: cubit.tryAgain,
         );
       case DonationStep.amount ||
-            DonationStep.method ||
-            DonationStep.review ||
-            DonationStep.gateway ||
-            DonationStep.pending:
+          DonationStep.method ||
+          DonationStep.review ||
+          DonationStep.gateway ||
+          DonationStep.pending:
         actions = [
           InlineNotice(message: l10n.donationPendingNotice),
           GhostButton(label: l10n.donationBackHome, onPressed: goHome),
         ];
         sticky = PrimaryButton(
           label: l10n.donationFollowStatus,
-          onPressed: goHome,
+          onPressed: track,
         );
     }
 

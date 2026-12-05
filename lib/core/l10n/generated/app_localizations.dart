@@ -1087,6 +1087,228 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Follow donation status'**
   String get donationFollowStatus;
+
+  /// No description provided for @profileMyDonations.
+  ///
+  /// In en, this message translates to:
+  /// **'My donations'**
+  String get profileMyDonations;
+
+  /// No description provided for @donationStatusRefunded.
+  ///
+  /// In en, this message translates to:
+  /// **'Refunded'**
+  String get donationStatusRefunded;
+
+  /// No description provided for @historyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'My donations.. stories of good'**
+  String get historyTitle;
+
+  /// No description provided for @historyAll.
+  ///
+  /// In en, this message translates to:
+  /// **'All donations'**
+  String get historyAll;
+
+  /// No description provided for @historyFilterStatus.
+  ///
+  /// In en, this message translates to:
+  /// **'Status'**
+  String get historyFilterStatus;
+
+  /// No description provided for @historyFilterTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Filter by status'**
+  String get historyFilterTitle;
+
+  /// No description provided for @historySummary.
+  ///
+  /// In en, this message translates to:
+  /// **'Confirmed total {total} · {count, plural, =1{1 donation} other{{count} donations}}'**
+  String historySummary(String total, int count);
+
+  /// No description provided for @historyEmptyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'No donations yet'**
+  String get historyEmptyTitle;
+
+  /// No description provided for @historyEmptyMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Your donations will appear here.'**
+  String get historyEmptyMessage;
+
+  /// No description provided for @historyItemMeta.
+  ///
+  /// In en, this message translates to:
+  /// **'#{number} • {date}'**
+  String historyItemMeta(String number, String date);
+
+  /// No description provided for @detailTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Track your donation'**
+  String get detailTitle;
+
+  /// No description provided for @detailJourney.
+  ///
+  /// In en, this message translates to:
+  /// **'Your donation journey'**
+  String get detailJourney;
+
+  /// No description provided for @detailCharityLine.
+  ///
+  /// In en, this message translates to:
+  /// **'Ahl Al Khair charity • Case #{code}'**
+  String detailCharityLine(String code);
+
+  /// No description provided for @detailPaidLine.
+  ///
+  /// In en, this message translates to:
+  /// **'Paid with {method} • {date}'**
+  String detailPaidLine(String method, String date);
+
+  /// No description provided for @detailQuestion.
+  ///
+  /// In en, this message translates to:
+  /// **'I have a question about this donation'**
+  String get detailQuestion;
+
+  /// No description provided for @detailDownload.
+  ///
+  /// In en, this message translates to:
+  /// **'Download receipt'**
+  String get detailDownload;
+
+  /// No description provided for @detailShare.
+  ///
+  /// In en, this message translates to:
+  /// **'Share'**
+  String get detailShare;
+
+  /// No description provided for @timelineCreated.
+  ///
+  /// In en, this message translates to:
+  /// **'Donation created'**
+  String get timelineCreated;
+
+  /// No description provided for @timelineDone.
+  ///
+  /// In en, this message translates to:
+  /// **'Paid securely'**
+  String get timelineDone;
+
+  /// No description provided for @timelineReceived.
+  ///
+  /// In en, this message translates to:
+  /// **'Charity confirmed receipt'**
+  String get timelineReceived;
+
+  /// No description provided for @timelineDelivered.
+  ///
+  /// In en, this message translates to:
+  /// **'Support delivered to the beneficiary'**
+  String get timelineDelivered;
+
+  /// No description provided for @timelineDeliveredNext.
+  ///
+  /// In en, this message translates to:
+  /// **'Next step • we will notify you'**
+  String get timelineDeliveredNext;
+
+  /// No description provided for @timelineAwaiting.
+  ///
+  /// In en, this message translates to:
+  /// **'Waiting for the payment provider'**
+  String get timelineAwaiting;
+
+  /// No description provided for @timelineAwaitingHint.
+  ///
+  /// In en, this message translates to:
+  /// **'We will notify you once it is confirmed'**
+  String get timelineAwaitingHint;
+
+  /// No description provided for @timelineFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Payment was declined'**
+  String get timelineFailed;
+
+  /// No description provided for @timelineRefunded.
+  ///
+  /// In en, this message translates to:
+  /// **'Amount refunded'**
+  String get timelineRefunded;
+
+  /// No description provided for @notificationsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Notifications'**
+  String get notificationsTitle;
+
+  /// No description provided for @notificationsMarkAll.
+  ///
+  /// In en, this message translates to:
+  /// **'Mark all as read'**
+  String get notificationsMarkAll;
+
+  /// No description provided for @notificationsNewCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} new'**
+  String notificationsNewCount(int count);
+
+  /// No description provided for @notificationsToday.
+  ///
+  /// In en, this message translates to:
+  /// **'Today'**
+  String get notificationsToday;
+
+  /// No description provided for @notificationsEarlier.
+  ///
+  /// In en, this message translates to:
+  /// **'Earlier'**
+  String get notificationsEarlier;
+
+  /// No description provided for @notificationsEmptyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'You are all caught up'**
+  String get notificationsEmptyTitle;
+
+  /// No description provided for @notificationsEmptyMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'New notifications will show up here.'**
+  String get notificationsEmptyMessage;
+
+  /// No description provided for @notificationsDismiss.
+  ///
+  /// In en, this message translates to:
+  /// **'Dismiss'**
+  String get notificationsDismiss;
+
+  /// No description provided for @timeNow.
+  ///
+  /// In en, this message translates to:
+  /// **'Just now'**
+  String get timeNow;
+
+  /// No description provided for @timeMinutesAgo.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 minute ago} other{{count} minutes ago}}'**
+  String timeMinutesAgo(int count);
+
+  /// No description provided for @timeHoursAgo.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 hour ago} other{{count} hours ago}}'**
+  String timeHoursAgo(int count);
 }
 
 class _AppLocalizationsDelegate

@@ -18,8 +18,14 @@ import '../../features/cases/presentation/bloc/home/home_cubit.dart';
 import '../../features/cases/presentation/screens/case_detail_screen.dart';
 import '../../features/cases/presentation/screens/cases_screen.dart';
 import '../../features/cases/presentation/screens/home_screen.dart';
+import '../../features/donations/presentation/bloc/donation_detail/donation_detail_cubit.dart';
 import '../../features/donations/presentation/bloc/donation_flow/donation_flow_cubit.dart';
+import '../../features/donations/presentation/bloc/donation_history/donation_history_cubit.dart';
+import '../../features/donations/presentation/screens/donation_detail_screen.dart';
 import '../../features/donations/presentation/screens/donation_flow_screen.dart';
+import '../../features/donations/presentation/screens/donation_history_screen.dart';
+import '../../features/notifications/presentation/bloc/notifications/notifications_cubit.dart';
+import '../../features/notifications/presentation/screens/notifications_screen.dart';
 import '../../features/profile/presentation/screens/profile_screen.dart';
 import '../../features/shell/presentation/app_shell.dart';
 import '../../features/shell/presentation/screens/coming_soon_screen.dart';
@@ -38,7 +44,11 @@ abstract final class AppRoutes {
   static const String volunteer = '/volunteer';
   static const String profile = '/profile';
   static const String caseDetail = '/cases/:id';
+  static const String donations = '/donations';
+  static const String donationDetail = '/donations/:id';
+  static const String notifications = '/notifications';
 
+  static String donationDetailPath(String id) => '/donations/$id';
   static const String donate = '/cases/:id/donate';
 
   static String donatePath(String id) => '/cases/$id/donate';
@@ -92,12 +102,18 @@ GoRouter createRouter() {
         },
       ),
       StatefulShellRoute.indexedStack(
-        builder: (context, state, navigationShell) => BlocProvider(
-          create: (_) {
-            final cubit = CasesCubit(sl());
-            unawaited(cubit.load());
-            return cubit;
-          },
+        builder: (context, state, navigationShell) => MultiBlocProvider(
+          providers: [
+            BlocProvider(
+              create: (_) {
+                final cubit = CasesCubit(sl());
+                unawaited(cubit.load());
+                return cubit;
+              },
+            ),
+            // One shared instance, also used by the notifications screen.
+            BlocProvider.value(value: sl<NotificationsCubit>()),
+          ],
           child: AppShell(navigationShell: navigationShell),
         ),
         branches: [
@@ -186,6 +202,41 @@ GoRouter createRouter() {
             charityCase: state.extra! as CharityCase,
           ),
           child: const DonationFlowScreen(),
+        ),
+      ),
+      GoRoute(
+        path: AppRoutes.donations,
+        parentNavigatorKey: _rootNavigatorKey,
+        builder: (context, state) => BlocProvider(
+          create: (_) {
+            final cubit = DonationHistoryCubit(sl());
+            unawaited(cubit.load());
+            return cubit;
+          },
+          child: const DonationHistoryScreen(),
+        ),
+      ),
+      GoRoute(
+        path: AppRoutes.donationDetail,
+        parentNavigatorKey: _rootNavigatorKey,
+        builder: (context, state) => BlocProvider(
+          create: (_) {
+            final cubit = DonationDetailCubit(
+              getDonation: sl(),
+              donationId: state.pathParameters['id']!,
+            );
+            unawaited(cubit.load());
+            return cubit;
+          },
+          child: const DonationDetailScreen(),
+        ),
+      ),
+      GoRoute(
+        path: AppRoutes.notifications,
+        parentNavigatorKey: _rootNavigatorKey,
+        builder: (context, state) => BlocProvider.value(
+          value: sl<NotificationsCubit>(),
+          child: const NotificationsScreen(),
         ),
       ),
     ],

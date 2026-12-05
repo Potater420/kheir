@@ -22,6 +22,14 @@ import '../../features/donations/data/datasources/mock_donations_datasource.dart
 import '../../features/donations/data/repositories/donations_repository_impl.dart';
 import '../../features/donations/domain/repositories/donations_repository.dart';
 import '../../features/donations/domain/usecases/create_donation.dart';
+import '../../features/donations/domain/usecases/get_donation.dart';
+import '../../features/donations/domain/usecases/get_donations.dart';
+import '../../features/notifications/data/datasources/mock_notifications_datasource.dart';
+import '../../features/notifications/data/datasources/notifications_remote_datasource.dart';
+import '../../features/notifications/data/repositories/notifications_repository_impl.dart';
+import '../../features/notifications/domain/repositories/notifications_repository.dart';
+import '../../features/notifications/domain/usecases/notification_usecases.dart';
+import '../../features/notifications/presentation/bloc/notifications/notifications_cubit.dart';
 import '../network/api_client.dart';
 import '../network/session_events.dart';
 import '../storage/token_storage.dart';
@@ -35,6 +43,7 @@ Future<void> initDependencies() async {
   _registerAuth();
   _registerCases();
   _registerDonations();
+  _registerNotifications();
 }
 
 void _registerCore() {
@@ -79,5 +88,31 @@ void _registerDonations() {
     ..registerLazySingleton<DonationsRepository>(
       () => DonationsRepositoryImpl(sl()),
     )
-    ..registerLazySingleton(() => CreateDonation(sl()));
+    ..registerLazySingleton(() => CreateDonation(sl()))
+    ..registerLazySingleton(() => GetDonations(sl()))
+    ..registerLazySingleton(() => GetDonation(sl()));
+}
+
+void _registerNotifications() {
+  sl
+    // Later: replace the mock with the Dio implementation.
+    ..registerLazySingleton<NotificationsRemoteDataSource>(
+      MockNotificationsDataSource.new,
+    )
+    ..registerLazySingleton<NotificationsRepository>(
+      () => NotificationsRepositoryImpl(sl()),
+    )
+    ..registerLazySingleton(() => GetNotifications(sl()))
+    ..registerLazySingleton(() => MarkNotificationRead(sl()))
+    ..registerLazySingleton(() => MarkAllNotificationsRead(sl()))
+    ..registerLazySingleton(() => DismissNotification(sl()))
+    // A single cubit for the app: the Home bell and the screen share it.
+    ..registerLazySingleton(
+      () => NotificationsCubit(
+        getNotifications: sl(),
+        markRead: sl(),
+        markAllRead: sl(),
+        dismiss: sl(),
+      ),
+    );
 }

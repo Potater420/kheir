@@ -31,3 +31,15 @@ String formatDateTime(BuildContext context, DateTime date) {
 
 /// 1000 becomes "1,000". Digits stay Western.
 String formatNumber(int value) => NumberFormat('#,###', 'en').format(value);
+
+/// "Just now", "10 minutes ago", "3 hours ago", or the date after a day.
+String formatRelative(BuildContext context, DateTime date) {
+  final l10n = AppLocalizations.of(context);
+  final difference = DateTime.now().difference(date);
+  if (difference.inMinutes < 1) return l10n.timeNow;
+  if (difference.inMinutes < 60) {
+    return l10n.timeMinutesAgo(difference.inMinutes);
+  }
+  if (difference.inHours < 24) return l10n.timeHoursAgo(difference.inHours);
+  return formatFullDate(context, date);
+}
