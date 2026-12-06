@@ -1,3 +1,4 @@
+import 'package:firebase_messaging/firebase_messaging.dart';
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'package:get_it/get_it.dart';
 
@@ -32,6 +33,7 @@ import '../../features/notifications/domain/usecases/notification_usecases.dart'
 import '../../features/notifications/presentation/bloc/notifications/notifications_cubit.dart';
 import '../network/api_client.dart';
 import '../network/session_events.dart';
+import '../push/push_service.dart';
 import '../storage/token_storage.dart';
 
 /// The app's service locator. Features register their classes here,
@@ -51,6 +53,9 @@ void _registerCore() {
     ..registerLazySingleton<FlutterSecureStorage>(FlutterSecureStorage.new)
     ..registerLazySingleton<TokenStorage>(() => TokenStorage(sl()))
     ..registerLazySingleton<SessionEvents>(SessionEvents.new)
+    ..registerLazySingleton<PushService>(
+      () => PushService(FirebaseMessaging.instance),
+    )
     ..registerLazySingleton<ApiClient>(
       () => ApiClient(storage: sl(), events: sl()),
     );
@@ -58,8 +63,8 @@ void _registerCore() {
 
 void _registerAuth() {
   sl
-    ..registerLazySingleton<AuthRemoteDataSource>(
-      () => LaravelAuthRemoteDataSource(api: sl(), storage: sl()),
+        ..registerLazySingleton<AuthRemoteDataSource>(
+      () => LaravelAuthRemoteDataSource(api: sl(), storage: sl(), push: sl()),
     )
     ..registerLazySingleton<AuthRepository>(() => AuthRepositoryImpl(sl()))
     ..registerLazySingleton(() => GetCurrentUser(sl()))
