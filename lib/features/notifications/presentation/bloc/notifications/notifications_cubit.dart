@@ -23,6 +23,10 @@ class NotificationsCubit extends Cubit<NotificationsState> {
   final MarkAllNotificationsRead _markAllRead;
   final DismissNotification _dismiss;
 
+  /// Push messages received on this phone. Until the backend serves the
+  /// notifications list, they are kept here and shown above the loaded ones.
+  final List<AppNotification> _local = [];
+
   Future<void> load() async {
     if (state.status == NotificationsStatus.failure) {
       emit(const NotificationsState());
@@ -35,7 +39,7 @@ class NotificationsCubit extends Cubit<NotificationsState> {
         emit(
           NotificationsState(
             status: NotificationsStatus.loaded,
-            items: value,
+            items: [..._local, ...value],
           ),
         );
       case Err(:final failure):
@@ -48,9 +52,25 @@ class NotificationsCubit extends Cubit<NotificationsState> {
     }
   }
 
+  /// Adds a notification that arrived by push.
+  void addLocal(AppNotification notification) {
+    _local.insert(0, notification);
+    emit(
+      NotificationsState(
+        status: NotificationsStatus.loaded,
+        items: [notification, ...state.items],
+      ),
+    );
+  }
+
   // The three actions below update the screen first, then tell the server.
 
   Future<void> markRead(String id) async {
+    for (var index = 0; index < _local.length; index++) {
+      if (_local[index].id == id) {
+        _local[index] = _local[index].copyWith(isRead: true);
+      }
+    }
     emit(
       NotificationsState(
         status: state.status,
@@ -64,6 +84,9 @@ class NotificationsCubit extends Cubit<NotificationsState> {
   }
 
   Future<void> markAllRead() async {
+    for (var index = 0; index < _local.length; index++) {
+      _local[index] = _local[index].copyWith(isRead: true);
+    }
     emit(
       NotificationsState(
         status: state.status,
@@ -74,6 +97,7 @@ class NotificationsCubit extends Cubit<NotificationsState> {
   }
 
   Future<void> dismiss(String id) async {
+    _local.removeWhere((item) => item.id == id);
     emit(
       NotificationsState(
         status: state.status,

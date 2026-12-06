@@ -114,7 +114,7 @@ GoRouter createRouter() {
             // One shared instance, also used by the notifications screen.
             BlocProvider.value(value: sl<NotificationsCubit>()),
           ],
-          child: AppShell(navigationShell: navigationShell),
+          child: AppShell(navigationShell: navigationShell, push: sl()),
         ),
         branches: [
           StatefulShellBranch(

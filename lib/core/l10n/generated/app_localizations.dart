@@ -1309,6 +1309,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{count, plural, =1{1 hour ago} other{{count} hours ago}}'**
   String timeHoursAgo(int count);
+
+  /// No description provided for @pushView.
+  ///
+  /// In en, this message translates to:
+  /// **'View'**
+  String get pushView;
 }
 
 class _AppLocalizationsDelegate

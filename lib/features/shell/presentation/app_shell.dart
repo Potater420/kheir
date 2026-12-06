@@ -5,27 +5,117 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../../core/l10n/generated/app_localizations.dart';
+import '../../../core/push/push_service.dart';
 import '../../../core/router/app_router.dart';
 import '../../auth/presentation/bloc/auth_session/auth_session_cubit.dart';
 import '../../notifications/presentation/bloc/notifications/notifications_cubit.dart';
+import '../../notifications/presentation/push_mapping.dart';
 
-/// The frame around the five main tabs. It also acts as the session guard:
-/// if the session ends anywhere in the app, it sends the person to login.
+/// The frame around the five main tabs. It is also:
+///  - the session guard: if the session ends anywhere, it opens the login.
+///  - the push handler: it asks for notification permission, shows messages
+///    that arrive while the app is open, and opens the right screen when a
+///    notification is tapped.
 class AppShell extends StatefulWidget {
-  const AppShell({required this.navigationShell, super.key});
+  const AppShell({
+    required this.navigationShell,
+    required this.push,
+    super.key,
+  });
 
   final StatefulNavigationShell navigationShell;
+  final PushService push;
 
   @override
   State<AppShell> createState() => _AppShellState();
 }
 
 class _AppShellState extends State<AppShell> {
+  final List<StreamSubscription<PushMessage>> _subscriptions = [];
+
   @override
   void initState() {
     super.initState();
     // The bell on Home needs the unread count as soon as the tabs open.
     unawaited(context.read<NotificationsCubit>().load());
+
+    _subscriptions
+      ..add(widget.push.foreground.listen(_onForeground))
+      ..add(widget.push.opened.listen(_onOpened));
+    unawaited(_startPush());
+  }
+
+  @override
+  void dispose() {
+    for (final subscription in _subscriptions) {
+      unawaited(subscription.cancel());
+    }
+    super.dispose();
+  }
+
+  Future<void> _startPush() async {
+    await widget.push.requestPermissionIfNeeded();
+    // The notification that opened the app from a closed state, if any.
+    final initial = await widget.push.takeInitialMessage();
+    if (initial != null && mounted) _onOpened(initial);
+  }
+
+  /// A message arrived while the app is open: add it to the list and show a
+  /// banner with a button to open it.
+  void _onForeground(PushMessage message) {
+    if (!mounted) return;
+    context.read<NotificationsCubit>().addLocal(notificationFromPush(message));
+
+    final l10n = AppLocalizations.of(context);
+    final theme = Theme.of(context);
+    ScaffoldMessenger.of(context)
+      ..hideCurrentSnackBar()
+      ..showSnackBar(
+        SnackBar(
+          behavior: SnackBarBehavior.floating,
+          duration: const Duration(seconds: 6),
+          content: Column(
+            mainAxisSize: MainAxisSize.min,
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              if (message.title.isNotEmpty)
+                Text(
+                  message.title,
+                  style: theme.textTheme.titleSmall?.copyWith(
+                    color: theme.colorScheme.onInverseSurface,
+                  ),
+                ),
+              if (message.body.isNotEmpty) Text(message.body),
+            ],
+          ),
+          action: SnackBarAction(
+            label: l10n.pushView,
+            onPressed: () => _navigate(message),
+          ),
+        ),
+      );
+  }
+
+  /// A notification was tapped in the tray: add it (as read) and open it.
+  void _onOpened(PushMessage message) {
+    if (!mounted) return;
+    context.read<NotificationsCubit>().addLocal(
+          notificationFromPush(message, isRead: true),
+        );
+    _navigate(message);
+  }
+
+  /// donation_id opens that donation, case_id opens that case, and a message
+  /// with neither opens the notifications screen.
+  void _navigate(PushMessage message) {
+    final donationId = message.donationId;
+    final caseId = message.caseId;
+    final location = donationId != null
+        ? AppRoutes.donationDetailPath(donationId)
+        : caseId != null
+            ? AppRoutes.caseDetailPath(caseId)
+            : AppRoutes.notifications;
+    unawaited(context.push(location));
   }
 
   @override

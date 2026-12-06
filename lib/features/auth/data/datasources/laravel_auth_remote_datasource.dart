@@ -12,6 +12,7 @@ import '../../../../core/network/api_response.dart';
 import '../../../../core/network/auth_tokens.dart';
 import '../../../../core/network/dio_failure_mapper.dart';
 import '../../../../core/network/token_refresher.dart';
+import '../../../../core/push/push_service.dart';
 import '../../../../core/storage/token_storage.dart';
 import '../models/user_model.dart';
 import 'auth_remote_datasource.dart';
@@ -20,10 +21,12 @@ class LaravelAuthRemoteDataSource implements AuthRemoteDataSource {
   const LaravelAuthRemoteDataSource({
     required this._api,
     required this._storage,
+    required this._push,
   });
 
   final ApiClient _api;
   final TokenStorage _storage;
+  final PushService _push;
 
   /// Restores the saved session. Uses the user saved at login, so the app
   /// opens even when offline. Refreshes the tokens first if they expired.
@@ -59,7 +62,7 @@ class LaravelAuthRemoteDataSource implements AuthRemoteDataSource {
           'email': _normalize(identifier),
           'password': password,
           'imei': await _storage.deviceId(),
-          'token': AppConfig.pushTokenPlaceholder,
+          'token': await _pushToken(),
           'device_type': _deviceType,
         },
       );
@@ -115,7 +118,7 @@ class LaravelAuthRemoteDataSource implements AuthRemoteDataSource {
               ? 'ar'
               : 'en',
           'imei': await _storage.deviceId(),
-          'token': AppConfig.pushTokenPlaceholder,
+          'token': await _pushToken(),
           'device_type': _deviceType,
         },
       );
@@ -129,7 +132,8 @@ class LaravelAuthRemoteDataSource implements AuthRemoteDataSource {
   }
 
   /// Best effort: the local session is always cleared, even if the server
-  /// can't be reached.
+  /// can't be reached. The push token is deleted too, so the next person to
+  /// sign in on this phone does not receive this person's notifications.
   @override
   Future<void> logout() async {
     try {
@@ -147,6 +151,7 @@ class LaravelAuthRemoteDataSource implements AuthRemoteDataSource {
       // Ignored on purpose.
     } finally {
       await _storage.clearSession();
+      await _push.deleteToken();
     }
   }
 
@@ -157,6 +162,11 @@ class LaravelAuthRemoteDataSource implements AuthRemoteDataSource {
     final user = UserModel.fromJson(asMap(data['data']));
     await _storage.saveSession(tokens, jsonEncode(user.toJson()));
     return user;
+  }
+
+  /// The phone's push token, or the placeholder when it isn't available.
+  Future<String> _pushToken() async {
+    return await _push.getToken() ?? AppConfig.pushTokenPlaceholder;
   }
 
   String get _deviceType => Platform.isIOS ? 'ios' : 'android';
