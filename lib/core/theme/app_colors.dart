@@ -36,6 +36,6 @@ abstract final class AppColors {
   static const Color darkSurface = Color(0xFF183532);
   static const Color darkTextPrimary = Color(0xFFEDF7F3);
   static const Color darkTextSecondary = Color(0xFFB4CCC4);
-  // Not read from Figma yet: verify against the dark screens later.
-  static const Color darkBorder = Color(0xFF2A4A46);
+  // Read from the Figma dark screens (border/default).
+  static const Color darkBorder = Color(0xFF35514B);
 }

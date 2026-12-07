@@ -191,7 +191,7 @@ class _FilterChip extends StatelessWidget {
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     final scheme = theme.colorScheme;
-    final foreground = selected ? scheme.onPrimary : scheme.primary;
+    final foreground = selected ? scheme.onPrimary : scheme.onPrimaryContainer;
 
     return Material(
       color: selected ? scheme.primary : scheme.primaryContainer,

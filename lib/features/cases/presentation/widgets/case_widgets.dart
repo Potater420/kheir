@@ -35,7 +35,7 @@ class CategoryChip extends StatelessWidget {
           child: Text(
             label,
             style: theme.textTheme.labelMedium?.copyWith(
-              color: selected ? scheme.onPrimary : scheme.primary,
+              color: selected ? scheme.onPrimary : scheme.onPrimaryContainer,
             ),
           ),
         ),
@@ -64,9 +64,8 @@ class StatusBadge extends StatelessWidget {
       ),
       child: Text(
         label,
-        style: Theme.of(context).textTheme.labelMedium?.copyWith(
-              color: color.text,
-            ),
+        style: Theme.of(context).textTheme.labelMedium
+            ?.copyWith(color: color.text),
       ),
     );
   }
@@ -75,10 +74,7 @@ class StatusBadge extends StatelessWidget {
 /// Badge colors for each status, from the Figma status tokens.
 ({Color background, Color text}) statusColors(bool urgent, bool completed) {
   if (urgent) {
-    return (
-      background: AppColors.dangerSubtle,
-      text: AppColors.onDangerSubtle,
-    );
+    return (background: AppColors.dangerSubtle, text: AppColors.onDangerSubtle);
   }
   if (completed) {
     return (

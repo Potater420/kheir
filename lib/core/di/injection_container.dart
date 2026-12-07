@@ -1,6 +1,7 @@
 import 'package:firebase_messaging/firebase_messaging.dart';
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'package:get_it/get_it.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
 import '../../features/auth/data/datasources/auth_remote_datasource.dart';
 import '../../features/auth/data/datasources/laravel_auth_remote_datasource.dart';
@@ -31,9 +32,16 @@ import '../../features/notifications/data/repositories/notifications_repository_
 import '../../features/notifications/domain/repositories/notifications_repository.dart';
 import '../../features/notifications/domain/usecases/notification_usecases.dart';
 import '../../features/notifications/presentation/bloc/notifications/notifications_cubit.dart';
+import '../../features/profile/data/datasources/mock_profile_datasource.dart';
+import '../../features/profile/data/datasources/profile_remote_datasource.dart';
+import '../../features/profile/data/repositories/profile_repository_impl.dart';
+import '../../features/profile/domain/repositories/profile_repository.dart';
+import '../../features/profile/domain/usecases/delete_account.dart';
+import '../../features/profile/domain/usecases/update_profile.dart';
 import '../network/api_client.dart';
 import '../network/session_events.dart';
 import '../push/push_service.dart';
+import '../storage/preferences_storage.dart';
 import '../storage/token_storage.dart';
 
 /// The app's service locator. Features register their classes here,
@@ -41,11 +49,14 @@ import '../storage/token_storage.dart';
 final GetIt sl = GetIt.instance;
 
 Future<void> initDependencies() async {
+  final preferences = await SharedPreferences.getInstance();
+  sl.registerSingleton<PreferencesStorage>(PreferencesStorage(preferences));
   _registerCore();
   _registerAuth();
   _registerCases();
   _registerDonations();
   _registerNotifications();
+  _registerProfile();
 }
 
 void _registerCore() {
@@ -63,7 +74,7 @@ void _registerCore() {
 
 void _registerAuth() {
   sl
-        ..registerLazySingleton<AuthRemoteDataSource>(
+    ..registerLazySingleton<AuthRemoteDataSource>(
       () => LaravelAuthRemoteDataSource(api: sl(), storage: sl(), push: sl()),
     )
     ..registerLazySingleton<AuthRepository>(() => AuthRepositoryImpl(sl()))
@@ -120,4 +131,17 @@ void _registerNotifications() {
         dismiss: sl(),
       ),
     );
+}
+
+void _registerProfile() {
+  sl
+    // Later: replace the mock with the Dio implementation.
+    ..registerLazySingleton<ProfileRemoteDataSource>(
+      MockProfileDataSource.new,
+    )
+    ..registerLazySingleton<ProfileRepository>(
+      () => ProfileRepositoryImpl(sl()),
+    )
+    ..registerLazySingleton(() => UpdateProfile(sl()))
+    ..registerLazySingleton(() => DeleteAccount(sl()));
 }

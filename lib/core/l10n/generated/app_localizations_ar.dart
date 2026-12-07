@@ -722,4 +722,269 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get pushView => 'عرض';
+
+  @override
+  String get profileTitle => 'حسابي وأثر الخير';
+
+  @override
+  String get profileRoleDonor => 'متبرع';
+
+  @override
+  String get profileRoleVolunteer => 'متطوع';
+
+  @override
+  String get profileStatDonated => 'ج.م تبرعات';
+
+  @override
+  String get profileStatCases => 'حالة';
+
+  @override
+  String get profileStatHours => 'ساعة تطوع';
+
+  @override
+  String get profileMenuDonationsHint => 'تابع رحلة كل تبرع';
+
+  @override
+  String get profileMenuEdit => 'تعديل الملف الشخصي';
+
+  @override
+  String get profileMenuEditHint => 'الاسم وبيانات التواصل';
+
+  @override
+  String get profileMenuSettings => 'الإعدادات';
+
+  @override
+  String get profileMenuSettingsHint => 'اللغة والمظهر والخصوصية';
+
+  @override
+  String get profileThanks => 'وجودك معانا بيخلي الخير يكبر. شكرًا ليك.';
+
+  @override
+  String get editPhotoTitle => 'صورة تعبّر عنك';
+
+  @override
+  String get editPhotoHint => 'تغيير الصورة أو حذفها • اختياري';
+
+  @override
+  String get editEmailLocked => 'البريد الإلكتروني ما بيتغيّرش من هنا.';
+
+  @override
+  String get editSave => 'حفظ التغييرات';
+
+  @override
+  String get editSaved => 'تم حفظ التغييرات';
+
+  @override
+  String get settingsTitle => 'الإعدادات';
+
+  @override
+  String get settingsAppPrefs => 'تفضيلات التطبيق';
+
+  @override
+  String get settingsLanguage => 'اللغة';
+
+  @override
+  String get settingsLanguageSystem => 'لغة الجهاز';
+
+  @override
+  String get settingsLanguageSheetTitle => 'اختار اللغة';
+
+  @override
+  String get settingsTheme => 'المظهر';
+
+  @override
+  String get settingsThemeSystem => 'زي الجهاز';
+
+  @override
+  String get settingsThemeLight => 'فاتح';
+
+  @override
+  String get settingsThemeDark => 'داكن';
+
+  @override
+  String get settingsThemeSheetTitle => 'اختار المظهر';
+
+  @override
+  String get settingsNotifications => 'تفضيلات الإشعارات';
+
+  @override
+  String get settingsNotificationsHint => 'التبرعات والحالات والحالات العاجلة';
+
+  @override
+  String get settingsHelpSection => 'الخصوصية والمساعدة';
+
+  @override
+  String get settingsAbout => 'عن خير';
+
+  @override
+  String get settingsTerms => 'شروط الاستخدام';
+
+  @override
+  String get settingsPrivacy => 'سياسة الخصوصية';
+
+  @override
+  String get settingsHelp => 'المساعدة والتواصل';
+
+  @override
+  String get settingsAccountSection => 'إدارة الحساب';
+
+  @override
+  String get settingsDelete => 'حذف الحساب';
+
+  @override
+  String settingsVersion(String version) {
+    return 'خير • الإصدار $version';
+  }
+
+  @override
+  String get logoutConfirmTitle => 'تسجيل الخروج؟';
+
+  @override
+  String get logoutConfirmMessage =>
+      'هتحتاج تسجّل الدخول تاني عشان تستخدم حسابك.';
+
+  @override
+  String get logoutStay => 'خليني مسجّل';
+
+  @override
+  String get deleteTitle => 'حذف الحساب نهائيًا؟';
+
+  @override
+  String get deleteWarning => 'الإجراء ده لا يمكن التراجع عنه بعد التأكيد.';
+
+  @override
+  String get deleteBody =>
+      'سيُحذف ملفك ونشاطك وطلبات التطوع. سجلات التبرعات المطلوبة قانونيًا ستُحتفظ بها بدون بيانات تعريف غير ضرورية.';
+
+  @override
+  String deleteConfirmLabel(String word) {
+    return 'للتأكيد، اكتب «$word»';
+  }
+
+  @override
+  String get deleteConfirmWord => 'حذف';
+
+  @override
+  String get deleteConfirmButton => 'تأكيد حذف حسابي';
+
+  @override
+  String get deleteKeepButton => 'الاحتفاظ بحسابي';
+
+  @override
+  String get notifPrefsNotice =>
+      'إشعارات الدفع والأمان الأساسية متاحة دائمًا لحماية حسابك.';
+
+  @override
+  String get notifPrefDonations => 'تأكيدات التبرعات';
+
+  @override
+  String get notifPrefDonationsHint => 'إتمام الدفع وتأكيد استلام الجمعية';
+
+  @override
+  String get notifPrefCaseUpdates => 'تحديثات الحالات';
+
+  @override
+  String get notifPrefCaseUpdatesHint => 'حالات ساهمت فيها ووصول الدعم ليها';
+
+  @override
+  String get notifPrefUrgent => 'حالات عاجلة جديدة';
+
+  @override
+  String get notifPrefUrgentHint => 'ترشيحات حسب اهتماماتك';
+
+  @override
+  String get notifPrefVolunteering => 'فرص ومشاركات التطوع';
+
+  @override
+  String get notifPrefVolunteeringHint => 'قبول الطلب ومواعيد الفعاليات';
+
+  @override
+  String get notifPrefEmail => 'رسائل البريد الإلكتروني';
+
+  @override
+  String get notifPrefEmailHint => 'ملخص شهري لأثر مساهماتك';
+
+  @override
+  String get notifPrefsSave => 'حفظ التفضيلات';
+
+  @override
+  String get notifPrefsSaved => 'تم حفظ التفضيلات';
+
+  @override
+  String get aboutDescription =>
+      'خير بيربط بين اللي عايز يعمل خير وحالات موثقة وفرص تطوع في مصر.';
+
+  @override
+  String get aboutCharityLine => 'بالشراكة مع جمعية أهل الخير';
+
+  @override
+  String get termsTitle1 => 'استخدام التطبيق';
+
+  @override
+  String get termsBody1 =>
+      'خير بيخليك تتبرع لحالات موثقة وتشارك في فرص التطوع. من فضلك استخدمه بأمانة وبشكل قانوني.';
+
+  @override
+  String get termsTitle2 => 'التبرعات والاسترداد';
+
+  @override
+  String get termsBody2 =>
+      'التبرعات بتروح للجمعية المسؤولة عن الحالة. التبرع اللي بيفشل أو بيتسترد بيرجع بنفس طريقة الدفع.';
+
+  @override
+  String get termsTitle3 => 'حسابك';
+
+  @override
+  String get termsBody3 =>
+      'إنت مسؤول عن حماية كلمة المرور. تقدر تحذف حسابك في أي وقت من الإعدادات.';
+
+  @override
+  String get privacyTitle1 => 'البيانات اللي بنجمعها';
+
+  @override
+  String get privacyBody1 =>
+      'اسمك وبريدك ورقم هاتفك ونشاط تبرعاتك وتطوعك، عشان نشغّل حسابك ونبعتلك الإيصالات.';
+
+  @override
+  String get privacyTitle2 => 'إزاي بنستخدمها';
+
+  @override
+  String get privacyBody2 =>
+      'عشان نعالج التبرعات ونأكدها مع الجمعية ونبعتلك الإشعارات اللي إنت بتختارها. عمرنا ما بنحفظ بيانات البطاقة.';
+
+  @override
+  String get privacyTitle3 => 'اختياراتك';
+
+  @override
+  String get privacyBody3 =>
+      'تقدر تغيّر بياناتك وتختار الإشعارات اللي توصلك وتحذف حسابك من الإعدادات.';
+
+  @override
+  String get helpFaqTitle => 'أسئلة بتتكرر';
+
+  @override
+  String get helpQuestion1 => 'إزاي أتابع تبرعي؟';
+
+  @override
+  String get helpAnswer1 =>
+      'افتح حسابي، ثم تبرعاتي، واضغط على أي تبرع عشان تشوف كل خطوة في رحلته.';
+
+  @override
+  String get helpQuestion2 => 'الدفع اتخصم ولسه معلق';
+
+  @override
+  String get helpAnswer2 =>
+      'استنى لحد 15 دقيقة، وبعدها تواصل مع الدعم برقم التبرع.';
+
+  @override
+  String get helpQuestion3 => 'أقدر أتبرع بدون إظهار اسمي؟';
+
+  @override
+  String get helpAnswer3 => 'أيوه. فعّل «تبرع بدون إظهار اسمي» في شاشة المبلغ.';
+
+  @override
+  String get helpContactEmail => 'help@kheir.example • بريد تجريبي';
+
+  @override
+  String get helpContactHours => 'بنرد خلال يوم عمل • السبت–الخميس، 9 ص–5 م';
 }

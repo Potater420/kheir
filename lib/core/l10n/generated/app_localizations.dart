@@ -1315,6 +1315,504 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'View'**
   String get pushView;
+
+  /// No description provided for @profileTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'My account and impact'**
+  String get profileTitle;
+
+  /// No description provided for @profileRoleDonor.
+  ///
+  /// In en, this message translates to:
+  /// **'Donor'**
+  String get profileRoleDonor;
+
+  /// No description provided for @profileRoleVolunteer.
+  ///
+  /// In en, this message translates to:
+  /// **'Volunteer'**
+  String get profileRoleVolunteer;
+
+  /// No description provided for @profileStatDonated.
+  ///
+  /// In en, this message translates to:
+  /// **'EGP donated'**
+  String get profileStatDonated;
+
+  /// No description provided for @profileStatCases.
+  ///
+  /// In en, this message translates to:
+  /// **'Cases'**
+  String get profileStatCases;
+
+  /// No description provided for @profileStatHours.
+  ///
+  /// In en, this message translates to:
+  /// **'Volunteer hours'**
+  String get profileStatHours;
+
+  /// No description provided for @profileMenuDonationsHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Follow every donation\'s journey'**
+  String get profileMenuDonationsHint;
+
+  /// No description provided for @profileMenuEdit.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit profile'**
+  String get profileMenuEdit;
+
+  /// No description provided for @profileMenuEditHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Name and contact details'**
+  String get profileMenuEditHint;
+
+  /// No description provided for @profileMenuSettings.
+  ///
+  /// In en, this message translates to:
+  /// **'Settings'**
+  String get profileMenuSettings;
+
+  /// No description provided for @profileMenuSettingsHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Language, appearance and privacy'**
+  String get profileMenuSettingsHint;
+
+  /// No description provided for @profileThanks.
+  ///
+  /// In en, this message translates to:
+  /// **'Your presence with Kheir makes good grow. Thank you!'**
+  String get profileThanks;
+
+  /// No description provided for @editPhotoTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'A picture that represents you'**
+  String get editPhotoTitle;
+
+  /// No description provided for @editPhotoHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Change or remove the photo • optional'**
+  String get editPhotoHint;
+
+  /// No description provided for @editEmailLocked.
+  ///
+  /// In en, this message translates to:
+  /// **'Your email can\'t be changed from here.'**
+  String get editEmailLocked;
+
+  /// No description provided for @editSave.
+  ///
+  /// In en, this message translates to:
+  /// **'Save changes'**
+  String get editSave;
+
+  /// No description provided for @editSaved.
+  ///
+  /// In en, this message translates to:
+  /// **'Changes saved'**
+  String get editSaved;
+
+  /// No description provided for @settingsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Settings'**
+  String get settingsTitle;
+
+  /// No description provided for @settingsAppPrefs.
+  ///
+  /// In en, this message translates to:
+  /// **'App preferences'**
+  String get settingsAppPrefs;
+
+  /// No description provided for @settingsLanguage.
+  ///
+  /// In en, this message translates to:
+  /// **'Language'**
+  String get settingsLanguage;
+
+  /// No description provided for @settingsLanguageSystem.
+  ///
+  /// In en, this message translates to:
+  /// **'Phone language'**
+  String get settingsLanguageSystem;
+
+  /// No description provided for @settingsLanguageSheetTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose language'**
+  String get settingsLanguageSheetTitle;
+
+  /// No description provided for @settingsTheme.
+  ///
+  /// In en, this message translates to:
+  /// **'Appearance'**
+  String get settingsTheme;
+
+  /// No description provided for @settingsThemeSystem.
+  ///
+  /// In en, this message translates to:
+  /// **'Same as phone'**
+  String get settingsThemeSystem;
+
+  /// No description provided for @settingsThemeLight.
+  ///
+  /// In en, this message translates to:
+  /// **'Light'**
+  String get settingsThemeLight;
+
+  /// No description provided for @settingsThemeDark.
+  ///
+  /// In en, this message translates to:
+  /// **'Dark'**
+  String get settingsThemeDark;
+
+  /// No description provided for @settingsThemeSheetTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose appearance'**
+  String get settingsThemeSheetTitle;
+
+  /// No description provided for @settingsNotifications.
+  ///
+  /// In en, this message translates to:
+  /// **'Notification preferences'**
+  String get settingsNotifications;
+
+  /// No description provided for @settingsNotificationsHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Donations, cases and urgent needs'**
+  String get settingsNotificationsHint;
+
+  /// No description provided for @settingsHelpSection.
+  ///
+  /// In en, this message translates to:
+  /// **'Privacy and help'**
+  String get settingsHelpSection;
+
+  /// No description provided for @settingsAbout.
+  ///
+  /// In en, this message translates to:
+  /// **'About Kheir'**
+  String get settingsAbout;
+
+  /// No description provided for @settingsTerms.
+  ///
+  /// In en, this message translates to:
+  /// **'Terms of use'**
+  String get settingsTerms;
+
+  /// No description provided for @settingsPrivacy.
+  ///
+  /// In en, this message translates to:
+  /// **'Privacy policy'**
+  String get settingsPrivacy;
+
+  /// No description provided for @settingsHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'Help and contact'**
+  String get settingsHelp;
+
+  /// No description provided for @settingsAccountSection.
+  ///
+  /// In en, this message translates to:
+  /// **'Account management'**
+  String get settingsAccountSection;
+
+  /// No description provided for @settingsDelete.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete account'**
+  String get settingsDelete;
+
+  /// No description provided for @settingsVersion.
+  ///
+  /// In en, this message translates to:
+  /// **'Kheir • Version {version}'**
+  String settingsVersion(String version);
+
+  /// No description provided for @logoutConfirmTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Log out?'**
+  String get logoutConfirmTitle;
+
+  /// No description provided for @logoutConfirmMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'You will need to sign in again to use your account.'**
+  String get logoutConfirmMessage;
+
+  /// No description provided for @logoutStay.
+  ///
+  /// In en, this message translates to:
+  /// **'Stay signed in'**
+  String get logoutStay;
+
+  /// No description provided for @deleteTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete account permanently?'**
+  String get deleteTitle;
+
+  /// No description provided for @deleteWarning.
+  ///
+  /// In en, this message translates to:
+  /// **'This can\'t be undone once confirmed.'**
+  String get deleteWarning;
+
+  /// No description provided for @deleteBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Your profile, activity and volunteering requests will be deleted. Donation records required by law are kept without unnecessary identifying details.'**
+  String get deleteBody;
+
+  /// No description provided for @deleteConfirmLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'To confirm, type “{word}”'**
+  String deleteConfirmLabel(String word);
+
+  /// No description provided for @deleteConfirmWord.
+  ///
+  /// In en, this message translates to:
+  /// **'delete'**
+  String get deleteConfirmWord;
+
+  /// No description provided for @deleteConfirmButton.
+  ///
+  /// In en, this message translates to:
+  /// **'Confirm account deletion'**
+  String get deleteConfirmButton;
+
+  /// No description provided for @deleteKeepButton.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep my account'**
+  String get deleteKeepButton;
+
+  /// No description provided for @notifPrefsNotice.
+  ///
+  /// In en, this message translates to:
+  /// **'Essential payment and security notifications are always on to protect your account.'**
+  String get notifPrefsNotice;
+
+  /// No description provided for @notifPrefDonations.
+  ///
+  /// In en, this message translates to:
+  /// **'Donation confirmations'**
+  String get notifPrefDonations;
+
+  /// No description provided for @notifPrefDonationsHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Payment completion and charity receipt confirmation'**
+  String get notifPrefDonationsHint;
+
+  /// No description provided for @notifPrefCaseUpdates.
+  ///
+  /// In en, this message translates to:
+  /// **'Case updates'**
+  String get notifPrefCaseUpdates;
+
+  /// No description provided for @notifPrefCaseUpdatesHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Cases you supported and how the support reached them'**
+  String get notifPrefCaseUpdatesHint;
+
+  /// No description provided for @notifPrefUrgent.
+  ///
+  /// In en, this message translates to:
+  /// **'New urgent cases'**
+  String get notifPrefUrgent;
+
+  /// No description provided for @notifPrefUrgentHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Suggestions based on your interests'**
+  String get notifPrefUrgentHint;
+
+  /// No description provided for @notifPrefVolunteering.
+  ///
+  /// In en, this message translates to:
+  /// **'Volunteering opportunities'**
+  String get notifPrefVolunteering;
+
+  /// No description provided for @notifPrefVolunteeringHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Request approvals and event times'**
+  String get notifPrefVolunteeringHint;
+
+  /// No description provided for @notifPrefEmail.
+  ///
+  /// In en, this message translates to:
+  /// **'Email messages'**
+  String get notifPrefEmail;
+
+  /// No description provided for @notifPrefEmailHint.
+  ///
+  /// In en, this message translates to:
+  /// **'A monthly summary of your impact'**
+  String get notifPrefEmailHint;
+
+  /// No description provided for @notifPrefsSave.
+  ///
+  /// In en, this message translates to:
+  /// **'Save preferences'**
+  String get notifPrefsSave;
+
+  /// No description provided for @notifPrefsSaved.
+  ///
+  /// In en, this message translates to:
+  /// **'Preferences saved'**
+  String get notifPrefsSaved;
+
+  /// No description provided for @aboutDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Kheir connects people who want to do good with verified charity cases and volunteering opportunities across Egypt.'**
+  String get aboutDescription;
+
+  /// No description provided for @aboutCharityLine.
+  ///
+  /// In en, this message translates to:
+  /// **'In partnership with Ahl Al Khair charity'**
+  String get aboutCharityLine;
+
+  /// No description provided for @termsTitle1.
+  ///
+  /// In en, this message translates to:
+  /// **'Using the app'**
+  String get termsTitle1;
+
+  /// No description provided for @termsBody1.
+  ///
+  /// In en, this message translates to:
+  /// **'Kheir lets you donate to verified cases and join volunteering opportunities. Please use it honestly and lawfully.'**
+  String get termsBody1;
+
+  /// No description provided for @termsTitle2.
+  ///
+  /// In en, this message translates to:
+  /// **'Donations and refunds'**
+  String get termsTitle2;
+
+  /// No description provided for @termsBody2.
+  ///
+  /// In en, this message translates to:
+  /// **'Donations go to the charity running the case. A donation that fails or is refunded is returned through the same payment method.'**
+  String get termsBody2;
+
+  /// No description provided for @termsTitle3.
+  ///
+  /// In en, this message translates to:
+  /// **'Your account'**
+  String get termsTitle3;
+
+  /// No description provided for @termsBody3.
+  ///
+  /// In en, this message translates to:
+  /// **'You are responsible for keeping your password safe. You can delete your account at any time from Settings.'**
+  String get termsBody3;
+
+  /// No description provided for @privacyTitle1.
+  ///
+  /// In en, this message translates to:
+  /// **'What we collect'**
+  String get privacyTitle1;
+
+  /// No description provided for @privacyBody1.
+  ///
+  /// In en, this message translates to:
+  /// **'Your name, email, phone number and your donation and volunteering activity, so we can run your account and send receipts.'**
+  String get privacyBody1;
+
+  /// No description provided for @privacyTitle2.
+  ///
+  /// In en, this message translates to:
+  /// **'How we use it'**
+  String get privacyTitle2;
+
+  /// No description provided for @privacyBody2.
+  ///
+  /// In en, this message translates to:
+  /// **'To process donations, confirm them with the charity and send the notifications you choose. We never store card details.'**
+  String get privacyBody2;
+
+  /// No description provided for @privacyTitle3.
+  ///
+  /// In en, this message translates to:
+  /// **'Your choices'**
+  String get privacyTitle3;
+
+  /// No description provided for @privacyBody3.
+  ///
+  /// In en, this message translates to:
+  /// **'You can change your details, choose which notifications you receive, and delete your account from Settings.'**
+  String get privacyBody3;
+
+  /// No description provided for @helpFaqTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Frequently asked questions'**
+  String get helpFaqTitle;
+
+  /// No description provided for @helpQuestion1.
+  ///
+  /// In en, this message translates to:
+  /// **'How do I track my donation?'**
+  String get helpQuestion1;
+
+  /// No description provided for @helpAnswer1.
+  ///
+  /// In en, this message translates to:
+  /// **'Open Profile, then My donations, and tap a donation to see every step of its journey.'**
+  String get helpAnswer1;
+
+  /// No description provided for @helpQuestion2.
+  ///
+  /// In en, this message translates to:
+  /// **'My payment was deducted but it is still pending'**
+  String get helpQuestion2;
+
+  /// No description provided for @helpAnswer2.
+  ///
+  /// In en, this message translates to:
+  /// **'Wait up to 15 minutes, then contact support with your donation number.'**
+  String get helpAnswer2;
+
+  /// No description provided for @helpQuestion3.
+  ///
+  /// In en, this message translates to:
+  /// **'Can I donate without showing my name?'**
+  String get helpQuestion3;
+
+  /// No description provided for @helpAnswer3.
+  ///
+  /// In en, this message translates to:
+  /// **'Yes. Switch on \"Donate without showing my name\" on the amount screen.'**
+  String get helpAnswer3;
+
+  /// No description provided for @helpContactEmail.
+  ///
+  /// In en, this message translates to:
+  /// **'help@kheir.example • test address'**
+  String get helpContactEmail;
+
+  /// No description provided for @helpContactHours.
+  ///
+  /// In en, this message translates to:
+  /// **'We reply within a working day • Sat–Thu, 9 AM–5 PM'**
+  String get helpContactHours;
 }
 
 class _AppLocalizationsDelegate

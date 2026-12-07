@@ -12,4 +12,14 @@ abstract final class AppConfig {
 
   /// The API requires a push token at login. Real FCM arrives in Phase 4.
   static const String pushTokenPlaceholder = 'placeholder-push-token';
+
+  /// Shown in Settings. Keep it in sync with `version:` in pubspec.yaml.
+  static const String appVersion = '1.0.0';
+
+  /// The real "delete account" request stays off until you decide to turn it
+  /// on, so no real account is lost while testing. Turn it on with
+  /// `--dart-define=ALLOW_ACCOUNT_DELETE=true`. The mock ignores it.
+  static const bool allowAccountDeletion = bool.fromEnvironment(
+    'ALLOW_ACCOUNT_DELETE',
+  );
 }

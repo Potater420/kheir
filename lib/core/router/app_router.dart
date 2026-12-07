@@ -26,7 +26,13 @@ import '../../features/donations/presentation/screens/donation_flow_screen.dart'
 import '../../features/donations/presentation/screens/donation_history_screen.dart';
 import '../../features/notifications/presentation/bloc/notifications/notifications_cubit.dart';
 import '../../features/notifications/presentation/screens/notifications_screen.dart';
+import '../../features/profile/presentation/bloc/account_actions/account_actions_cubit.dart';
+import '../../features/profile/presentation/bloc/profile/profile_cubit.dart';
+import '../../features/profile/presentation/screens/edit_profile_screen.dart';
 import '../../features/profile/presentation/screens/profile_screen.dart';
+import '../../features/settings/presentation/screens/info_screens.dart';
+import '../../features/settings/presentation/screens/notification_preferences_screen.dart';
+import '../../features/settings/presentation/screens/settings_screen.dart';
 import '../../features/shell/presentation/app_shell.dart';
 import '../../features/shell/presentation/screens/coming_soon_screen.dart';
 import '../../features/splash/presentation/screens/splash_screen.dart';
@@ -44,21 +50,37 @@ abstract final class AppRoutes {
   static const String volunteer = '/volunteer';
   static const String profile = '/profile';
   static const String caseDetail = '/cases/:id';
+  static const String donate = '/cases/:id/donate';
   static const String donations = '/donations';
   static const String donationDetail = '/donations/:id';
   static const String notifications = '/notifications';
+  static const String editProfile = '/edit-profile';
+  static const String settings = '/settings';
+  static const String notificationPreferences = '/settings/notifications';
+  static const String about = '/about';
+  static const String terms = '/terms';
+  static const String privacy = '/privacy';
+  static const String help = '/help';
 
-  static String donationDetailPath(String id) => '/donations/$id';
-  static const String donate = '/cases/:id/donate';
+  static String caseDetailPath(String id) => '/cases/$id';
 
   static String donatePath(String id) => '/cases/$id/donate';
 
-  static String caseDetailPath(String id) => '/cases/$id';
+  static String donationDetailPath(String id) => '/donations/$id';
 }
 
 final GlobalKey<NavigatorState> _rootNavigatorKey = GlobalKey<NavigatorState>(
   debugLabel: 'root',
 );
+
+/// A route that opens above the tabs, without the bottom navigation bar.
+GoRoute _rootRoute(String path, GoRouterWidgetBuilder builder) {
+  return GoRoute(
+    path: path,
+    parentNavigatorKey: _rootNavigatorKey,
+    builder: builder,
+  );
+}
 
 GoRouter createRouter() {
   return GoRouter(
@@ -167,17 +189,22 @@ GoRouter createRouter() {
             routes: [
               GoRoute(
                 path: AppRoutes.profile,
-                builder: (context, state) => const ProfileScreen(),
+                builder: (context, state) => BlocProvider(
+                  create: (_) {
+                    final cubit = ProfileCubit(sl());
+                    unawaited(cubit.load());
+                    return cubit;
+                  },
+                  child: const ProfileScreen(),
+                ),
               ),
             ],
           ),
         ],
       ),
-      // Opens above the tabs, without the bottom navigation bar.
-      GoRoute(
-        path: AppRoutes.caseDetail,
-        parentNavigatorKey: _rootNavigatorKey,
-        builder: (context, state) => BlocProvider(
+      _rootRoute(
+        AppRoutes.caseDetail,
+        (context, state) => BlocProvider(
           create: (_) {
             final cubit = CaseDetailCubit(
               getCase: sl(),
@@ -204,10 +231,9 @@ GoRouter createRouter() {
           child: const DonationFlowScreen(),
         ),
       ),
-      GoRoute(
-        path: AppRoutes.donations,
-        parentNavigatorKey: _rootNavigatorKey,
-        builder: (context, state) => BlocProvider(
+      _rootRoute(
+        AppRoutes.donations,
+        (context, state) => BlocProvider(
           create: (_) {
             final cubit = DonationHistoryCubit(sl());
             unawaited(cubit.load());
@@ -216,10 +242,9 @@ GoRouter createRouter() {
           child: const DonationHistoryScreen(),
         ),
       ),
-      GoRoute(
-        path: AppRoutes.donationDetail,
-        parentNavigatorKey: _rootNavigatorKey,
-        builder: (context, state) => BlocProvider(
+      _rootRoute(
+        AppRoutes.donationDetail,
+        (context, state) => BlocProvider(
           create: (_) {
             final cubit = DonationDetailCubit(
               getDonation: sl(),
@@ -231,14 +256,41 @@ GoRouter createRouter() {
           child: const DonationDetailScreen(),
         ),
       ),
-      GoRoute(
-        path: AppRoutes.notifications,
-        parentNavigatorKey: _rootNavigatorKey,
-        builder: (context, state) => BlocProvider.value(
+      _rootRoute(
+        AppRoutes.notifications,
+        (context, state) => BlocProvider.value(
           value: sl<NotificationsCubit>(),
           child: const NotificationsScreen(),
         ),
       ),
+      _rootRoute(
+        AppRoutes.editProfile,
+        (context, state) => BlocProvider(
+          create: (_) => AccountActionsCubit(
+            updateProfile: sl(),
+            deleteAccount: sl(),
+          ),
+          child: const EditProfileScreen(),
+        ),
+      ),
+      _rootRoute(
+        AppRoutes.settings,
+        (context, state) => BlocProvider(
+          create: (_) => AccountActionsCubit(
+            updateProfile: sl(),
+            deleteAccount: sl(),
+          ),
+          child: const SettingsScreen(),
+        ),
+      ),
+      _rootRoute(
+        AppRoutes.notificationPreferences,
+        (context, state) => const NotificationPreferencesScreen(),
+      ),
+      _rootRoute(AppRoutes.about, (context, state) => const AboutScreen()),
+      _rootRoute(AppRoutes.terms, (context, state) => const TermsScreen()),
+      _rootRoute(AppRoutes.privacy, (context, state) => const PrivacyScreen()),
+      _rootRoute(AppRoutes.help, (context, state) => const HelpScreen()),
     ],
   );
 }

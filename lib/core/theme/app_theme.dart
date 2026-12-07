@@ -16,7 +16,8 @@ abstract final class AppTheme {
       primary: AppColors.primary,
       onPrimary: AppColors.textInverse,
       primaryContainer: AppColors.primarySubtle,
-      onPrimaryContainer: AppColors.primaryStrong,
+      // Text and icons on a light teal chip.
+      onPrimaryContainer: AppColors.primary,
       secondary: AppColors.donate,
       onSecondary: AppColors.onDonate,
       secondaryContainer: AppColors.donateSubtle,

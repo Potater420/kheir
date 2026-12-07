@@ -7,12 +7,13 @@ import 'package:go_router/go_router.dart';
 import '../../../../core/l10n/generated/app_localizations.dart';
 import '../../../../core/router/app_router.dart';
 import '../../../../core/theme/app_spacing.dart';
-import '../../../../core/widgets/app_buttons.dart';
-import '../../../../core/widgets/primary_button.dart';
+import '../../../../core/utils/formatters.dart';
+import '../../../../core/widgets/inline_notice.dart';
+import '../../../../core/widgets/menu_card.dart';
+import '../../../auth/domain/entities/app_user.dart';
 import '../../../auth/presentation/bloc/auth_session/auth_session_cubit.dart';
+import '../bloc/profile/profile_cubit.dart';
 
-/// Temporary profile tab: who is signed in, and sign out. The full profile
-/// and settings are built in Phase 7.
 class ProfileScreen extends StatelessWidget {
   const ProfileScreen({super.key});
 
@@ -21,54 +22,159 @@ class ProfileScreen extends StatelessWidget {
     final l10n = AppLocalizations.of(context);
     final theme = Theme.of(context);
     final scheme = theme.colorScheme;
-    final user = context.select<AuthSessionCubit, dynamic>(
-      (cubit) => cubit.state.user,
+    final user = context.select<AuthSessionCubit, AppUser?>(
+      (session) => session.state.user,
     );
+    final role = switch (user?.type) {
+      'donor' => l10n.profileRoleDonor,
+      'volunteer' => l10n.profileRoleVolunteer,
+      _ => '',
+    };
 
     return Scaffold(
       body: SafeArea(
-        child: Padding(
-          padding: const EdgeInsets.all(AppSpacing.xl),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Text(l10n.navProfile, style: theme.textTheme.headlineSmall),
-              const SizedBox(height: AppSpacing.xxl),
-              Center(
-                child: CircleAvatar(
-                  radius: 44,
-                  backgroundColor: scheme.primaryContainer,
-                  child: Icon(Icons.person, size: 44, color: scheme.primary),
+        child: ListView(
+          padding: const EdgeInsets.fromLTRB(
+            AppSpacing.xl,
+            AppSpacing.l,
+            AppSpacing.xl,
+            AppSpacing.xxl,
+          ),
+          children: [
+            Text(l10n.profileTitle, style: theme.textTheme.headlineSmall),
+            const SizedBox(height: AppSpacing.xl),
+            Center(
+              child: CircleAvatar(
+                radius: 48,
+                backgroundColor: scheme.primaryContainer,
+                child: Icon(
+                  Icons.person,
+                  size: 48,
+                  color: scheme.onPrimaryContainer,
                 ),
               ),
-              const SizedBox(height: AppSpacing.l),
+            ),
+            const SizedBox(height: AppSpacing.m),
+            Center(
+              child: Text(
+                user?.fullName ?? '',
+                textAlign: TextAlign.center,
+                style: theme.textTheme.headlineSmall,
+              ),
+            ),
+            if (role.isNotEmpty) ...[
+              const SizedBox(height: AppSpacing.s),
               Center(
-                child: Text(
-                  (user?.fullName as String?) ?? '',
-                  style: theme.textTheme.titleLarge,
+                child: Container(
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: AppSpacing.l,
+                    vertical: AppSpacing.s,
+                  ),
+                  decoration: BoxDecoration(
+                    color: scheme.primaryContainer,
+                    borderRadius: BorderRadius.circular(AppRadius.pill),
+                  ),
+                  child: Text(
+                    role,
+                    style: theme.textTheme.labelMedium?.copyWith(
+                      color: scheme.onPrimaryContainer,
+                    ),
+                  ),
                 ),
-              ),
-              const SizedBox(height: AppSpacing.xs),
-              Center(
-                child: Text(
-                  (user?.email as String?) ?? '',
-                  style: theme.textTheme.bodySmall,
-                ),
-              ),
-              const SizedBox(height: AppSpacing.xxl),
-              SecondaryButton(
-                label: l10n.profileMyDonations,
-                onPressed: () => unawaited(context.push(AppRoutes.donations)),
-              ),
-              const Spacer(),
-              PrimaryButton(
-                label: l10n.logoutButton,
-                onPressed: () =>
-                    unawaited(context.read<AuthSessionCubit>().signOut()),
               ),
             ],
-          ),
+            const SizedBox(height: AppSpacing.l),
+            BlocBuilder<ProfileCubit, ProfileState>(
+              builder: (context, state) {
+                final summary = state.summary;
+                if (summary == null) return const SizedBox.shrink();
+                return Row(
+                  spacing: AppSpacing.m,
+                  children: [
+                    Expanded(
+                      child: _StatTile(
+                        value: formatNumber(summary.totalDonated),
+                        caption: l10n.profileStatDonated,
+                      ),
+                    ),
+                    Expanded(
+                      child: _StatTile(
+                        value: '${summary.casesCount}',
+                        caption: l10n.profileStatCases,
+                      ),
+                    ),
+                    Expanded(
+                      child: _StatTile(
+                        value: '${summary.volunteerHours}',
+                        caption: l10n.profileStatHours,
+                      ),
+                    ),
+                  ],
+                );
+              },
+            ),
+            const SizedBox(height: AppSpacing.l),
+            MenuCard(
+              children: [
+                MenuRow(
+                  icon: Icons.favorite_border,
+                  title: l10n.profileMyDonations,
+                  subtitle: l10n.profileMenuDonationsHint,
+                  onTap: () => unawaited(context.push(AppRoutes.donations)),
+                ),
+                MenuRow(
+                  icon: Icons.person_outline,
+                  title: l10n.profileMenuEdit,
+                  subtitle: l10n.profileMenuEditHint,
+                  onTap: () => unawaited(context.push(AppRoutes.editProfile)),
+                ),
+                MenuRow(
+                  icon: Icons.settings_outlined,
+                  title: l10n.profileMenuSettings,
+                  subtitle: l10n.profileMenuSettingsHint,
+                  onTap: () => unawaited(context.push(AppRoutes.settings)),
+                ),
+              ],
+            ),
+            const SizedBox(height: AppSpacing.l),
+            InlineNotice(message: l10n.profileThanks),
+          ],
         ),
+      ),
+    );
+  }
+}
+
+class _StatTile extends StatelessWidget {
+  const _StatTile({required this.value, required this.caption});
+
+  final String value;
+  final String caption;
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    final scheme = theme.colorScheme;
+
+    return Container(
+      padding: const EdgeInsets.symmetric(
+        horizontal: AppSpacing.s,
+        vertical: AppSpacing.l,
+      ),
+      decoration: BoxDecoration(
+        color: scheme.primaryContainer,
+        borderRadius: BorderRadius.circular(AppRadius.l),
+      ),
+      child: Column(
+        spacing: AppSpacing.xs,
+        children: [
+          Text(value, style: theme.textTheme.titleLarge),
+          Text(
+            caption,
+            textAlign: TextAlign.center,
+            style: theme.textTheme.bodySmall,
+          ),
+        ],
       ),
     );
   }
