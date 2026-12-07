@@ -724,4 +724,274 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get pushView => 'View';
+
+  @override
+  String get profileTitle => 'My account and impact';
+
+  @override
+  String get profileRoleDonor => 'Donor';
+
+  @override
+  String get profileRoleVolunteer => 'Volunteer';
+
+  @override
+  String get profileStatDonated => 'EGP donated';
+
+  @override
+  String get profileStatCases => 'Cases';
+
+  @override
+  String get profileStatHours => 'Volunteer hours';
+
+  @override
+  String get profileMenuDonationsHint => 'Follow every donation\'s journey';
+
+  @override
+  String get profileMenuEdit => 'Edit profile';
+
+  @override
+  String get profileMenuEditHint => 'Name and contact details';
+
+  @override
+  String get profileMenuSettings => 'Settings';
+
+  @override
+  String get profileMenuSettingsHint => 'Language, appearance and privacy';
+
+  @override
+  String get profileThanks =>
+      'Your presence with Kheir makes good grow. Thank you!';
+
+  @override
+  String get editPhotoTitle => 'A picture that represents you';
+
+  @override
+  String get editPhotoHint => 'Change or remove the photo • optional';
+
+  @override
+  String get editEmailLocked => 'Your email can\'t be changed from here.';
+
+  @override
+  String get editSave => 'Save changes';
+
+  @override
+  String get editSaved => 'Changes saved';
+
+  @override
+  String get settingsTitle => 'Settings';
+
+  @override
+  String get settingsAppPrefs => 'App preferences';
+
+  @override
+  String get settingsLanguage => 'Language';
+
+  @override
+  String get settingsLanguageSystem => 'Phone language';
+
+  @override
+  String get settingsLanguageSheetTitle => 'Choose language';
+
+  @override
+  String get settingsTheme => 'Appearance';
+
+  @override
+  String get settingsThemeSystem => 'Same as phone';
+
+  @override
+  String get settingsThemeLight => 'Light';
+
+  @override
+  String get settingsThemeDark => 'Dark';
+
+  @override
+  String get settingsThemeSheetTitle => 'Choose appearance';
+
+  @override
+  String get settingsNotifications => 'Notification preferences';
+
+  @override
+  String get settingsNotificationsHint => 'Donations, cases and urgent needs';
+
+  @override
+  String get settingsHelpSection => 'Privacy and help';
+
+  @override
+  String get settingsAbout => 'About Kheir';
+
+  @override
+  String get settingsTerms => 'Terms of use';
+
+  @override
+  String get settingsPrivacy => 'Privacy policy';
+
+  @override
+  String get settingsHelp => 'Help and contact';
+
+  @override
+  String get settingsAccountSection => 'Account management';
+
+  @override
+  String get settingsDelete => 'Delete account';
+
+  @override
+  String settingsVersion(String version) {
+    return 'Kheir • Version $version';
+  }
+
+  @override
+  String get logoutConfirmTitle => 'Log out?';
+
+  @override
+  String get logoutConfirmMessage =>
+      'You will need to sign in again to use your account.';
+
+  @override
+  String get logoutStay => 'Stay signed in';
+
+  @override
+  String get deleteTitle => 'Delete account permanently?';
+
+  @override
+  String get deleteWarning => 'This can\'t be undone once confirmed.';
+
+  @override
+  String get deleteBody =>
+      'Your profile, activity and volunteering requests will be deleted. Donation records required by law are kept without unnecessary identifying details.';
+
+  @override
+  String deleteConfirmLabel(String word) {
+    return 'To confirm, type “$word”';
+  }
+
+  @override
+  String get deleteConfirmWord => 'delete';
+
+  @override
+  String get deleteConfirmButton => 'Confirm account deletion';
+
+  @override
+  String get deleteKeepButton => 'Keep my account';
+
+  @override
+  String get notifPrefsNotice =>
+      'Essential payment and security notifications are always on to protect your account.';
+
+  @override
+  String get notifPrefDonations => 'Donation confirmations';
+
+  @override
+  String get notifPrefDonationsHint =>
+      'Payment completion and charity receipt confirmation';
+
+  @override
+  String get notifPrefCaseUpdates => 'Case updates';
+
+  @override
+  String get notifPrefCaseUpdatesHint =>
+      'Cases you supported and how the support reached them';
+
+  @override
+  String get notifPrefUrgent => 'New urgent cases';
+
+  @override
+  String get notifPrefUrgentHint => 'Suggestions based on your interests';
+
+  @override
+  String get notifPrefVolunteering => 'Volunteering opportunities';
+
+  @override
+  String get notifPrefVolunteeringHint => 'Request approvals and event times';
+
+  @override
+  String get notifPrefEmail => 'Email messages';
+
+  @override
+  String get notifPrefEmailHint => 'A monthly summary of your impact';
+
+  @override
+  String get notifPrefsSave => 'Save preferences';
+
+  @override
+  String get notifPrefsSaved => 'Preferences saved';
+
+  @override
+  String get aboutDescription =>
+      'Kheir connects people who want to do good with verified charity cases and volunteering opportunities across Egypt.';
+
+  @override
+  String get aboutCharityLine => 'In partnership with Ahl Al Khair charity';
+
+  @override
+  String get termsTitle1 => 'Using the app';
+
+  @override
+  String get termsBody1 =>
+      'Kheir lets you donate to verified cases and join volunteering opportunities. Please use it honestly and lawfully.';
+
+  @override
+  String get termsTitle2 => 'Donations and refunds';
+
+  @override
+  String get termsBody2 =>
+      'Donations go to the charity running the case. A donation that fails or is refunded is returned through the same payment method.';
+
+  @override
+  String get termsTitle3 => 'Your account';
+
+  @override
+  String get termsBody3 =>
+      'You are responsible for keeping your password safe. You can delete your account at any time from Settings.';
+
+  @override
+  String get privacyTitle1 => 'What we collect';
+
+  @override
+  String get privacyBody1 =>
+      'Your name, email, phone number and your donation and volunteering activity, so we can run your account and send receipts.';
+
+  @override
+  String get privacyTitle2 => 'How we use it';
+
+  @override
+  String get privacyBody2 =>
+      'To process donations, confirm them with the charity and send the notifications you choose. We never store card details.';
+
+  @override
+  String get privacyTitle3 => 'Your choices';
+
+  @override
+  String get privacyBody3 =>
+      'You can change your details, choose which notifications you receive, and delete your account from Settings.';
+
+  @override
+  String get helpFaqTitle => 'Frequently asked questions';
+
+  @override
+  String get helpQuestion1 => 'How do I track my donation?';
+
+  @override
+  String get helpAnswer1 =>
+      'Open Profile, then My donations, and tap a donation to see every step of its journey.';
+
+  @override
+  String get helpQuestion2 => 'My payment was deducted but it is still pending';
+
+  @override
+  String get helpAnswer2 =>
+      'Wait up to 15 minutes, then contact support with your donation number.';
+
+  @override
+  String get helpQuestion3 => 'Can I donate without showing my name?';
+
+  @override
+  String get helpAnswer3 =>
+      'Yes. Switch on \"Donate without showing my name\" on the amount screen.';
+
+  @override
+  String get helpContactEmail => 'help@kheir.example • test address';
+
+  @override
+  String get helpContactHours =>
+      'We reply within a working day • Sat–Thu, 9 AM–5 PM';
 }

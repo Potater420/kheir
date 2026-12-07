@@ -123,6 +123,9 @@ class _AppShellState extends State<AppShell> {
     final l10n = AppLocalizations.of(context);
     final scheme = Theme.of(context).colorScheme;
     final navigationShell = widget.navigationShell;
+    // On the dark theme the selected pill is solid teal with a white icon.
+    final isDark = scheme.brightness == Brightness.dark;
+    final selectedColor = isDark ? scheme.onPrimary : scheme.primary;
 
     return BlocListener<AuthSessionCubit, AuthSessionState>(
       listenWhen: (previous, current) =>
@@ -133,7 +136,7 @@ class _AppShellState extends State<AppShell> {
         bottomNavigationBar: NavigationBar(
           backgroundColor: scheme.surface,
           surfaceTintColor: Colors.transparent,
-          indicatorColor: scheme.primaryContainer,
+          indicatorColor: isDark ? scheme.primary : scheme.primaryContainer,
           selectedIndex: navigationShell.currentIndex,
           onDestinationSelected: (index) => navigationShell.goBranch(
             index,
@@ -142,30 +145,30 @@ class _AppShellState extends State<AppShell> {
           destinations: [
             NavigationDestination(
               icon: const Icon(Icons.home_outlined),
-              selectedIcon: Icon(Icons.home, color: scheme.primary),
+              selectedIcon: Icon(Icons.home, color: selectedColor),
               label: l10n.navHome,
             ),
             NavigationDestination(
               icon: const Icon(Icons.favorite_border),
-              selectedIcon: Icon(Icons.favorite, color: scheme.primary),
+              selectedIcon: Icon(Icons.favorite, color: selectedColor),
               label: l10n.navCases,
             ),
             NavigationDestination(
               icon: const Icon(Icons.auto_awesome_outlined),
-              selectedIcon: Icon(Icons.auto_awesome, color: scheme.primary),
+              selectedIcon: Icon(Icons.auto_awesome, color: selectedColor),
               label: l10n.navAssistant,
             ),
             NavigationDestination(
               icon: const Icon(Icons.volunteer_activism_outlined),
               selectedIcon: Icon(
                 Icons.volunteer_activism,
-                color: scheme.primary,
+                color: selectedColor,
               ),
               label: l10n.navVolunteer,
             ),
             NavigationDestination(
               icon: const Icon(Icons.person_outline),
-              selectedIcon: Icon(Icons.person, color: scheme.primary),
+              selectedIcon: Icon(Icons.person, color: selectedColor),
               label: l10n.navProfile,
             ),
           ],

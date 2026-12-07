@@ -8,6 +8,7 @@ import 'core/network/session_events.dart';
 import 'core/router/app_router.dart';
 import 'core/theme/app_theme.dart';
 import 'features/auth/presentation/bloc/auth_session/auth_session_cubit.dart';
+import 'features/settings/presentation/bloc/settings/settings_cubit.dart';
 
 class KheirApp extends StatefulWidget {
   const KheirApp({super.key});
@@ -17,7 +18,7 @@ class KheirApp extends StatefulWidget {
 }
 
 class _KheirAppState extends State<KheirApp> with WidgetsBindingObserver {
-  late Locale _locale = _resolve(
+  late Locale _deviceLocale = _resolve(
     WidgetsBinding.instance.platformDispatcher.locale,
   );
 
@@ -48,26 +49,41 @@ class _KheirAppState extends State<KheirApp> with WidgetsBindingObserver {
   @override
   void didChangeLocales(List<Locale>? locales) {
     setState(() {
-      _locale = _resolve(WidgetsBinding.instance.platformDispatcher.locale);
+      _deviceLocale = _resolve(WidgetsBinding.instance.platformDispatcher.locale);
     });
   }
 
   @override
   Widget build(BuildContext context) {
-    return BlocProvider(
-      create: (_) => AuthSessionCubit(
-        getCurrentUser: sl(),
-        logoutUser: sl(),
-        sessionExpired: sl<SessionEvents>().expired,
-      ),
-      child: MaterialApp.router(
-        debugShowCheckedModeBanner: false,
-        onGenerateTitle: (context) => AppLocalizations.of(context).appName,
-        locale: _locale,
-        supportedLocales: AppLocalizations.supportedLocales,
-        localizationsDelegates: AppLocalizations.localizationsDelegates,
-        theme: AppTheme.light(_locale),
-        routerConfig: _router,
+    return MultiBlocProvider(
+      providers: [
+        BlocProvider(
+          create: (_) => AuthSessionCubit(
+            getCurrentUser: sl(),
+            logoutUser: sl(),
+            sessionExpired: sl<SessionEvents>().expired,
+          ),
+        ),
+        BlocProvider(create: (_) => SettingsCubit(sl())),
+      ],
+      child: BlocBuilder<SettingsCubit, SettingsState>(
+        builder: (context, settings) {
+          // A language chosen in Settings wins over the phone's language.
+          final locale = settings.localeCode != null
+              ? Locale(settings.localeCode!)
+              : _deviceLocale;
+          return MaterialApp.router(
+            debugShowCheckedModeBanner: false,
+            onGenerateTitle: (context) => AppLocalizations.of(context).appName,
+            locale: locale,
+            supportedLocales: AppLocalizations.supportedLocales,
+            localizationsDelegates: AppLocalizations.localizationsDelegates,
+            theme: AppTheme.light(locale),
+            darkTheme: AppTheme.dark(locale),
+            themeMode: settings.themeMode,
+            routerConfig: _router,
+          );
+        },
       ),
     );
   }

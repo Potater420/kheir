@@ -86,11 +86,7 @@ class SecondaryButton extends StatelessWidget {
 
 /// A text-only button for the least important action on a screen.
 class GhostButton extends StatelessWidget {
-  const GhostButton({
-    required this.label,
-    required this.onPressed,
-    super.key,
-  });
+  const GhostButton({required this.label, required this.onPressed, super.key});
 
   final String label;
   final VoidCallback? onPressed;
@@ -108,6 +104,49 @@ class GhostButton extends StatelessWidget {
           textStyle: theme.textTheme.labelLarge,
         ),
         child: Text(label),
+      ),
+    );
+  }
+}
+
+/// A red button for destructive actions, such as deleting the account.
+class DangerButton extends StatelessWidget {
+  const DangerButton({
+    required this.label,
+    required this.onPressed,
+    super.key,
+    this.isLoading = false,
+  });
+
+  final String label;
+  final VoidCallback? onPressed;
+  final bool isLoading;
+
+  @override
+  Widget build(BuildContext context) {
+    final scheme = Theme.of(context).colorScheme;
+    return SizedBox(
+      width: double.infinity,
+      height: 52,
+      child: FilledButton(
+        onPressed: isLoading ? null : onPressed,
+        style: _base(context).copyWith(
+          backgroundColor: WidgetStatePropertyAll(
+            onPressed == null && !isLoading
+                ? scheme.error.withValues(alpha: 0.4)
+                : scheme.error,
+          ),
+          foregroundColor: WidgetStatePropertyAll(scheme.onError),
+        ),
+        child: isLoading
+            ? SizedBox.square(
+                dimension: 22,
+                child: CircularProgressIndicator(
+                  strokeWidth: 2.5,
+                  color: scheme.onError,
+                ),
+              )
+            : Text(label),
       ),
     );
   }
