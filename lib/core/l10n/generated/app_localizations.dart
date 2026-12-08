@@ -1813,6 +1813,90 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'We reply within a working day • Sat–Thu, 9 AM–5 PM'**
   String get helpContactHours;
+
+  /// No description provided for @forgotHeading.
+  ///
+  /// In en, this message translates to:
+  /// **'We will get you back in'**
+  String get forgotHeading;
+
+  /// No description provided for @forgotSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter your registered email and we will send you a secure recovery code.'**
+  String get forgotSubtitle;
+
+  /// No description provided for @forgotNotice.
+  ///
+  /// In en, this message translates to:
+  /// **'If the email is registered, the code arrives within a minute.'**
+  String get forgotNotice;
+
+  /// No description provided for @forgotBackToLogin.
+  ///
+  /// In en, this message translates to:
+  /// **'Back to log in'**
+  String get forgotBackToLogin;
+
+  /// No description provided for @forgotSend.
+  ///
+  /// In en, this message translates to:
+  /// **'Send recovery code'**
+  String get forgotSend;
+
+  /// No description provided for @resetTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'New password'**
+  String get resetTitle;
+
+  /// No description provided for @resetHeading.
+  ///
+  /// In en, this message translates to:
+  /// **'New security for your account'**
+  String get resetHeading;
+
+  /// No description provided for @resetSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a strong password that is different from the old one.'**
+  String get resetSubtitle;
+
+  /// No description provided for @resetNewPasswordLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'New password'**
+  String get resetNewPasswordLabel;
+
+  /// No description provided for @resetConfirmLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Confirm new password'**
+  String get resetConfirmLabel;
+
+  /// No description provided for @resetPasswordStrong.
+  ///
+  /// In en, this message translates to:
+  /// **'Strong ✓ • 8 characters, an uppercase letter, a number and a symbol'**
+  String get resetPasswordStrong;
+
+  /// No description provided for @resetNotice.
+  ///
+  /// In en, this message translates to:
+  /// **'After saving, you will be asked to sign in again on all your devices.'**
+  String get resetNotice;
+
+  /// No description provided for @resetSave.
+  ///
+  /// In en, this message translates to:
+  /// **'Save password'**
+  String get resetSave;
+
+  /// No description provided for @resetSuccess.
+  ///
+  /// In en, this message translates to:
+  /// **'Password changed. Sign in with your new password.'**
+  String get resetSuccess;
 }
 
 class _AppLocalizationsDelegate

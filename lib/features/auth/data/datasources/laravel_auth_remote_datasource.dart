@@ -70,7 +70,10 @@ class LaravelAuthRemoteDataSource implements AuthRemoteDataSource {
       return user;
     } on DioException catch (error) {
       throw FailureException(
-        failureFromDio(error, onUnauthorized: const InvalidCredentialsFailure()),
+        failureFromDio(
+          error,
+          onUnauthorized: const InvalidCredentialsFailure(),
+        ),
       );
     } on FormatException {
       throw const FailureException(UnknownFailure());
@@ -128,6 +131,42 @@ class LaravelAuthRemoteDataSource implements AuthRemoteDataSource {
       throw FailureException(failureFromDio(error));
     } on FormatException {
       throw const FailureException(UnknownFailure());
+    }
+  }
+
+  /// Emails a recovery code.
+  @override
+  Future<void> requestPasswordReset({required String email}) async {
+    try {
+      await _api.plain.post<Object?>(
+        '/public/password/forget',
+        data: {'email': email.trim()},
+      );
+    } on DioException catch (error) {
+      throw FailureException(failureFromDio(error));
+    }
+  }
+
+  /// Sets the new password. The server checks the code here, so a wrong or
+  /// expired code comes back as a validation error.
+  @override
+  Future<void> resetPassword({
+    required String email,
+    required String code,
+    required String password,
+  }) async {
+    try {
+      await _api.plain.post<Object?>(
+        '/public/password/reset',
+        data: {
+          'email': email.trim(),
+          'code': code.trim(),
+          'password': password,
+          'confirm_password': password,
+        },
+      );
+    } on DioException catch (error) {
+      throw FailureException(failureFromDio(error));
     }
   }
 

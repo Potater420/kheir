@@ -41,9 +41,9 @@ class _LoginScreenState extends State<LoginScreen> {
     if (!_formKey.currentState!.validate()) return;
     unawaited(
       context.read<LoginCubit>().submit(
-            identifier: _identifierController.text.trim(),
-            password: _passwordController.text,
-          ),
+        identifier: _identifierController.text.trim(),
+        password: _passwordController.text,
+      ),
     );
   }
 
@@ -74,9 +74,7 @@ class _LoginScreenState extends State<LoginScreen> {
           ScaffoldMessenger.of(context)
             ..hideCurrentSnackBar()
             ..showSnackBar(
-              SnackBar(
-                content: Text(failureMessage(l10n, state.failure!)),
-              ),
+              SnackBar(content: Text(failureMessage(l10n, state.failure!))),
             );
         }
       },
@@ -160,8 +158,9 @@ class _LoginScreenState extends State<LoginScreen> {
                                 vertical: AppSpacing.m,
                               ),
                             ),
-                            // Wired up when the forgot-password phase is built.
-                            onPressed: () {},
+                            onPressed: () => unawaited(
+                              context.push(AppRoutes.forgotPassword),
+                            ),
                             child: Text(l10n.forgotPassword),
                           ),
                         ),

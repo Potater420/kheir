@@ -29,5 +29,15 @@ abstract interface class AuthRepository {
     required String code,
   });
 
+  /// Emails a recovery code to the account's email.
+  Future<Result<void>> requestPasswordReset({required String email});
+
+  /// Sets a new password using the emailed [code].
+  Future<Result<void>> resetPassword({
+    required String email,
+    required String code,
+    required String password,
+  });
+
   Future<Result<void>> logout();
 }

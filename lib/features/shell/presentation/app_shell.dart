@@ -7,10 +7,10 @@ import 'package:go_router/go_router.dart';
 import '../../../core/l10n/generated/app_localizations.dart';
 import '../../../core/push/push_service.dart';
 import '../../../core/router/app_router.dart';
+import '../../../core/theme/app_spacing.dart';
 import '../../auth/presentation/bloc/auth_session/auth_session_cubit.dart';
 import '../../notifications/presentation/bloc/notifications/notifications_cubit.dart';
 import '../../notifications/presentation/push_mapping.dart';
-
 /// The frame around the five main tabs. It is also:
 ///  - the session guard: if the session ends anywhere, it opens the login.
 ///  - the push handler: it asks for notification permission, shows messages
@@ -60,20 +60,25 @@ class _AppShellState extends State<AppShell> {
     if (initial != null && mounted) _onOpened(initial);
   }
 
-  /// A message arrived while the app is open: add it to the list and show a
-  /// banner with a button to open it.
+   /// A message arrived while the app is open: add it to the list and show a
+  /// teal banner with a button to open it.
   void _onForeground(PushMessage message) {
     if (!mounted) return;
     context.read<NotificationsCubit>().addLocal(notificationFromPush(message));
 
     final l10n = AppLocalizations.of(context);
     final theme = Theme.of(context);
+    final scheme = theme.colorScheme;
     ScaffoldMessenger.of(context)
       ..hideCurrentSnackBar()
       ..showSnackBar(
         SnackBar(
           behavior: SnackBarBehavior.floating,
           duration: const Duration(seconds: 6),
+          backgroundColor: scheme.primary,
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(AppRadius.m),
+          ),
           content: Column(
             mainAxisSize: MainAxisSize.min,
             crossAxisAlignment: CrossAxisAlignment.start,
@@ -82,14 +87,21 @@ class _AppShellState extends State<AppShell> {
                 Text(
                   message.title,
                   style: theme.textTheme.titleSmall?.copyWith(
-                    color: theme.colorScheme.onInverseSurface,
+                    color: scheme.onPrimary,
                   ),
                 ),
-              if (message.body.isNotEmpty) Text(message.body),
+              if (message.body.isNotEmpty)
+                Text(
+                  message.body,
+                  style: theme.textTheme.bodySmall?.copyWith(
+                    color: scheme.onPrimary,
+                  ),
+                ),
             ],
           ),
           action: SnackBarAction(
             label: l10n.pushView,
+            textColor: scheme.onPrimary,
             onPressed: () => _navigate(message),
           ),
         ),

@@ -11,7 +11,9 @@ import '../../features/auth/domain/usecases/get_current_user.dart';
 import '../../features/auth/domain/usecases/login_user.dart';
 import '../../features/auth/domain/usecases/logout_user.dart';
 import '../../features/auth/domain/usecases/register_user.dart';
+import '../../features/auth/domain/usecases/request_password_reset.dart';
 import '../../features/auth/domain/usecases/request_registration_code.dart';
+import '../../features/auth/domain/usecases/reset_password.dart';
 import '../../features/cases/data/datasources/cases_remote_datasource.dart';
 import '../../features/cases/data/datasources/mock_cases_datasource.dart';
 import '../../features/cases/data/repositories/cases_repository_impl.dart';
@@ -82,6 +84,8 @@ void _registerAuth() {
     ..registerLazySingleton(() => LoginUser(sl()))
     ..registerLazySingleton(() => LogoutUser(sl()))
     ..registerLazySingleton(() => RegisterUser(sl()))
+    ..registerLazySingleton(() => RequestPasswordReset(sl()))
+    ..registerLazySingleton(() => ResetPassword(sl()))
     ..registerLazySingleton(() => RequestRegistrationCode(sl()));
 }
 
@@ -136,9 +140,7 @@ void _registerNotifications() {
 void _registerProfile() {
   sl
     // Later: replace the mock with the Dio implementation.
-    ..registerLazySingleton<ProfileRemoteDataSource>(
-      MockProfileDataSource.new,
-    )
+    ..registerLazySingleton<ProfileRemoteDataSource>(MockProfileDataSource.new)
     ..registerLazySingleton<ProfileRepository>(
       () => ProfileRepositoryImpl(sl()),
     )

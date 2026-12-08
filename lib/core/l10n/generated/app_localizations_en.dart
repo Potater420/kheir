@@ -994,4 +994,52 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get helpContactHours =>
       'We reply within a working day • Sat–Thu, 9 AM–5 PM';
+
+  @override
+  String get forgotHeading => 'We will get you back in';
+
+  @override
+  String get forgotSubtitle =>
+      'Enter your registered email and we will send you a secure recovery code.';
+
+  @override
+  String get forgotNotice =>
+      'If the email is registered, the code arrives within a minute.';
+
+  @override
+  String get forgotBackToLogin => 'Back to log in';
+
+  @override
+  String get forgotSend => 'Send recovery code';
+
+  @override
+  String get resetTitle => 'New password';
+
+  @override
+  String get resetHeading => 'New security for your account';
+
+  @override
+  String get resetSubtitle =>
+      'Choose a strong password that is different from the old one.';
+
+  @override
+  String get resetNewPasswordLabel => 'New password';
+
+  @override
+  String get resetConfirmLabel => 'Confirm new password';
+
+  @override
+  String get resetPasswordStrong =>
+      'Strong ✓ • 8 characters, an uppercase letter, a number and a symbol';
+
+  @override
+  String get resetNotice =>
+      'After saving, you will be asked to sign in again on all your devices.';
+
+  @override
+  String get resetSave => 'Save password';
+
+  @override
+  String get resetSuccess =>
+      'Password changed. Sign in with your new password.';
 }
