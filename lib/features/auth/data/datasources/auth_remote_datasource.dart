@@ -23,6 +23,13 @@ abstract interface class AuthRemoteDataSource {
     required String password,
     required String code,
   });
+  Future<void> requestPasswordReset({required String email});
+
+  Future<void> resetPassword({
+    required String email,
+    required String code,
+    required String password,
+  });
 
   Future<void> logout();
 }

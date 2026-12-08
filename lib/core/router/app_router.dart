@@ -5,11 +5,17 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../features/auth/presentation/bloc/login/login_cubit.dart';
+import '../../features/auth/presentation/bloc/password_reset/password_reset_draft.dart';
+import '../../features/auth/presentation/bloc/password_reset/request_reset_cubit.dart';
+import '../../features/auth/presentation/bloc/password_reset/reset_password_cubit.dart';
 import '../../features/auth/presentation/bloc/register/register_cubit.dart';
 import '../../features/auth/presentation/bloc/register/register_draft.dart';
 import '../../features/auth/presentation/bloc/verify_code/verify_code_cubit.dart';
+import '../../features/auth/presentation/screens/forgot_password_screen.dart';
 import '../../features/auth/presentation/screens/login_screen.dart';
 import '../../features/auth/presentation/screens/register_screen.dart';
+import '../../features/auth/presentation/screens/reset_code_screen.dart';
+import '../../features/auth/presentation/screens/reset_password_screen.dart';
 import '../../features/auth/presentation/screens/verify_email_screen.dart';
 import '../../features/cases/domain/entities/charity_case.dart';
 import '../../features/cases/presentation/bloc/case_detail/case_detail_cubit.dart';
@@ -61,6 +67,9 @@ abstract final class AppRoutes {
   static const String terms = '/terms';
   static const String privacy = '/privacy';
   static const String help = '/help';
+  static const String forgotPassword = '/forgot-password';
+  static const String resetCode = '/reset-code';
+  static const String resetPassword = '/reset-password';
 
   static String caseDetailPath(String id) => '/cases/$id';
 
@@ -122,6 +131,32 @@ GoRouter createRouter() {
             child: VerifyEmailScreen(email: draft.email),
           );
         },
+      ),
+      GoRoute(
+        path: AppRoutes.forgotPassword,
+        builder: (context, state) => BlocProvider(
+          create: (_) => RequestResetCubit(sl()),
+          child: const ForgotPasswordScreen(),
+        ),
+      ),
+      GoRoute(
+        path: AppRoutes.resetCode,
+        // Without the email (for example after a restart) start over.
+        redirect: (context, state) =>
+            state.extra is String ? null : AppRoutes.forgotPassword,
+        builder: (context, state) => BlocProvider(
+          create: (_) => RequestResetCubit(sl()),
+          child: ResetCodeScreen(email: state.extra! as String),
+        ),
+      ),
+      GoRoute(
+        path: AppRoutes.resetPassword,
+        redirect: (context, state) =>
+            state.extra is PasswordResetDraft ? null : AppRoutes.forgotPassword,
+        builder: (context, state) => BlocProvider(
+          create: (_) => ResetPasswordCubit(sl()),
+          child: ResetPasswordScreen(draft: state.extra! as PasswordResetDraft),
+        ),
       ),
       StatefulShellRoute.indexedStack(
         builder: (context, state, navigationShell) => MultiBlocProvider(
@@ -266,20 +301,16 @@ GoRouter createRouter() {
       _rootRoute(
         AppRoutes.editProfile,
         (context, state) => BlocProvider(
-          create: (_) => AccountActionsCubit(
-            updateProfile: sl(),
-            deleteAccount: sl(),
-          ),
+          create: (_) =>
+              AccountActionsCubit(updateProfile: sl(), deleteAccount: sl()),
           child: const EditProfileScreen(),
         ),
       ),
       _rootRoute(
         AppRoutes.settings,
         (context, state) => BlocProvider(
-          create: (_) => AccountActionsCubit(
-            updateProfile: sl(),
-            deleteAccount: sl(),
-          ),
+          create: (_) =>
+              AccountActionsCubit(updateProfile: sl(), deleteAccount: sl()),
           child: const SettingsScreen(),
         ),
       ),

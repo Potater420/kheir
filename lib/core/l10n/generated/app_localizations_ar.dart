@@ -987,4 +987,49 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get helpContactHours => 'بنرد خلال يوم عمل • السبت–الخميس، 9 ص–5 م';
+
+  @override
+  String get forgotHeading => 'هنرجعك لحسابك';
+
+  @override
+  String get forgotSubtitle =>
+      'اكتب بريدك الإلكتروني المسجّل، وهنبعتلك رمز استعادة آمن.';
+
+  @override
+  String get forgotNotice => 'لو البريد مسجّل، هيوصلك رمز خلال دقيقة.';
+
+  @override
+  String get forgotBackToLogin => 'العودة لتسجيل الدخول';
+
+  @override
+  String get forgotSend => 'إرسال رمز الاستعادة';
+
+  @override
+  String get resetTitle => 'كلمة مرور جديدة';
+
+  @override
+  String get resetHeading => 'أمان جديد لحسابك';
+
+  @override
+  String get resetSubtitle => 'اختار كلمة مرور قوية ومختلفة عن القديمة.';
+
+  @override
+  String get resetNewPasswordLabel => 'كلمة المرور الجديدة';
+
+  @override
+  String get resetConfirmLabel => 'تأكيد كلمة المرور الجديدة';
+
+  @override
+  String get resetPasswordStrong => 'قوية ✓ • 8 أحرف، حرف كبير، رقم ورمز';
+
+  @override
+  String get resetNotice =>
+      'بعد الحفظ، هنطلب منك تسجيل الدخول من جديد على كل الأجهزة.';
+
+  @override
+  String get resetSave => 'حفظ كلمة المرور';
+
+  @override
+  String get resetSuccess =>
+      'تم تغيير كلمة المرور. سجّل الدخول بكلمة المرور الجديدة.';
 }
