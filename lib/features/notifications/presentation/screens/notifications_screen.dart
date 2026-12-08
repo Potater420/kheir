@@ -88,10 +88,12 @@ class NotificationsScreen extends StatelessWidget {
               );
             }
 
-            final today =
-                state.items.where((item) => _isToday(item.createdAt)).toList();
-            final earlier =
-                state.items.where((item) => !_isToday(item.createdAt)).toList();
+            final today = state.items
+                .where((item) => _isToday(item.createdAt))
+                .toList();
+            final earlier = state.items
+                .where((item) => !_isToday(item.createdAt))
+                .toList();
             final unread = state.unreadCount;
 
             Widget section(String title, List<AppNotification> items) {
@@ -189,15 +191,27 @@ class _NotificationTile extends StatelessWidget {
     final l10n = AppLocalizations.of(context);
     final theme = Theme.of(context);
     final scheme = theme.colorScheme;
+    final isDark = scheme.brightness == Brightness.dark;
+    final unread = !item.isRead;
     final time = formatRelative(context, item.createdAt);
     final meta = item.reference.isEmpty ? time : '${item.reference} • $time';
 
+    // Unread: a clearly tinted card with a teal border, a bold title and a
+    // dot. Read: a plain card with muted text.
+    final background = unread
+        ? scheme.primary.withValues(alpha: isDark ? 0.32 : 0.12)
+        : scheme.surface;
+    final accent = isDark ? scheme.onSurface : scheme.primary;
+
     return Material(
-      color: item.isRead ? scheme.surface : scheme.primaryContainer,
+      color: background,
       clipBehavior: Clip.antiAlias,
       shape: RoundedRectangleBorder(
         borderRadius: BorderRadius.circular(AppRadius.l),
-        side: BorderSide(color: scheme.outline),
+        side: BorderSide(
+          color: unread ? scheme.primary : scheme.outline,
+          width: unread ? 1.5 : 1,
+        ),
       ),
       child: InkWell(
         onTap: onTap,
@@ -207,13 +221,25 @@ class _NotificationTile extends StatelessWidget {
             crossAxisAlignment: CrossAxisAlignment.start,
             spacing: AppSpacing.m,
             children: [
-              Icon(_typeIcon(item.type), size: 26, color: scheme.primary),
+              Icon(
+                _typeIcon(item.type),
+                size: 26,
+                color: unread ? accent : scheme.onSurfaceVariant,
+              ),
               Expanded(
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   spacing: AppSpacing.xs,
                   children: [
-                    Text(item.title, style: theme.textTheme.titleMedium),
+                    Text(
+                      item.title,
+                      style: theme.textTheme.titleMedium?.copyWith(
+                        fontWeight: unread ? FontWeight.w700 : FontWeight.w500,
+                        color: unread
+                            ? scheme.onSurface
+                            : scheme.onSurfaceVariant,
+                      ),
+                    ),
                     Text(
                       item.body,
                       style: theme.textTheme.bodySmall?.copyWith(
@@ -223,12 +249,12 @@ class _NotificationTile extends StatelessWidget {
                     Row(
                       spacing: AppSpacing.s,
                       children: [
-                        if (!item.isRead)
+                        if (unread)
                           Container(
-                            width: 8,
-                            height: 8,
+                            width: 10,
+                            height: 10,
                             decoration: BoxDecoration(
-                              color: scheme.primary,
+                              color: accent,
                               shape: BoxShape.circle,
                             ),
                           ),

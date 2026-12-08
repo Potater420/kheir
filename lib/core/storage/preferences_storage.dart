@@ -19,7 +19,9 @@ class PreferencesStorage {
   String? get localeCode => _prefs.getString(_locale);
 
   Future<void> setLocaleCode(String? code) {
-    return code == null ? _prefs.remove(_locale) : _prefs.setString(_locale, code);
+    return code == null
+        ? _prefs.remove(_locale)
+        : _prefs.setString(_locale, code);
   }
 
   bool notify(String key, {required bool fallback}) {
@@ -28,5 +30,11 @@ class PreferencesStorage {
 
   Future<void> setNotify(String key, {required bool value}) {
     return _prefs.setBool('$_notifyPrefix$key', value);
+  }
+
+  String? readString(String key) => _prefs.getString(key);
+
+  Future<void> writeString(String key, String value) {
+    return _prefs.setString(key, value);
   }
 }

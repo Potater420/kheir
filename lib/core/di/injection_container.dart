@@ -45,6 +45,13 @@ import '../network/session_events.dart';
 import '../push/push_service.dart';
 import '../storage/preferences_storage.dart';
 import '../storage/token_storage.dart';
+import '../../features/assistant/data/datasources/assistant_remote_datasource.dart';
+import '../../features/assistant/data/datasources/conversation_storage.dart';
+import '../../features/assistant/data/datasources/mock_assistant_datasource.dart';
+import '../../features/assistant/data/repositories/assistant_repository_impl.dart';
+import '../../features/assistant/domain/repositories/assistant_repository.dart';
+import '../../features/assistant/domain/usecases/assistant_usecases.dart';
+import '../../features/assistant/presentation/bloc/assistant/assistant_cubit.dart';
 
 /// The app's service locator. Features register their classes here,
 /// which is the one place that decides which implementation is used.
@@ -59,6 +66,7 @@ Future<void> initDependencies() async {
   _registerDonations();
   _registerNotifications();
   _registerProfile();
+  _registerAssistant();
 }
 
 void _registerCore() {
@@ -146,4 +154,30 @@ void _registerProfile() {
     )
     ..registerLazySingleton(() => UpdateProfile(sl()))
     ..registerLazySingleton(() => DeleteAccount(sl()));
+}
+
+void _registerAssistant() {
+  sl
+    // Later: replace the mock with the backend's AI.
+    ..registerLazySingleton<AssistantRemoteDataSource>(
+      MockAssistantDataSource.new,
+    )
+    ..registerLazySingleton(() => ConversationStorage(sl()))
+    ..registerLazySingleton<AssistantRepository>(
+      () => AssistantRepositoryImpl(sl(), sl()),
+    )
+    ..registerLazySingleton(() => InterpretMessage(sl()))
+    ..registerLazySingleton(() => LoadConversations(sl()))
+    ..registerLazySingleton(() => SaveConversations(sl()))
+    // A single cubit for the app: the chat tab and the history share it.
+    ..registerLazySingleton(
+      () => AssistantCubit(
+        interpret: sl(),
+        loadConversations: sl(),
+        saveConversations: sl(),
+        getCases: sl(),
+        getCase: sl(),
+        getDonations: sl(),
+      ),
+    );
 }

@@ -12,12 +12,20 @@ part 'donation_flow_state.dart';
 /// Runs the whole donation flow on one screen: amount, payment method,
 /// review, gateway and the result.
 class DonationFlowCubit extends Cubit<DonationFlowState> {
-  DonationFlowCubit({required this._createDonation, required this.charityCase})
-    : super(
-        DonationFlowState(
-          amount: charityCase.remaining >= 500 ? 500 : charityCase.remaining,
-        ),
-      );
+  DonationFlowCubit({
+    required this._createDonation,
+    required this.charityCase,
+    int? initialAmount,
+  }) : super(
+         DonationFlowState(amount: _startAmount(charityCase, initialAmount)),
+       );
+
+  /// The amount the flow opens with: the requested one, or 500, but never
+  /// more than the case still needs.
+  static int _startAmount(CharityCase item, int? requested) {
+    final wanted = requested ?? 500;
+    return wanted > item.remaining ? item.remaining : wanted;
+  }
 
   final CreateDonation _createDonation;
   final CharityCase charityCase;

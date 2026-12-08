@@ -1897,6 +1897,346 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Password changed. Sign in with your new password.'**
   String get resetSuccess;
+
+  /// No description provided for @assistantTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Kheir Assistant'**
+  String get assistantTitle;
+
+  /// No description provided for @assistantSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Powered by AI • with you in Kheir'**
+  String get assistantSubtitle;
+
+  /// No description provided for @assistantSender.
+  ///
+  /// In en, this message translates to:
+  /// **'Kheir assistant'**
+  String get assistantSender;
+
+  /// No description provided for @assistantWelcomeHeading.
+  ///
+  /// In en, this message translates to:
+  /// **'I am with you at every step of good'**
+  String get assistantWelcomeHeading;
+
+  /// No description provided for @assistantWelcomeSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Ask about your donations, or let me help you find a case that suits you.'**
+  String get assistantWelcomeSubtitle;
+
+  /// No description provided for @assistantInputHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Type your question here...'**
+  String get assistantInputHint;
+
+  /// No description provided for @assistantThinking.
+  ///
+  /// In en, this message translates to:
+  /// **'Finding the best answer for you…'**
+  String get assistantThinking;
+
+  /// No description provided for @assistantPromptDonation.
+  ///
+  /// In en, this message translates to:
+  /// **'Where is my donation?'**
+  String get assistantPromptDonation;
+
+  /// No description provided for @assistantPromptRecommend.
+  ///
+  /// In en, this message translates to:
+  /// **'Suggest a case for me to donate to'**
+  String get assistantPromptRecommend;
+
+  /// No description provided for @assistantPromptUrgent.
+  ///
+  /// In en, this message translates to:
+  /// **'Show me urgent cases'**
+  String get assistantPromptUrgent;
+
+  /// No description provided for @assistantPromptHealth.
+  ///
+  /// In en, this message translates to:
+  /// **'Search for health-support cases'**
+  String get assistantPromptHealth;
+
+  /// No description provided for @assistantContactSupport.
+  ///
+  /// In en, this message translates to:
+  /// **'Contact the support team'**
+  String get assistantContactSupport;
+
+  /// No description provided for @assistantCanHelpWith.
+  ///
+  /// In en, this message translates to:
+  /// **'I can help with:'**
+  String get assistantCanHelpWith;
+
+  /// No description provided for @assistantGreeting.
+  ///
+  /// In en, this message translates to:
+  /// **'Hello {name}! How can I help you today?'**
+  String assistantGreeting(String name);
+
+  /// No description provided for @assistantNoDonations.
+  ///
+  /// In en, this message translates to:
+  /// **'You have not made any donations yet. I can suggest a case to start with.'**
+  String get assistantNoDonations;
+
+  /// No description provided for @assistantDonationConfirmed.
+  ///
+  /// In en, this message translates to:
+  /// **'Hello {name}! Your {amount} donation to {caseTitle} was received by the charity. Here are the latest details:'**
+  String assistantDonationConfirmed(
+    String name,
+    String amount,
+    String caseTitle,
+  );
+
+  /// No description provided for @assistantDonationPending.
+  ///
+  /// In en, this message translates to:
+  /// **'Your {amount} donation to {caseTitle} is still waiting for the payment provider\'s confirmation. Here are the details:'**
+  String assistantDonationPending(String amount, String caseTitle);
+
+  /// No description provided for @assistantDonationFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Your {amount} donation to {caseTitle} did not go through, and nothing was charged. Here are the details:'**
+  String assistantDonationFailed(String amount, String caseTitle);
+
+  /// No description provided for @assistantDonationRefunded.
+  ///
+  /// In en, this message translates to:
+  /// **'Your {amount} donation to {caseTitle} was refunded. Here are the details:'**
+  String assistantDonationRefunded(String amount, String caseTitle);
+
+  /// No description provided for @assistantRecommend.
+  ///
+  /// In en, this message translates to:
+  /// **'I picked this case for you: {caseTitle}. {remaining} is still needed to complete it.'**
+  String assistantRecommend(String caseTitle, String remaining);
+
+  /// No description provided for @assistantUrgentIntro.
+  ///
+  /// In en, this message translates to:
+  /// **'Here are the urgent cases that need support right now:'**
+  String get assistantUrgentIntro;
+
+  /// No description provided for @assistantHealthIntro.
+  ///
+  /// In en, this message translates to:
+  /// **'Here are health-support cases you may care about:'**
+  String get assistantHealthIntro;
+
+  /// No description provided for @assistantNoCases.
+  ///
+  /// In en, this message translates to:
+  /// **'I could not find a matching case right now.'**
+  String get assistantNoCases;
+
+  /// No description provided for @assistantConfirmIntro.
+  ///
+  /// In en, this message translates to:
+  /// **'I can start a donation of {amount} to {caseTitle}. Review it first, then continue to payment.'**
+  String assistantConfirmIntro(String amount, String caseTitle);
+
+  /// No description provided for @assistantVolunteerSoon.
+  ///
+  /// In en, this message translates to:
+  /// **'Volunteering is not available in the app yet. For now I can help with donations and cases.'**
+  String get assistantVolunteerSoon;
+
+  /// No description provided for @assistantMedical.
+  ///
+  /// In en, this message translates to:
+  /// **'I can\'t help with that. I am not a replacement for a doctor and I do not diagnose or give medical advice. Please see a specialist.'**
+  String get assistantMedical;
+
+  /// No description provided for @assistantMedicalSafety.
+  ///
+  /// In en, this message translates to:
+  /// **'In a medical emergency, call 123.'**
+  String get assistantMedicalSafety;
+
+  /// No description provided for @assistantUnknown.
+  ///
+  /// In en, this message translates to:
+  /// **'I can only help with donations, cases and your Kheir account. Try one of these:'**
+  String get assistantUnknown;
+
+  /// No description provided for @assistantError.
+  ///
+  /// In en, this message translates to:
+  /// **'Something went wrong. Please try again.'**
+  String get assistantError;
+
+  /// No description provided for @assistantCardHeadline.
+  ///
+  /// In en, this message translates to:
+  /// **'{amount} • {status}'**
+  String assistantCardHeadline(String amount, String status);
+
+  /// No description provided for @assistantNextStep.
+  ///
+  /// In en, this message translates to:
+  /// **'Next step: support delivered to the beneficiary'**
+  String get assistantNextStep;
+
+  /// No description provided for @assistantViewJourney.
+  ///
+  /// In en, this message translates to:
+  /// **'View donation journey'**
+  String get assistantViewJourney;
+
+  /// No description provided for @assistantSource.
+  ///
+  /// In en, this message translates to:
+  /// **'Source: your donation record • updated just now'**
+  String get assistantSource;
+
+  /// No description provided for @assistantCaseDetails.
+  ///
+  /// In en, this message translates to:
+  /// **'Case details and donate'**
+  String get assistantCaseDetails;
+
+  /// No description provided for @assistantSuggestionNote.
+  ///
+  /// In en, this message translates to:
+  /// **'This is a suggestion. The choice is always yours.'**
+  String get assistantSuggestionNote;
+
+  /// No description provided for @assistantReviewConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Review and confirm'**
+  String get assistantReviewConfirm;
+
+  /// No description provided for @assistantConfirmTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Do you want to confirm this operation?'**
+  String get assistantConfirmTitle;
+
+  /// No description provided for @assistantConfirmDonation.
+  ///
+  /// In en, this message translates to:
+  /// **'Donation of {amount}'**
+  String assistantConfirmDonation(String amount);
+
+  /// No description provided for @assistantConfirmDonor.
+  ///
+  /// In en, this message translates to:
+  /// **'In the name of {name} • via an external payment gateway'**
+  String assistantConfirmDonor(String name);
+
+  /// No description provided for @assistantConfirmNote.
+  ///
+  /// In en, this message translates to:
+  /// **'We will open the donation review, then the payment gateway. Nothing is charged until you complete the payment yourself.'**
+  String get assistantConfirmNote;
+
+  /// No description provided for @assistantConfirmContinue.
+  ///
+  /// In en, this message translates to:
+  /// **'Confirm and continue to payment'**
+  String get assistantConfirmContinue;
+
+  /// No description provided for @assistantCancel.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel'**
+  String get assistantCancel;
+
+  /// No description provided for @assistantLimitHeading.
+  ///
+  /// In en, this message translates to:
+  /// **'One minute and we continue'**
+  String get assistantLimitHeading;
+
+  /// No description provided for @assistantLimitMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'You reached the temporary message limit. Try again in {time}. Your chat is saved and no payment was made.'**
+  String assistantLimitMessage(String time);
+
+  /// No description provided for @assistantLimitButton.
+  ///
+  /// In en, this message translates to:
+  /// **'Sending available in {time}'**
+  String assistantLimitButton(String time);
+
+  /// No description provided for @assistantLimitBrowse.
+  ///
+  /// In en, this message translates to:
+  /// **'Browse cases yourself'**
+  String get assistantLimitBrowse;
+
+  /// No description provided for @assistantLimitNote.
+  ///
+  /// In en, this message translates to:
+  /// **'You can follow your donations from your account at any time.'**
+  String get assistantLimitNote;
+
+  /// No description provided for @assistantHistoryTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'My chats with Kheir'**
+  String get assistantHistoryTitle;
+
+  /// No description provided for @assistantHistorySearch.
+  ///
+  /// In en, this message translates to:
+  /// **'Search my chats...'**
+  String get assistantHistorySearch;
+
+  /// No description provided for @assistantHistoryMeta.
+  ///
+  /// In en, this message translates to:
+  /// **'{time} • {count, plural, =1{1 message} other{{count} messages}}'**
+  String assistantHistoryMeta(String time, int count);
+
+  /// No description provided for @assistantHistoryEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'No chats yet'**
+  String get assistantHistoryEmpty;
+
+  /// No description provided for @assistantClearCurrent.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear current chat'**
+  String get assistantClearCurrent;
+
+  /// No description provided for @assistantNewChat.
+  ///
+  /// In en, this message translates to:
+  /// **'New chat'**
+  String get assistantNewChat;
+
+  /// No description provided for @assistantClearTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear this conversation?'**
+  String get assistantClearTitle;
+
+  /// No description provided for @assistantClearMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'The messages will be deleted from this phone. Your donations and account are not affected.'**
+  String get assistantClearMessage;
+
+  /// No description provided for @assistantClearConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear'**
+  String get assistantClearConfirm;
 }
 
 class _AppLocalizationsDelegate

@@ -8,9 +8,11 @@ import '../../../core/l10n/generated/app_localizations.dart';
 import '../../../core/push/push_service.dart';
 import '../../../core/router/app_router.dart';
 import '../../../core/theme/app_spacing.dart';
+import '../../assistant/presentation/bloc/assistant/assistant_cubit.dart';
 import '../../auth/presentation/bloc/auth_session/auth_session_cubit.dart';
 import '../../notifications/presentation/bloc/notifications/notifications_cubit.dart';
 import '../../notifications/presentation/push_mapping.dart';
+
 /// The frame around the five main tabs. It is also:
 ///  - the session guard: if the session ends anywhere, it opens the login.
 ///  - the push handler: it asks for notification permission, shows messages
@@ -38,6 +40,7 @@ class _AppShellState extends State<AppShell> {
     super.initState();
     // The bell on Home needs the unread count as soon as the tabs open.
     unawaited(context.read<NotificationsCubit>().load());
+    unawaited(context.read<AssistantCubit>().init());
 
     _subscriptions
       ..add(widget.push.foreground.listen(_onForeground))
@@ -60,7 +63,7 @@ class _AppShellState extends State<AppShell> {
     if (initial != null && mounted) _onOpened(initial);
   }
 
-   /// A message arrived while the app is open: add it to the list and show a
+  /// A message arrived while the app is open: add it to the list and show a
   /// teal banner with a button to open it.
   void _onForeground(PushMessage message) {
     if (!mounted) return;
@@ -142,7 +145,11 @@ class _AppShellState extends State<AppShell> {
     return BlocListener<AuthSessionCubit, AuthSessionState>(
       listenWhen: (previous, current) =>
           current.status == AuthSessionStatus.unauthenticated,
-      listener: (context, state) => context.go(AppRoutes.login),
+      listener: (context, state) {
+        // Signed out: forget the chats saved on this phone.
+        unawaited(context.read<AssistantCubit>().reset());
+        context.go(AppRoutes.login);
+      },
       child: Scaffold(
         body: navigationShell,
         bottomNavigationBar: NavigationBar(
