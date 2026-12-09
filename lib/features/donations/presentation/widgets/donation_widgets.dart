@@ -194,9 +194,14 @@ class DonationStatusPill extends StatelessWidget {
       ),
       child: Text(
         label,
-        style: Theme.of(context).textTheme.labelMedium?.copyWith(
-              color: foreground,
-            ),
+        textAlign: TextAlign.center,
+        textHeightBehavior: const TextHeightBehavior(
+          applyHeightToFirstAscent: false,
+          applyHeightToLastDescent: false,
+          leadingDistribution: TextLeadingDistribution.even,
+        ),
+        style: Theme.of(context).textTheme.labelMedium
+            ?.copyWith(color: foreground, height: 1.2),
       ),
     );
   }

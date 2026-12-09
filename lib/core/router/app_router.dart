@@ -4,6 +4,9 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../features/assistant/presentation/bloc/assistant/assistant_cubit.dart';
+import '../../features/assistant/presentation/screens/assistant_screen.dart';
+import '../../features/assistant/presentation/screens/chat_history_screen.dart';
 import '../../features/auth/presentation/bloc/login/login_cubit.dart';
 import '../../features/auth/presentation/bloc/password_reset/password_reset_draft.dart';
 import '../../features/auth/presentation/bloc/password_reset/request_reset_cubit.dart';
@@ -27,6 +30,7 @@ import '../../features/cases/presentation/screens/home_screen.dart';
 import '../../features/donations/presentation/bloc/donation_detail/donation_detail_cubit.dart';
 import '../../features/donations/presentation/bloc/donation_flow/donation_flow_cubit.dart';
 import '../../features/donations/presentation/bloc/donation_history/donation_history_cubit.dart';
+import '../../features/donations/presentation/donation_start.dart';
 import '../../features/donations/presentation/screens/donation_detail_screen.dart';
 import '../../features/donations/presentation/screens/donation_flow_screen.dart';
 import '../../features/donations/presentation/screens/donation_history_screen.dart';
@@ -36,6 +40,7 @@ import '../../features/profile/presentation/bloc/account_actions/account_actions
 import '../../features/profile/presentation/bloc/profile/profile_cubit.dart';
 import '../../features/profile/presentation/screens/edit_profile_screen.dart';
 import '../../features/profile/presentation/screens/profile_screen.dart';
+import '../../features/settings/presentation/screens/diagnostics_screen.dart';
 import '../../features/settings/presentation/screens/info_screens.dart';
 import '../../features/settings/presentation/screens/notification_preferences_screen.dart';
 import '../../features/settings/presentation/screens/settings_screen.dart';
@@ -43,6 +48,8 @@ import '../../features/shell/presentation/app_shell.dart';
 import '../../features/shell/presentation/screens/coming_soon_screen.dart';
 import '../../features/splash/presentation/screens/splash_screen.dart';
 import '../di/injection_container.dart';
+import '../diagnostics/diagnostics_service.dart';
+import '../push/push_service.dart';
 
 /// Every screen address in one place, so nobody types a path by hand.
 abstract final class AppRoutes {
@@ -70,6 +77,8 @@ abstract final class AppRoutes {
   static const String forgotPassword = '/forgot-password';
   static const String resetCode = '/reset-code';
   static const String resetPassword = '/reset-password';
+  static const String assistantHistory = '/assistant/history';
+  static const String diagnostics = '/diagnostics';
 
   static String caseDetailPath(String id) => '/cases/$id';
 
@@ -170,6 +179,7 @@ GoRouter createRouter() {
             ),
             // One shared instance, also used by the notifications screen.
             BlocProvider.value(value: sl<NotificationsCubit>()),
+            BlocProvider.value(value: sl<AssistantCubit>()),
           ],
           child: AppShell(navigationShell: navigationShell, push: sl()),
         ),
@@ -204,9 +214,7 @@ GoRouter createRouter() {
             routes: [
               GoRoute(
                 path: AppRoutes.assistant,
-                builder: (context, state) => const ComingSoonScreen(
-                  section: ComingSoonSection.assistant,
-                ),
+                builder: (context, state) => const AssistantScreen(),
               ),
             ],
           ),
@@ -255,15 +263,30 @@ GoRouter createRouter() {
         path: AppRoutes.donate,
         parentNavigatorKey: _rootNavigatorKey,
         // Without the case (for example after a restart) go back to its page.
-        redirect: (context, state) => state.extra is CharityCase
-            ? null
-            : AppRoutes.caseDetailPath(state.pathParameters['id']!),
-        builder: (context, state) => BlocProvider(
-          create: (_) => DonationFlowCubit(
-            createDonation: sl(),
-            charityCase: state.extra! as CharityCase,
-          ),
-          child: const DonationFlowScreen(),
+        redirect: (context, state) =>
+            state.extra is CharityCase || state.extra is DonationStart
+                ? null
+                : AppRoutes.caseDetailPath(state.pathParameters['id']!),
+        builder: (context, state) {
+          final extra = state.extra;
+          final start = extra is DonationStart
+              ? extra
+              : DonationStart(charityCase: extra! as CharityCase);
+          return BlocProvider(
+            create: (_) => DonationFlowCubit(
+              createDonation: sl(),
+              charityCase: start.charityCase,
+              initialAmount: start.amount,
+            ),
+            child: const DonationFlowScreen(),
+          );
+        },
+      ),
+      _rootRoute(
+        AppRoutes.assistantHistory,
+        (context, state) => BlocProvider.value(
+          value: sl<AssistantCubit>(),
+          child: const ChatHistoryScreen(),
         ),
       ),
       _rootRoute(
@@ -322,6 +345,13 @@ GoRouter createRouter() {
       _rootRoute(AppRoutes.terms, (context, state) => const TermsScreen()),
       _rootRoute(AppRoutes.privacy, (context, state) => const PrivacyScreen()),
       _rootRoute(AppRoutes.help, (context, state) => const HelpScreen()),
+      _rootRoute(
+        AppRoutes.diagnostics,
+        (context, state) => DiagnosticsScreen(
+          service: sl<DiagnosticsService>(),
+          push: sl<PushService>(),
+        ),
+      ),
     ],
   );
 }

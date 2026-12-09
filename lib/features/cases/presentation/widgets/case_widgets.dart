@@ -64,8 +64,16 @@ class StatusBadge extends StatelessWidget {
       ),
       child: Text(
         label,
+        textAlign: TextAlign.center,
+        // Splits the extra line height evenly above and below, so Arabic text
+        // sits in the middle of the pill.
+        textHeightBehavior: const TextHeightBehavior(
+          applyHeightToFirstAscent: false,
+          applyHeightToLastDescent: false,
+          leadingDistribution: TextLeadingDistribution.even,
+        ),
         style: Theme.of(context).textTheme.labelMedium
-            ?.copyWith(color: color.text),
+            ?.copyWith(color: color.text, height: 1.2),
       ),
     );
   }

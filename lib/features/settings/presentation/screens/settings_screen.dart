@@ -1,5 +1,6 @@
 import 'dart:async';
 
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
@@ -199,12 +200,22 @@ class SettingsScreen extends StatelessWidget {
                   onPressed: () => _confirmDelete(context),
                 ),
                 const SizedBox(height: AppSpacing.l),
-                Center(
-                  child: Text(
-                    l10n.settingsVersion(AppConfig.appVersion),
-                    style: theme.textTheme.bodySmall,
+                // Debug builds always show it. In release builds it appears
+                // after tapping the version 7 times.
+                if (settings.developerMode || kDebugMode) ...[
+                  MenuCard(
+                    children: [
+                      MenuRow(
+                        icon: Icons.bug_report_outlined,
+                        title: l10n.settingsDiagnostics,
+                        onTap: () =>
+                            unawaited(context.push(AppRoutes.diagnostics)),
+                      ),
+                    ],
                   ),
-                ),
+                  const SizedBox(height: AppSpacing.l),
+                ],
+                Center(child: _VersionLabel(unlocked: settings.developerMode)),
               ],
             );
           },
@@ -325,6 +336,55 @@ class _DeleteAccountSheetState extends State<_DeleteAccountSheet> {
           ),
         );
       },
+    );
+  }
+}
+
+/// The version line. Tapping it 7 times unlocks the developer tools.
+class _VersionLabel extends StatefulWidget {
+  const _VersionLabel({required this.unlocked});
+
+  final bool unlocked;
+
+  @override
+  State<_VersionLabel> createState() => _VersionLabelState();
+}
+
+class _VersionLabelState extends State<_VersionLabel> {
+  int _taps = 0;
+
+  void _tap() {
+    if (widget.unlocked) return;
+    _taps++;
+    final left = 7 - _taps;
+    final l10n = AppLocalizations.of(context);
+    final messenger = ScaffoldMessenger.of(context)..hideCurrentSnackBar();
+    if (left <= 0) {
+      _taps = 0;
+      unawaited(context.read<SettingsCubit>().unlockDeveloperMode());
+      messenger.showSnackBar(
+        SnackBar(content: Text(l10n.settingsDeveloperUnlocked)),
+      );
+    } else if (left <= 3) {
+      messenger.showSnackBar(
+        SnackBar(content: Text(l10n.settingsDeveloperTaps(left))),
+      );
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
+    return GestureDetector(
+      behavior: HitTestBehavior.opaque,
+      onTap: _tap,
+      child: Padding(
+        padding: const EdgeInsets.symmetric(vertical: AppSpacing.m),
+        child: Text(
+          l10n.settingsVersion(AppConfig.appVersion),
+          style: Theme.of(context).textTheme.bodySmall,
+        ),
+      ),
     );
   }
 }

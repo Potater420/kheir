@@ -204,8 +204,11 @@ class LaravelAuthRemoteDataSource implements AuthRemoteDataSource {
   }
 
   /// The phone's push token, or the placeholder when it isn't available.
+  /// The diagnostics screen shows which of the two was sent.
   Future<String> _pushToken() async {
-    return await _push.getToken() ?? AppConfig.pushTokenPlaceholder;
+    final token = await _push.tokenForLogin();
+    _push.noteSentToServer(real: token != null);
+    return token ?? AppConfig.pushTokenPlaceholder;
   }
 
   String get _deviceType => Platform.isIOS ? 'ios' : 'android';

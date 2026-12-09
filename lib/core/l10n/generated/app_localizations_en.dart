@@ -1042,4 +1042,304 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get resetSuccess =>
       'Password changed. Sign in with your new password.';
+
+  @override
+  String get assistantTitle => 'Kheir Assistant';
+
+  @override
+  String get assistantSubtitle => 'Powered by AI • with you in Kheir';
+
+  @override
+  String get assistantSender => 'Kheir assistant';
+
+  @override
+  String get assistantWelcomeHeading => 'I am with you at every step of good';
+
+  @override
+  String get assistantWelcomeSubtitle =>
+      'Ask about your donations, or let me help you find a case that suits you.';
+
+  @override
+  String get assistantInputHint => 'Type your question here...';
+
+  @override
+  String get assistantThinking => 'Finding the best answer for you…';
+
+  @override
+  String get assistantPromptDonation => 'Where is my donation?';
+
+  @override
+  String get assistantPromptRecommend => 'Suggest a case for me to donate to';
+
+  @override
+  String get assistantPromptUrgent => 'Show me urgent cases';
+
+  @override
+  String get assistantPromptHealth => 'Search for health-support cases';
+
+  @override
+  String get assistantContactSupport => 'Contact the support team';
+
+  @override
+  String get assistantCanHelpWith => 'I can help with:';
+
+  @override
+  String assistantGreeting(String name) {
+    return 'Hello $name! How can I help you today?';
+  }
+
+  @override
+  String get assistantNoDonations =>
+      'You have not made any donations yet. I can suggest a case to start with.';
+
+  @override
+  String assistantDonationConfirmed(
+    String name,
+    String amount,
+    String caseTitle,
+  ) {
+    return 'Hello $name! Your $amount donation to $caseTitle was received by the charity. Here are the latest details:';
+  }
+
+  @override
+  String assistantDonationPending(String amount, String caseTitle) {
+    return 'Your $amount donation to $caseTitle is still waiting for the payment provider\'s confirmation. Here are the details:';
+  }
+
+  @override
+  String assistantDonationFailed(String amount, String caseTitle) {
+    return 'Your $amount donation to $caseTitle did not go through, and nothing was charged. Here are the details:';
+  }
+
+  @override
+  String assistantDonationRefunded(String amount, String caseTitle) {
+    return 'Your $amount donation to $caseTitle was refunded. Here are the details:';
+  }
+
+  @override
+  String assistantRecommend(String caseTitle, String remaining) {
+    return 'I picked this case for you: $caseTitle. $remaining is still needed to complete it.';
+  }
+
+  @override
+  String get assistantUrgentIntro =>
+      'Here are the urgent cases that need support right now:';
+
+  @override
+  String get assistantHealthIntro =>
+      'Here are health-support cases you may care about:';
+
+  @override
+  String get assistantNoCases => 'I could not find a matching case right now.';
+
+  @override
+  String assistantConfirmIntro(String amount, String caseTitle) {
+    return 'I can start a donation of $amount to $caseTitle. Review it first, then continue to payment.';
+  }
+
+  @override
+  String get assistantVolunteerSoon =>
+      'Volunteering is not available in the app yet. For now I can help with donations and cases.';
+
+  @override
+  String get assistantMedical =>
+      'I can\'t help with that. I am not a replacement for a doctor and I do not diagnose or give medical advice. Please see a specialist.';
+
+  @override
+  String get assistantMedicalSafety => 'In a medical emergency, call 123.';
+
+  @override
+  String get assistantUnknown =>
+      'I can only help with donations, cases and your Kheir account. Try one of these:';
+
+  @override
+  String get assistantError => 'Something went wrong. Please try again.';
+
+  @override
+  String assistantCardHeadline(String amount, String status) {
+    return '$amount • $status';
+  }
+
+  @override
+  String get assistantNextStep =>
+      'Next step: support delivered to the beneficiary';
+
+  @override
+  String get assistantViewJourney => 'View donation journey';
+
+  @override
+  String get assistantSource =>
+      'Source: your donation record • updated just now';
+
+  @override
+  String get assistantCaseDetails => 'Case details and donate';
+
+  @override
+  String get assistantSuggestionNote =>
+      'This is a suggestion. The choice is always yours.';
+
+  @override
+  String get assistantReviewConfirm => 'Review and confirm';
+
+  @override
+  String get assistantConfirmTitle => 'Do you want to confirm this operation?';
+
+  @override
+  String assistantConfirmDonation(String amount) {
+    return 'Donation of $amount';
+  }
+
+  @override
+  String assistantConfirmDonor(String name) {
+    return 'In the name of $name • via an external payment gateway';
+  }
+
+  @override
+  String get assistantConfirmNote =>
+      'We will open the donation review, then the payment gateway. Nothing is charged until you complete the payment yourself.';
+
+  @override
+  String get assistantConfirmContinue => 'Confirm and continue to payment';
+
+  @override
+  String get assistantCancel => 'Cancel';
+
+  @override
+  String get assistantLimitHeading => 'One minute and we continue';
+
+  @override
+  String assistantLimitMessage(String time) {
+    return 'You reached the temporary message limit. Try again in $time. Your chat is saved and no payment was made.';
+  }
+
+  @override
+  String assistantLimitButton(String time) {
+    return 'Sending available in $time';
+  }
+
+  @override
+  String get assistantLimitBrowse => 'Browse cases yourself';
+
+  @override
+  String get assistantLimitNote =>
+      'You can follow your donations from your account at any time.';
+
+  @override
+  String get assistantHistoryTitle => 'My chats with Kheir';
+
+  @override
+  String get assistantHistorySearch => 'Search my chats...';
+
+  @override
+  String assistantHistoryMeta(String time, int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count messages',
+      one: '1 message',
+    );
+    return '$time • $_temp0';
+  }
+
+  @override
+  String get assistantHistoryEmpty => 'No chats yet';
+
+  @override
+  String get assistantClearCurrent => 'Clear current chat';
+
+  @override
+  String get assistantNewChat => 'New chat';
+
+  @override
+  String get assistantClearTitle => 'Clear this conversation?';
+
+  @override
+  String get assistantClearMessage =>
+      'The messages will be deleted from this phone. Your donations and account are not affected.';
+
+  @override
+  String get assistantClearConfirm => 'Clear';
+
+  @override
+  String get assistantCurrentTag => 'Current';
+
+  @override
+  String get assistantYesterday => 'Yesterday';
+
+  @override
+  String get assistantThisWeek => 'This week';
+
+  @override
+  String get assistantRename => 'Rename';
+
+  @override
+  String get assistantRenameTitle => 'Rename chat';
+
+  @override
+  String get assistantRenameHint => 'Chat name';
+
+  @override
+  String get assistantSave => 'Save';
+
+  @override
+  String get assistantDelete => 'Delete';
+
+  @override
+  String get assistantChatDeleted => 'Chat deleted';
+
+  @override
+  String get assistantUndo => 'Undo';
+
+  @override
+  String get assistantDeleteAll => 'Delete all chats';
+
+  @override
+  String get assistantDeleteAllTitle => 'Delete all chats?';
+
+  @override
+  String get assistantDeleteAllMessage =>
+      'Every conversation will be deleted from this phone. Your donations and account are not affected.';
+
+  @override
+  String get assistantHistoryEmptyMessage =>
+      'Your conversations with the assistant will appear here.';
+
+  @override
+  String get assistantStartChat => 'Start a chat';
+
+  @override
+  String assistantTopicDonation(String id) {
+    return 'Donation $id';
+  }
+
+  @override
+  String get assistantTopicRecommend => 'Case suggestion';
+
+  @override
+  String get assistantTopicUrgent => 'Urgent cases';
+
+  @override
+  String get assistantTopicHealth => 'Health cases';
+
+  @override
+  String assistantTopicDonate(String amount) {
+    return 'Donation of $amount';
+  }
+
+  @override
+  String get assistantTopicVolunteer => 'Volunteering';
+
+  @override
+  String get assistantTopicMedical => 'Health question';
+
+  @override
+  String get settingsDiagnostics => 'Diagnostics';
+
+  @override
+  String get settingsDeveloperUnlocked => 'Developer tools unlocked';
+
+  @override
+  String settingsDeveloperTaps(int count) {
+    return '$count more taps to unlock developer tools';
+  }
 }

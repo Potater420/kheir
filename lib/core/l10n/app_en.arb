@@ -566,5 +566,175 @@
   "resetPasswordStrong": "Strong ✓ • 8 characters, an uppercase letter, a number and a symbol",
   "resetNotice": "After saving, you will be asked to sign in again on all your devices.",
   "resetSave": "Save password",
-  "resetSuccess": "Password changed. Sign in with your new password."
+  "resetSuccess": "Password changed. Sign in with your new password.",
+    "assistantTitle": "Kheir Assistant",
+  "assistantSubtitle": "Powered by AI • with you in Kheir",
+  "assistantSender": "Kheir assistant",
+  "assistantWelcomeHeading": "I am with you at every step of good",
+  "assistantWelcomeSubtitle": "Ask about your donations, or let me help you find a case that suits you.",
+  "assistantInputHint": "Type your question here...",
+  "assistantThinking": "Finding the best answer for you…",
+  "assistantPromptDonation": "Where is my donation?",
+  "assistantPromptRecommend": "Suggest a case for me to donate to",
+  "assistantPromptUrgent": "Show me urgent cases",
+  "assistantPromptHealth": "Search for health-support cases",
+  "assistantContactSupport": "Contact the support team",
+  "assistantCanHelpWith": "I can help with:",
+  "assistantGreeting": "Hello {name}! How can I help you today?",
+  "@assistantGreeting": {
+    "placeholders": {
+      "name": {"type": "String"}
+    }
+  },
+  "assistantNoDonations": "You have not made any donations yet. I can suggest a case to start with.",
+  "assistantDonationConfirmed": "Hello {name}! Your {amount} donation to {caseTitle} was received by the charity. Here are the latest details:",
+  "@assistantDonationConfirmed": {
+    "placeholders": {
+      "name": {"type": "String"},
+      "amount": {"type": "String"},
+      "caseTitle": {"type": "String"}
+    }
+  },
+  "assistantDonationPending": "Your {amount} donation to {caseTitle} is still waiting for the payment provider's confirmation. Here are the details:",
+  "@assistantDonationPending": {
+    "placeholders": {
+      "amount": {"type": "String"},
+      "caseTitle": {"type": "String"}
+    }
+  },
+  "assistantDonationFailed": "Your {amount} donation to {caseTitle} did not go through, and nothing was charged. Here are the details:",
+  "@assistantDonationFailed": {
+    "placeholders": {
+      "amount": {"type": "String"},
+      "caseTitle": {"type": "String"}
+    }
+  },
+  "assistantDonationRefunded": "Your {amount} donation to {caseTitle} was refunded. Here are the details:",
+  "@assistantDonationRefunded": {
+    "placeholders": {
+      "amount": {"type": "String"},
+      "caseTitle": {"type": "String"}
+    }
+  },
+  "assistantRecommend": "I picked this case for you: {caseTitle}. {remaining} is still needed to complete it.",
+  "@assistantRecommend": {
+    "placeholders": {
+      "caseTitle": {"type": "String"},
+      "remaining": {"type": "String"}
+    }
+  },
+  "assistantUrgentIntro": "Here are the urgent cases that need support right now:",
+  "assistantHealthIntro": "Here are health-support cases you may care about:",
+  "assistantNoCases": "I could not find a matching case right now.",
+  "assistantConfirmIntro": "I can start a donation of {amount} to {caseTitle}. Review it first, then continue to payment.",
+  "@assistantConfirmIntro": {
+    "placeholders": {
+      "amount": {"type": "String"},
+      "caseTitle": {"type": "String"}
+    }
+  },
+  "assistantVolunteerSoon": "Volunteering is not available in the app yet. For now I can help with donations and cases.",
+  "assistantMedical": "I can't help with that. I am not a replacement for a doctor and I do not diagnose or give medical advice. Please see a specialist.",
+  "assistantMedicalSafety": "In a medical emergency, call 123.",
+  "assistantUnknown": "I can only help with donations, cases and your Kheir account. Try one of these:",
+  "assistantError": "Something went wrong. Please try again.",
+  "assistantCardHeadline": "{amount} • {status}",
+  "@assistantCardHeadline": {
+    "placeholders": {
+      "amount": {"type": "String"},
+      "status": {"type": "String"}
+    }
+  },
+  "assistantNextStep": "Next step: support delivered to the beneficiary",
+  "assistantViewJourney": "View donation journey",
+  "assistantSource": "Source: your donation record • updated just now",
+  "assistantCaseDetails": "Case details and donate",
+  "assistantSuggestionNote": "This is a suggestion. The choice is always yours.",
+  "assistantReviewConfirm": "Review and confirm",
+  "assistantConfirmTitle": "Do you want to confirm this operation?",
+  "assistantConfirmDonation": "Donation of {amount}",
+  "@assistantConfirmDonation": {
+    "placeholders": {
+      "amount": {"type": "String"}
+    }
+  },
+  "assistantConfirmDonor": "In the name of {name} • via an external payment gateway",
+  "@assistantConfirmDonor": {
+    "placeholders": {
+      "name": {"type": "String"}
+    }
+  },
+  "assistantConfirmNote": "We will open the donation review, then the payment gateway. Nothing is charged until you complete the payment yourself.",
+  "assistantConfirmContinue": "Confirm and continue to payment",
+  "assistantCancel": "Cancel",
+  "assistantLimitHeading": "One minute and we continue",
+  "assistantLimitMessage": "You reached the temporary message limit. Try again in {time}. Your chat is saved and no payment was made.",
+  "@assistantLimitMessage": {
+    "placeholders": {
+      "time": {"type": "String"}
+    }
+  },
+  "assistantLimitButton": "Sending available in {time}",
+  "@assistantLimitButton": {
+    "placeholders": {
+      "time": {"type": "String"}
+    }
+  },
+  "assistantLimitBrowse": "Browse cases yourself",
+  "assistantLimitNote": "You can follow your donations from your account at any time.",
+  "assistantHistoryTitle": "My chats with Kheir",
+  "assistantHistorySearch": "Search my chats...",
+  "assistantHistoryMeta": "{time} • {count, plural, =1{1 message} other{{count} messages}}",
+  "@assistantHistoryMeta": {
+    "placeholders": {
+      "time": {"type": "String"},
+      "count": {"type": "int"}
+    }
+  },
+  "assistantHistoryEmpty": "No chats yet",
+  "assistantClearCurrent": "Clear current chat",
+  "assistantNewChat": "New chat",
+  "assistantClearTitle": "Clear this conversation?",
+  "assistantClearMessage": "The messages will be deleted from this phone. Your donations and account are not affected.",
+  "assistantClearConfirm": "Clear",
+    "assistantCurrentTag": "Current",
+  "assistantYesterday": "Yesterday",
+  "assistantThisWeek": "This week",
+  "assistantRename": "Rename",
+  "assistantRenameTitle": "Rename chat",
+  "assistantRenameHint": "Chat name",
+  "assistantSave": "Save",
+  "assistantDelete": "Delete",
+  "assistantChatDeleted": "Chat deleted",
+  "assistantUndo": "Undo",
+  "assistantDeleteAll": "Delete all chats",
+  "assistantDeleteAllTitle": "Delete all chats?",
+  "assistantDeleteAllMessage": "Every conversation will be deleted from this phone. Your donations and account are not affected.",
+  "assistantHistoryEmptyMessage": "Your conversations with the assistant will appear here.",
+  "assistantStartChat": "Start a chat",
+  "assistantTopicDonation": "Donation {id}",
+  "@assistantTopicDonation": {
+    "placeholders": {
+      "id": {"type": "String"}
+    }
+  },
+  "assistantTopicRecommend": "Case suggestion",
+  "assistantTopicUrgent": "Urgent cases",
+  "assistantTopicHealth": "Health cases",
+  "assistantTopicDonate": "Donation of {amount}",
+  "@assistantTopicDonate": {
+    "placeholders": {
+      "amount": {"type": "String"}
+    }
+  },
+  "assistantTopicVolunteer": "Volunteering",
+  "assistantTopicMedical": "Health question",
+  "settingsDiagnostics": "Diagnostics",
+  "settingsDeveloperUnlocked": "Developer tools unlocked",
+  "settingsDeveloperTaps": "{count} more taps to unlock developer tools",
+  "@settingsDeveloperTaps": {
+    "placeholders": {
+      "count": {"type": "int"}
+    }
+  }
 }

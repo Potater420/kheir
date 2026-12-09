@@ -43,3 +43,9 @@ String formatRelative(BuildContext context, DateTime date) {
   if (difference.inHours < 24) return l10n.timeHoursAgo(difference.inHours);
   return formatFullDate(context, date);
 }
+
+/// "10:31 AM" / "10:31 ص".
+String formatTime(BuildContext context, DateTime date) {
+  final language = Localizations.localeOf(context).languageCode;
+  return DateFormat('h:mm a', language).format(date);
+}

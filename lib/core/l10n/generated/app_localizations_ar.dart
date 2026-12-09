@@ -1032,4 +1032,302 @@ class AppLocalizationsAr extends AppLocalizations {
   @override
   String get resetSuccess =>
       'تم تغيير كلمة المرور. سجّل الدخول بكلمة المرور الجديدة.';
+
+  @override
+  String get assistantTitle => 'مساعد خير';
+
+  @override
+  String get assistantSubtitle => 'مدعوم بالذكاء الاصطناعي • معاك في الخير';
+
+  @override
+  String get assistantSender => 'مساعد خير';
+
+  @override
+  String get assistantWelcomeHeading => 'أنا معاك في كل خطوة خير';
+
+  @override
+  String get assistantWelcomeSubtitle =>
+      'اسألني عن تبرعاتك، أو خليني أساعدك تلاقي حالة مناسبة.';
+
+  @override
+  String get assistantInputHint => 'اكتب سؤالك هنا...';
+
+  @override
+  String get assistantThinking => 'بدوّر لك على أنسب إجابة…';
+
+  @override
+  String get assistantPromptDonation => 'تبرعي وصل فين؟';
+
+  @override
+  String get assistantPromptRecommend => 'رشحلي حالة أتبرع لها';
+
+  @override
+  String get assistantPromptUrgent => 'وريني الحالات العاجلة';
+
+  @override
+  String get assistantPromptHealth => 'ابحث عن حالات دعم صحي';
+
+  @override
+  String get assistantContactSupport => 'تواصل مع فريق الدعم';
+
+  @override
+  String get assistantCanHelpWith => 'أقدر أساعدك في:';
+
+  @override
+  String assistantGreeting(String name) {
+    return 'أهلًا يا $name! أقدر أساعدك في إيه النهارده؟';
+  }
+
+  @override
+  String get assistantNoDonations =>
+      'لسه ما عملتش أي تبرع. أقدر أرشحلك حالة تبدأ بيها.';
+
+  @override
+  String assistantDonationConfirmed(
+    String name,
+    String amount,
+    String caseTitle,
+  ) {
+    return 'أهلًا يا $name! تبرعك بـ$amount لحالة $caseTitle اتأكد استلامه في الجمعية. دي آخر التفاصيل:';
+  }
+
+  @override
+  String assistantDonationPending(String amount, String caseTitle) {
+    return 'تبرعك بـ$amount لحالة $caseTitle لسه في انتظار تأكيد مزوّد الدفع. دي التفاصيل:';
+  }
+
+  @override
+  String assistantDonationFailed(String amount, String caseTitle) {
+    return 'تبرعك بـ$amount لحالة $caseTitle ما تمش ولم يتم خصم أي مبلغ. دي التفاصيل:';
+  }
+
+  @override
+  String assistantDonationRefunded(String amount, String caseTitle) {
+    return 'تبرعك بـ$amount لحالة $caseTitle اتسترد. دي التفاصيل:';
+  }
+
+  @override
+  String assistantRecommend(String caseTitle, String remaining) {
+    return 'رشحتلك الحالة دي: $caseTitle. لسه محتاجة $remaining عشان تكتمل.';
+  }
+
+  @override
+  String get assistantUrgentIntro =>
+      'دي الحالات العاجلة اللي محتاجة دعم دلوقتي:';
+
+  @override
+  String get assistantHealthIntro => 'دي حالات دعم صحي ممكن تهمك:';
+
+  @override
+  String get assistantNoCases => 'ملقيتش حالة مناسبة دلوقتي.';
+
+  @override
+  String assistantConfirmIntro(String amount, String caseTitle) {
+    return 'أقدر أبدأ تبرع بقيمة $amount لحالة $caseTitle. راجعه الأول وبعدها كمّل للدفع.';
+  }
+
+  @override
+  String get assistantVolunteerSoon =>
+      'التطوع لسه مش متاح في التطبيق. دلوقتي أقدر أساعدك في التبرعات والحالات.';
+
+  @override
+  String get assistantMedical =>
+      'مقدرش أساعدك في ده. أنا مش بديل للطبيب، ومش بقدّم تشخيص أو نصيحة طبية. الأفضل تراجع طبيب متخصص.';
+
+  @override
+  String get assistantMedicalSafety =>
+      'لو في حالة طبية طارئة اتصل بالإسعاف 123.';
+
+  @override
+  String get assistantUnknown =>
+      'أقدر أساعدك في التبرعات والحالات وحسابك في خير بس. جرّب واحد من دول:';
+
+  @override
+  String get assistantError => 'حصلت مشكلة. جرّب تاني.';
+
+  @override
+  String assistantCardHeadline(String amount, String status) {
+    return '$amount • $status';
+  }
+
+  @override
+  String get assistantNextStep => 'الخطوة الجاية: توصيل الدعم للمستفيد';
+
+  @override
+  String get assistantViewJourney => 'عرض رحلة التبرع';
+
+  @override
+  String get assistantSource => 'المصدر: سجل تبرعاتك • آخر تحديث دلوقتي';
+
+  @override
+  String get assistantCaseDetails => 'تفاصيل الحالة والتبرع';
+
+  @override
+  String get assistantSuggestionNote => 'الترشيح اقتراح، والاختيار دايمًا ليك.';
+
+  @override
+  String get assistantReviewConfirm => 'راجع وأكّد';
+
+  @override
+  String get assistantConfirmTitle => 'هل تريد تأكيد هذه العملية؟';
+
+  @override
+  String assistantConfirmDonation(String amount) {
+    return 'تبرع بقيمة $amount';
+  }
+
+  @override
+  String assistantConfirmDonor(String name) {
+    return 'باسم $name • عبر بوابة دفع خارجية';
+  }
+
+  @override
+  String get assistantConfirmNote =>
+      'سنفتح مراجعة التبرع ثم بوابة الدفع. لن يتم خصم أي مبلغ قبل إتمام الدفع بنفسك.';
+
+  @override
+  String get assistantConfirmContinue => 'تأكيد ومتابعة للدفع';
+
+  @override
+  String get assistantCancel => 'إلغاء';
+
+  @override
+  String get assistantLimitHeading => 'دقيقة ونكمل مع بعض';
+
+  @override
+  String assistantLimitMessage(String time) {
+    return 'وصلت للحد المؤقت للرسائل. جرّب تاني بعد $time. محادثتك محفوظة ومفيش عملية دفع اتنفذت.';
+  }
+
+  @override
+  String assistantLimitButton(String time) {
+    return 'إرسال متاح بعد $time';
+  }
+
+  @override
+  String get assistantLimitBrowse => 'تصفح الحالات بنفسك';
+
+  @override
+  String get assistantLimitNote => 'تقدر تتابع تبرعاتك من حسابك في أي وقت.';
+
+  @override
+  String get assistantHistoryTitle => 'محادثاتي مع خير';
+
+  @override
+  String get assistantHistorySearch => 'ابحث في محادثاتي...';
+
+  @override
+  String assistantHistoryMeta(String time, int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count رسالة',
+      many: '$count رسالة',
+      few: '$count رسائل',
+      two: 'رسالتان',
+      one: 'رسالة واحدة',
+    );
+    return '$time • $_temp0';
+  }
+
+  @override
+  String get assistantHistoryEmpty => 'لسه مفيش محادثات';
+
+  @override
+  String get assistantClearCurrent => 'مسح المحادثة الحالية';
+
+  @override
+  String get assistantNewChat => 'محادثة جديدة';
+
+  @override
+  String get assistantClearTitle => 'مسح المحادثة دي؟';
+
+  @override
+  String get assistantClearMessage =>
+      'الرسائل هتتمسح من الموبايل ده. تبرعاتك وحسابك مش هيتأثروا.';
+
+  @override
+  String get assistantClearConfirm => 'مسح';
+
+  @override
+  String get assistantCurrentTag => 'الحالية';
+
+  @override
+  String get assistantYesterday => 'امبارح';
+
+  @override
+  String get assistantThisWeek => 'الأسبوع ده';
+
+  @override
+  String get assistantRename => 'إعادة تسمية';
+
+  @override
+  String get assistantRenameTitle => 'إعادة تسمية المحادثة';
+
+  @override
+  String get assistantRenameHint => 'اسم المحادثة';
+
+  @override
+  String get assistantSave => 'حفظ';
+
+  @override
+  String get assistantDelete => 'حذف';
+
+  @override
+  String get assistantChatDeleted => 'تم حذف المحادثة';
+
+  @override
+  String get assistantUndo => 'تراجع';
+
+  @override
+  String get assistantDeleteAll => 'حذف كل المحادثات';
+
+  @override
+  String get assistantDeleteAllTitle => 'حذف كل المحادثات؟';
+
+  @override
+  String get assistantDeleteAllMessage =>
+      'كل المحادثات هتتمسح من الموبايل ده. تبرعاتك وحسابك مش هيتأثروا.';
+
+  @override
+  String get assistantHistoryEmptyMessage => 'محادثاتك مع المساعد هتظهر هنا.';
+
+  @override
+  String get assistantStartChat => 'ابدأ محادثة';
+
+  @override
+  String assistantTopicDonation(String id) {
+    return 'تبرع $id';
+  }
+
+  @override
+  String get assistantTopicRecommend => 'ترشيح حالة';
+
+  @override
+  String get assistantTopicUrgent => 'حالات عاجلة';
+
+  @override
+  String get assistantTopicHealth => 'حالات صحية';
+
+  @override
+  String assistantTopicDonate(String amount) {
+    return 'تبرع بقيمة $amount';
+  }
+
+  @override
+  String get assistantTopicVolunteer => 'التطوع';
+
+  @override
+  String get assistantTopicMedical => 'سؤال صحي';
+
+  @override
+  String get settingsDiagnostics => 'التشخيص';
+
+  @override
+  String get settingsDeveloperUnlocked => 'تم تفعيل أدوات المطوّر';
+
+  @override
+  String settingsDeveloperTaps(int count) {
+    return 'باقي $count ضغطات لتفعيل أدوات المطوّر';
+  }
 }
