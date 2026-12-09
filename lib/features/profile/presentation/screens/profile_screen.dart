@@ -86,26 +86,31 @@ class ProfileScreen extends StatelessWidget {
             const SizedBox(height: AppSpacing.l),
             BlocBuilder<ProfileCubit, ProfileState>(
               builder: (context, state) {
+                // The tiles are always there, so nothing jumps when the
+                // numbers arrive. A dash shows until they do.
                 final summary = state.summary;
-                if (summary == null) return const SizedBox.shrink();
                 return Row(
                   spacing: AppSpacing.m,
                   children: [
                     Expanded(
                       child: _StatTile(
-                        value: formatNumber(summary.totalDonated),
+                        value: summary == null
+                            ? '—'
+                            : formatNumber(summary.totalDonated),
                         caption: l10n.profileStatDonated,
                       ),
                     ),
                     Expanded(
                       child: _StatTile(
-                        value: '${summary.casesCount}',
+                        value: summary == null ? '—' : '${summary.casesCount}',
                         caption: l10n.profileStatCases,
                       ),
                     ),
                     Expanded(
                       child: _StatTile(
-                        value: '${summary.volunteerHours}',
+                        value: summary == null
+                            ? '—'
+                            : '${summary.volunteerHours}',
                         caption: l10n.profileStatHours,
                       ),
                     ),

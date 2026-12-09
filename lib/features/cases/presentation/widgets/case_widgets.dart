@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../../../../core/theme/app_colors.dart';
 import '../../../../core/theme/app_spacing.dart';
+import '../../../../core/widgets/pill.dart';
 
 /// The pill under the home header and above the cases list.
 class CategoryChip extends StatelessWidget {
@@ -53,28 +54,10 @@ class StatusBadge extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Container(
-      padding: const EdgeInsets.symmetric(
-        horizontal: AppSpacing.l,
-        vertical: AppSpacing.xs,
-      ),
-      decoration: BoxDecoration(
-        color: color.background,
-        borderRadius: BorderRadius.circular(AppRadius.pill),
-      ),
-      child: Text(
-        label,
-        textAlign: TextAlign.center,
-        // Splits the extra line height evenly above and below, so Arabic text
-        // sits in the middle of the pill.
-        textHeightBehavior: const TextHeightBehavior(
-          applyHeightToFirstAscent: false,
-          applyHeightToLastDescent: false,
-          leadingDistribution: TextLeadingDistribution.even,
-        ),
-        style: Theme.of(context).textTheme.labelMedium
-            ?.copyWith(color: color.text, height: 1.2),
-      ),
+    return Pill(
+      label: label,
+      background: color.background,
+      foreground: color.text,
     );
   }
 }
