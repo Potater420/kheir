@@ -40,6 +40,7 @@ import '../../features/profile/presentation/bloc/account_actions/account_actions
 import '../../features/profile/presentation/bloc/profile/profile_cubit.dart';
 import '../../features/profile/presentation/screens/edit_profile_screen.dart';
 import '../../features/profile/presentation/screens/profile_screen.dart';
+import '../../features/settings/presentation/screens/diagnostics_screen.dart';
 import '../../features/settings/presentation/screens/info_screens.dart';
 import '../../features/settings/presentation/screens/notification_preferences_screen.dart';
 import '../../features/settings/presentation/screens/settings_screen.dart';
@@ -47,6 +48,8 @@ import '../../features/shell/presentation/app_shell.dart';
 import '../../features/shell/presentation/screens/coming_soon_screen.dart';
 import '../../features/splash/presentation/screens/splash_screen.dart';
 import '../di/injection_container.dart';
+import '../diagnostics/diagnostics_service.dart';
+import '../push/push_service.dart';
 
 /// Every screen address in one place, so nobody types a path by hand.
 abstract final class AppRoutes {
@@ -75,6 +78,7 @@ abstract final class AppRoutes {
   static const String resetCode = '/reset-code';
   static const String resetPassword = '/reset-password';
   static const String assistantHistory = '/assistant/history';
+  static const String diagnostics = '/diagnostics';
 
   static String caseDetailPath(String id) => '/cases/$id';
 
@@ -341,6 +345,13 @@ GoRouter createRouter() {
       _rootRoute(AppRoutes.terms, (context, state) => const TermsScreen()),
       _rootRoute(AppRoutes.privacy, (context, state) => const PrivacyScreen()),
       _rootRoute(AppRoutes.help, (context, state) => const HelpScreen()),
+      _rootRoute(
+        AppRoutes.diagnostics,
+        (context, state) => DiagnosticsScreen(
+          service: sl<DiagnosticsService>(),
+          push: sl<PushService>(),
+        ),
+      ),
     ],
   );
 }

@@ -3,6 +3,13 @@ import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'package:get_it/get_it.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
+import '../../features/assistant/data/datasources/assistant_remote_datasource.dart';
+import '../../features/assistant/data/datasources/conversation_storage.dart';
+import '../../features/assistant/data/datasources/mock_assistant_datasource.dart';
+import '../../features/assistant/data/repositories/assistant_repository_impl.dart';
+import '../../features/assistant/domain/repositories/assistant_repository.dart';
+import '../../features/assistant/domain/usecases/assistant_usecases.dart';
+import '../../features/assistant/presentation/bloc/assistant/assistant_cubit.dart';
 import '../../features/auth/data/datasources/auth_remote_datasource.dart';
 import '../../features/auth/data/datasources/laravel_auth_remote_datasource.dart';
 import '../../features/auth/data/repositories/auth_repository_impl.dart';
@@ -40,18 +47,12 @@ import '../../features/profile/data/repositories/profile_repository_impl.dart';
 import '../../features/profile/domain/repositories/profile_repository.dart';
 import '../../features/profile/domain/usecases/delete_account.dart';
 import '../../features/profile/domain/usecases/update_profile.dart';
+import '../diagnostics/diagnostics_service.dart';
 import '../network/api_client.dart';
 import '../network/session_events.dart';
 import '../push/push_service.dart';
 import '../storage/preferences_storage.dart';
 import '../storage/token_storage.dart';
-import '../../features/assistant/data/datasources/assistant_remote_datasource.dart';
-import '../../features/assistant/data/datasources/conversation_storage.dart';
-import '../../features/assistant/data/datasources/mock_assistant_datasource.dart';
-import '../../features/assistant/data/repositories/assistant_repository_impl.dart';
-import '../../features/assistant/domain/repositories/assistant_repository.dart';
-import '../../features/assistant/domain/usecases/assistant_usecases.dart';
-import '../../features/assistant/presentation/bloc/assistant/assistant_cubit.dart';
 
 /// The app's service locator. Features register their classes here,
 /// which is the one place that decides which implementation is used.
@@ -79,6 +80,9 @@ void _registerCore() {
     )
     ..registerLazySingleton<ApiClient>(
       () => ApiClient(storage: sl(), events: sl()),
+    )
+    ..registerLazySingleton<DiagnosticsService>(
+      () => DiagnosticsService(push: sl(), storage: sl(), api: sl()),
     );
 }
 
@@ -162,7 +166,7 @@ void _registerAssistant() {
     ..registerLazySingleton<AssistantRemoteDataSource>(
       MockAssistantDataSource.new,
     )
-    ..registerLazySingleton(() => ConversationStorage(sl()))
+    ..registerLazySingleton(() => ConversationStorage(sl(), sl()))
     ..registerLazySingleton<AssistantRepository>(
       () => AssistantRepositoryImpl(sl(), sl()),
     )

@@ -40,10 +40,10 @@ class _AssistantScreenState extends State<AssistantScreen> {
   void _send(String text) {
     unawaited(
       context.read<AssistantCubit>().send(
-            text,
-            l10n: AppLocalizations.of(context),
-            userName: _userName,
-          ),
+        text,
+        l10n: AppLocalizations.of(context),
+        userName: _userName,
+      ),
     );
     _controller.clear();
   }
@@ -54,6 +54,29 @@ class _AssistantScreenState extends State<AssistantScreen> {
       return;
     }
     _send(suggestionLabel(AppLocalizations.of(context), suggestion));
+  }
+
+  Future<void> _confirmClear() async {
+    final l10n = AppLocalizations.of(context);
+    final cubit = context.read<AssistantCubit>();
+    final confirmed = await showDialog<bool>(
+      context: context,
+      builder: (dialogContext) => AlertDialog(
+        title: Text(l10n.assistantClearTitle),
+        content: Text(l10n.assistantClearMessage),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.of(dialogContext).pop(false),
+            child: Text(l10n.assistantCancel),
+          ),
+          FilledButton(
+            onPressed: () => Navigator.of(dialogContext).pop(true),
+            child: Text(l10n.assistantClearConfirm),
+          ),
+        ],
+      ),
+    );
+    if (confirmed ?? false) await cubit.clearCurrent();
   }
 
   void _scrollToEnd() {
@@ -79,7 +102,9 @@ class _AssistantScreenState extends State<AssistantScreen> {
         break;
       case ChatMessageKind.donation:
         final donation = state.donations[message.donationId];
-        if (donation != null) widgets.add(DonationStatusCard(donation: donation));
+        if (donation != null) {
+          widgets.add(DonationStatusCard(donation: donation));
+        }
       case ChatMessageKind.cases:
         for (final id in message.caseIds) {
           final item = state.cases[id];
@@ -179,10 +204,30 @@ class _AssistantScreenState extends State<AssistantScreen> {
                       ),
                       IconButton(
                         tooltip: l10n.assistantHistoryTitle,
-                        onPressed: () => unawaited(
-                          context.push(AppRoutes.assistantHistory),
-                        ),
+                        onPressed: () =>
+                            unawaited(context.push(AppRoutes.assistantHistory)),
                         icon: const Icon(Icons.history, size: 26),
+                      ),
+                      PopupMenuButton<String>(
+                        onSelected: (value) {
+                          if (value == 'new') {
+                            unawaited(context.read<AssistantCubit>().newChat());
+                          } else {
+                            unawaited(_confirmClear());
+                          }
+                        },
+                        itemBuilder: (_) => [
+                          PopupMenuItem(
+                            value: 'new',
+                            enabled: messages.isNotEmpty,
+                            child: Text(l10n.assistantNewChat),
+                          ),
+                          PopupMenuItem(
+                            value: 'clear',
+                            enabled: messages.isNotEmpty,
+                            child: Text(l10n.assistantClearCurrent),
+                          ),
+                        ],
                       ),
                     ],
                   ),
@@ -210,8 +255,10 @@ class _AssistantScreenState extends State<AssistantScreen> {
                             ),
                             const SizedBox(height: AppSpacing.l),
                             for (final message in messages) ...[
-                              for (final widget
-                                  in _messageWidgets(message, state)) ...[
+                              for (final widget in _messageWidgets(
+                                message,
+                                state,
+                              )) ...[
                                 widget,
                                 const SizedBox(height: AppSpacing.m),
                               ],

@@ -47,6 +47,7 @@ class SettingsState extends Equatable {
     this.themeMode = ThemeMode.system,
     this.localeCode,
     this.notifications = const NotificationPrefs(),
+    this.developerMode = false,
   });
 
   final ThemeMode themeMode;
@@ -55,8 +56,12 @@ class SettingsState extends Equatable {
   final String? localeCode;
   final NotificationPrefs notifications;
 
+  /// True once the developer tools were unlocked (7 taps on the version).
+  final bool developerMode;
+
   @override
-  List<Object?> get props => [themeMode, localeCode, notifications];
+  List<Object?> get props =>
+      [themeMode, localeCode, notifications, developerMode];
 }
 
 /// App-wide settings. They are read from the phone before the first screen,
@@ -78,6 +83,7 @@ class SettingsCubit extends Cubit<SettingsState> {
         volunteering: storage.notify('volunteering', fallback: true),
         email: storage.notify('email', fallback: false),
       ),
+      developerMode: storage.developerMode,
     );
   }
 
@@ -87,6 +93,7 @@ class SettingsCubit extends Cubit<SettingsState> {
         themeMode: mode,
         localeCode: state.localeCode,
         notifications: state.notifications,
+        developerMode: state.developerMode,
       ),
     );
     await _storage.setThemeMode(mode.name);
@@ -98,6 +105,7 @@ class SettingsCubit extends Cubit<SettingsState> {
         themeMode: state.themeMode,
         localeCode: code,
         notifications: state.notifications,
+        developerMode: state.developerMode,
       ),
     );
     await _storage.setLocaleCode(code);
@@ -109,6 +117,7 @@ class SettingsCubit extends Cubit<SettingsState> {
         themeMode: state.themeMode,
         localeCode: state.localeCode,
         notifications: prefs,
+        developerMode: state.developerMode,
       ),
     );
     await _storage.setNotify('donations', value: prefs.donations);
@@ -116,5 +125,17 @@ class SettingsCubit extends Cubit<SettingsState> {
     await _storage.setNotify('urgent_cases', value: prefs.urgentCases);
     await _storage.setNotify('volunteering', value: prefs.volunteering);
     await _storage.setNotify('email', value: prefs.email);
+  }
+
+  Future<void> unlockDeveloperMode() async {
+    emit(
+      SettingsState(
+        themeMode: state.themeMode,
+        localeCode: state.localeCode,
+        notifications: state.notifications,
+        developerMode: true,
+      ),
+    );
+    await _storage.setDeveloperMode(value: true);
   }
 }

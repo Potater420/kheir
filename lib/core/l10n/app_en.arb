@@ -696,5 +696,45 @@
   "assistantNewChat": "New chat",
   "assistantClearTitle": "Clear this conversation?",
   "assistantClearMessage": "The messages will be deleted from this phone. Your donations and account are not affected.",
-  "assistantClearConfirm": "Clear"
+  "assistantClearConfirm": "Clear",
+    "assistantCurrentTag": "Current",
+  "assistantYesterday": "Yesterday",
+  "assistantThisWeek": "This week",
+  "assistantRename": "Rename",
+  "assistantRenameTitle": "Rename chat",
+  "assistantRenameHint": "Chat name",
+  "assistantSave": "Save",
+  "assistantDelete": "Delete",
+  "assistantChatDeleted": "Chat deleted",
+  "assistantUndo": "Undo",
+  "assistantDeleteAll": "Delete all chats",
+  "assistantDeleteAllTitle": "Delete all chats?",
+  "assistantDeleteAllMessage": "Every conversation will be deleted from this phone. Your donations and account are not affected.",
+  "assistantHistoryEmptyMessage": "Your conversations with the assistant will appear here.",
+  "assistantStartChat": "Start a chat",
+  "assistantTopicDonation": "Donation {id}",
+  "@assistantTopicDonation": {
+    "placeholders": {
+      "id": {"type": "String"}
+    }
+  },
+  "assistantTopicRecommend": "Case suggestion",
+  "assistantTopicUrgent": "Urgent cases",
+  "assistantTopicHealth": "Health cases",
+  "assistantTopicDonate": "Donation of {amount}",
+  "@assistantTopicDonate": {
+    "placeholders": {
+      "amount": {"type": "String"}
+    }
+  },
+  "assistantTopicVolunteer": "Volunteering",
+  "assistantTopicMedical": "Health question",
+  "settingsDiagnostics": "Diagnostics",
+  "settingsDeveloperUnlocked": "Developer tools unlocked",
+  "settingsDeveloperTaps": "{count} more taps to unlock developer tools",
+  "@settingsDeveloperTaps": {
+    "placeholders": {
+      "count": {"type": "int"}
+    }
+  }
 }

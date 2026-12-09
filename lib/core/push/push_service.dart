@@ -28,6 +28,27 @@ class PushMessage {
   String? get reference => data['reference'];
 }
 
+/// What the diagnostics screen shows about push.
+class PushDiagnostics {
+  const PushDiagnostics({
+    required this.permission,
+    this.token,
+    this.tokenUpdatedAt,
+    this.sentAt,
+    this.sentWasReal,
+  });
+
+  final String permission;
+  final String? token;
+  final DateTime? tokenUpdatedAt;
+
+  /// When a token was last sent to the server (at login or register).
+  final DateTime? sentAt;
+
+  /// Whether that was a real token, or the placeholder text.
+  final bool? sentWasReal;
+}
+
 /// Everything about Firebase Cloud Messaging in one place: the device token,
 /// the permission, and messages arriving while the app is open, or tapped
 /// from the notification tray.
@@ -40,15 +61,28 @@ class PushService {
       StreamController<PushMessage>.broadcast();
   final StreamController<PushMessage> _opened =
       StreamController<PushMessage>.broadcast();
+  final StreamController<void> _changes = StreamController<void>.broadcast();
+
+  static const _quick = Duration(seconds: 3);
+  static const _patient = Duration(seconds: 20);
 
   Future<void>? _init;
   PushMessage? _initialMessage;
+
+  // The last token we know about, kept ready so login never has to wait.
+  String? _token;
+  DateTime? _tokenUpdatedAt;
+  DateTime? _sentAt;
+  bool? _sentWasReal;
 
   /// A message that arrived while the app is open.
   Stream<PushMessage> get foreground => _foreground.stream;
 
   /// A notification the person tapped while the app was in the background.
   Stream<PushMessage> get opened => _opened.stream;
+
+  /// Fires when the token or its details change.
+  Stream<void> get changes => _changes.stream;
 
   /// Starts listening. Safe to call more than once.
   Future<void> init() => _init ??= _start();
@@ -60,6 +94,10 @@ class PushService {
     FirebaseMessaging.onMessageOpenedApp.listen(
       (message) => _opened.add(_convert(message)),
     );
+    _messaging.onTokenRefresh.listen((token) {
+      _setToken(token);
+      if (kDebugMode) debugPrint('FCM token refreshed: $token');
+    });
 
     try {
       final initial = await _messaging.getInitialMessage();
@@ -68,14 +106,16 @@ class PushService {
       // Push is optional, so a failure here must not stop the app.
     }
 
-    // Debug builds only: print the token so a test message can be sent from
-    // the Firebase console. This code is removed from release builds.
-    if (kDebugMode) {
-      debugPrint('FCM token: ${await getToken()}');
-      _messaging.onTokenRefresh.listen(
-        (token) => debugPrint('FCM token refreshed: $token'),
-      );
-    }
+    // Get the token now (and wait longer than login would), so it is
+    // already known when the person signs in.
+    unawaited(getToken(timeout: _patient));
+  }
+
+  void _setToken(String token) {
+    if (token == _token) return;
+    _token = token;
+    _tokenUpdatedAt = DateTime.now();
+    _changes.add(null);
   }
 
   /// The notification that opened the app from a closed state, if any.
@@ -100,24 +140,66 @@ class PushService {
     }
   }
 
-  /// The device token, or null when it can't be had (no Google Play
-  /// services, offline). It gives up after a few seconds so login never waits.
-  Future<String?> getToken() async {
+  /// Asks Firebase for the token. Debug builds print it, so a test message
+  /// can be sent from the Firebase console. This is removed from release
+  /// builds.
+  Future<String?> getToken({Duration timeout = _quick}) async {
     try {
-      return await _messaging.getToken().timeout(const Duration(seconds: 3));
+      final token = await _messaging.getToken().timeout(timeout);
+      if (token != null) _setToken(token);
+      if (kDebugMode) debugPrint('FCM token: $token');
+      return token;
     } on Exception catch (_) {
       return null;
     }
   }
 
+  /// The token to send at login: the one already known, or a quick fetch.
+  Future<String?> tokenForLogin() async => _token ?? getToken();
+
+  /// Remembers what was sent to the server, for the diagnostics screen.
+  void noteSentToServer({required bool real}) {
+    _sentAt = DateTime.now();
+    _sentWasReal = real;
+    _changes.add(null);
+  }
+
   /// Removes this phone's token, so the next person to sign in on it does not
-  /// receive the previous person's notifications.
-  Future<void> deleteToken() async {
+  /// receive the previous person's notifications. A new one is requested in
+  /// the background, ready for the next login.
+  Future<void> deleteToken({bool warmUp = true}) async {
+    _token = null;
+    _tokenUpdatedAt = null;
     try {
       await _messaging.deleteToken();
     } on Exception catch (_) {
       // Ignored on purpose.
     }
+    _changes.add(null);
+    if (warmUp) unawaited(getToken(timeout: _patient));
+  }
+
+  /// Throws the token away and asks for a brand-new one.
+  Future<String?> recreateToken() async {
+    await deleteToken(warmUp: false);
+    return getToken(timeout: _patient);
+  }
+
+  Future<PushDiagnostics> diagnostics() async {
+    var permission = 'unknown';
+    try {
+      final settings = await _messaging.getNotificationSettings();
+      permission = settings.authorizationStatus.name;
+    } on Exception catch (_) {
+      // Shown as "unknown".
+    }
+    return PushDiagnostics(
+      permission: permission,
+      token: _token,
+      tokenUpdatedAt: _tokenUpdatedAt,
+      sentAt: _sentAt,
+      sentWasReal: _sentWasReal,
+    );
   }
 
   PushMessage _convert(RemoteMessage message) {

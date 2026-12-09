@@ -1,36 +1,63 @@
 import 'dart:convert';
 
+import 'package:flutter_secure_storage/flutter_secure_storage.dart';
+
 import '../../../../core/storage/preferences_storage.dart';
 import '../../domain/entities/chat.dart';
 
-/// Saves the chats on the phone as one piece of JSON text.
+/// Saves the chats in the phone's secure storage (the Android Keystore), the
+/// same place as the login tokens. Only the latest 50 chats are kept.
 class ConversationStorage {
-  const ConversationStorage(this._preferences);
+  const ConversationStorage(this._secure, this._legacy);
 
-  final PreferencesStorage _preferences;
+  final FlutterSecureStorage _secure;
+
+  /// Earlier versions kept chats in plain preferences. They are moved here.
+  final PreferencesStorage _legacy;
 
   static const _key = 'assistant_conversations';
+  static const _maxConversations = 50;
 
-  List<Conversation> read() {
-    final raw = _preferences.readString(_key);
-    if (raw == null) return const [];
+  Future<List<Conversation>> read() async {
     try {
+      var raw = await _secure.read(key: _key);
+
+      final legacy = _legacy.readString(_key);
+      if (legacy != null) {
+        if (raw == null) {
+          raw = legacy;
+          await _secure.write(key: _key, value: legacy);
+        }
+        await _legacy.remove(_key);
+      }
+      if (raw == null) return const [];
+
       final decoded = jsonDecode(raw);
       if (decoded is! List) return const [];
       return [
         for (final item in decoded)
           if (item is Map<String, dynamic>) _conversationFromJson(item),
       ];
-    } on FormatException {
+    } on Exception catch (_) {
+      // Unreadable data (for example after a Keystore reset): start empty.
       return const [];
     }
   }
 
-  Future<void> write(List<Conversation> conversations) {
-    return _preferences.writeString(
-      _key,
-      jsonEncode(conversations.map(_conversationToJson).toList()),
-    );
+  Future<void> write(List<Conversation> conversations) async {
+    try {
+      await _secure.write(
+        key: _key,
+        value: jsonEncode(
+          conversations
+              .take(_maxConversations)
+              .map(_conversationToJson)
+              .toList(),
+        ),
+      );
+    } on Exception catch (_) {
+      // Chats are a convenience, so a failed save must not break the app.
+    }
   }
 
   Map<String, Object?> _conversationToJson(Conversation conversation) {

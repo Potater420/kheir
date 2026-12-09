@@ -1248,4 +1248,86 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get assistantClearConfirm => 'مسح';
+
+  @override
+  String get assistantCurrentTag => 'الحالية';
+
+  @override
+  String get assistantYesterday => 'امبارح';
+
+  @override
+  String get assistantThisWeek => 'الأسبوع ده';
+
+  @override
+  String get assistantRename => 'إعادة تسمية';
+
+  @override
+  String get assistantRenameTitle => 'إعادة تسمية المحادثة';
+
+  @override
+  String get assistantRenameHint => 'اسم المحادثة';
+
+  @override
+  String get assistantSave => 'حفظ';
+
+  @override
+  String get assistantDelete => 'حذف';
+
+  @override
+  String get assistantChatDeleted => 'تم حذف المحادثة';
+
+  @override
+  String get assistantUndo => 'تراجع';
+
+  @override
+  String get assistantDeleteAll => 'حذف كل المحادثات';
+
+  @override
+  String get assistantDeleteAllTitle => 'حذف كل المحادثات؟';
+
+  @override
+  String get assistantDeleteAllMessage =>
+      'كل المحادثات هتتمسح من الموبايل ده. تبرعاتك وحسابك مش هيتأثروا.';
+
+  @override
+  String get assistantHistoryEmptyMessage => 'محادثاتك مع المساعد هتظهر هنا.';
+
+  @override
+  String get assistantStartChat => 'ابدأ محادثة';
+
+  @override
+  String assistantTopicDonation(String id) {
+    return 'تبرع $id';
+  }
+
+  @override
+  String get assistantTopicRecommend => 'ترشيح حالة';
+
+  @override
+  String get assistantTopicUrgent => 'حالات عاجلة';
+
+  @override
+  String get assistantTopicHealth => 'حالات صحية';
+
+  @override
+  String assistantTopicDonate(String amount) {
+    return 'تبرع بقيمة $amount';
+  }
+
+  @override
+  String get assistantTopicVolunteer => 'التطوع';
+
+  @override
+  String get assistantTopicMedical => 'سؤال صحي';
+
+  @override
+  String get settingsDiagnostics => 'التشخيص';
+
+  @override
+  String get settingsDeveloperUnlocked => 'تم تفعيل أدوات المطوّر';
+
+  @override
+  String settingsDeveloperTaps(int count) {
+    return 'باقي $count ضغطات لتفعيل أدوات المطوّر';
+  }
 }

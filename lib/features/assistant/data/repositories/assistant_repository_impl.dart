@@ -21,9 +21,9 @@ class AssistantRepositoryImpl implements AssistantRepository {
     }
   }
 
-  @override
+   @override
   Future<Result<List<Conversation>>> loadConversations() async {
-    return Success(_storage.read());
+    return Success(await _storage.read());
   }
 
   @override

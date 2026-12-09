@@ -2237,6 +2237,156 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Clear'**
   String get assistantClearConfirm;
+
+  /// No description provided for @assistantCurrentTag.
+  ///
+  /// In en, this message translates to:
+  /// **'Current'**
+  String get assistantCurrentTag;
+
+  /// No description provided for @assistantYesterday.
+  ///
+  /// In en, this message translates to:
+  /// **'Yesterday'**
+  String get assistantYesterday;
+
+  /// No description provided for @assistantThisWeek.
+  ///
+  /// In en, this message translates to:
+  /// **'This week'**
+  String get assistantThisWeek;
+
+  /// No description provided for @assistantRename.
+  ///
+  /// In en, this message translates to:
+  /// **'Rename'**
+  String get assistantRename;
+
+  /// No description provided for @assistantRenameTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Rename chat'**
+  String get assistantRenameTitle;
+
+  /// No description provided for @assistantRenameHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Chat name'**
+  String get assistantRenameHint;
+
+  /// No description provided for @assistantSave.
+  ///
+  /// In en, this message translates to:
+  /// **'Save'**
+  String get assistantSave;
+
+  /// No description provided for @assistantDelete.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete'**
+  String get assistantDelete;
+
+  /// No description provided for @assistantChatDeleted.
+  ///
+  /// In en, this message translates to:
+  /// **'Chat deleted'**
+  String get assistantChatDeleted;
+
+  /// No description provided for @assistantUndo.
+  ///
+  /// In en, this message translates to:
+  /// **'Undo'**
+  String get assistantUndo;
+
+  /// No description provided for @assistantDeleteAll.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete all chats'**
+  String get assistantDeleteAll;
+
+  /// No description provided for @assistantDeleteAllTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete all chats?'**
+  String get assistantDeleteAllTitle;
+
+  /// No description provided for @assistantDeleteAllMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Every conversation will be deleted from this phone. Your donations and account are not affected.'**
+  String get assistantDeleteAllMessage;
+
+  /// No description provided for @assistantHistoryEmptyMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Your conversations with the assistant will appear here.'**
+  String get assistantHistoryEmptyMessage;
+
+  /// No description provided for @assistantStartChat.
+  ///
+  /// In en, this message translates to:
+  /// **'Start a chat'**
+  String get assistantStartChat;
+
+  /// No description provided for @assistantTopicDonation.
+  ///
+  /// In en, this message translates to:
+  /// **'Donation {id}'**
+  String assistantTopicDonation(String id);
+
+  /// No description provided for @assistantTopicRecommend.
+  ///
+  /// In en, this message translates to:
+  /// **'Case suggestion'**
+  String get assistantTopicRecommend;
+
+  /// No description provided for @assistantTopicUrgent.
+  ///
+  /// In en, this message translates to:
+  /// **'Urgent cases'**
+  String get assistantTopicUrgent;
+
+  /// No description provided for @assistantTopicHealth.
+  ///
+  /// In en, this message translates to:
+  /// **'Health cases'**
+  String get assistantTopicHealth;
+
+  /// No description provided for @assistantTopicDonate.
+  ///
+  /// In en, this message translates to:
+  /// **'Donation of {amount}'**
+  String assistantTopicDonate(String amount);
+
+  /// No description provided for @assistantTopicVolunteer.
+  ///
+  /// In en, this message translates to:
+  /// **'Volunteering'**
+  String get assistantTopicVolunteer;
+
+  /// No description provided for @assistantTopicMedical.
+  ///
+  /// In en, this message translates to:
+  /// **'Health question'**
+  String get assistantTopicMedical;
+
+  /// No description provided for @settingsDiagnostics.
+  ///
+  /// In en, this message translates to:
+  /// **'Diagnostics'**
+  String get settingsDiagnostics;
+
+  /// No description provided for @settingsDeveloperUnlocked.
+  ///
+  /// In en, this message translates to:
+  /// **'Developer tools unlocked'**
+  String get settingsDeveloperUnlocked;
+
+  /// No description provided for @settingsDeveloperTaps.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} more taps to unlock developer tools'**
+  String settingsDeveloperTaps(int count);
 }
 
 class _AppLocalizationsDelegate

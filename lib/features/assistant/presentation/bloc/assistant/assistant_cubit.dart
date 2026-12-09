@@ -54,7 +54,7 @@ class AssistantCubit extends Cubit<AssistantState> {
     }
   }
 
-  /// Signs out: forget every chat on this phone.
+  /// Forgets every chat on this phone (sign out, or "delete all chats").
   Future<void> reset() async {
     _rateTimer?.cancel();
     _sentAt.clear();
@@ -91,12 +91,41 @@ class AssistantCubit extends Cubit<AssistantState> {
     await _persist();
   }
 
-  Future<void> deleteHistory(String id) async {
+  /// Deletes a saved chat and returns it, so the screen can offer "Undo".
+  Future<Conversation?> deleteHistory(String id) async {
+    final removed = state.history.where((item) => item.id == id).firstOrNull;
+    if (removed == null) return null;
     emit(
       state.copyWith(
         history: state.history.where((item) => item.id != id).toList(),
       ),
     );
+    await _persist();
+    return removed;
+  }
+
+  Future<void> restoreHistory(Conversation conversation) async {
+    final history = [...state.history, conversation]
+      ..sort((a, b) => b.updatedAt.compareTo(a.updatedAt));
+    emit(state.copyWith(history: history));
+    await _persist();
+  }
+
+  Future<void> renameConversation(String id, String title) async {
+    final name = title.trim();
+    if (name.isEmpty) return;
+    if (id == state.current.id) {
+      emit(state.copyWith(current: state.current.copyWith(title: name)));
+    } else {
+      emit(
+        state.copyWith(
+          history: [
+            for (final item in state.history)
+              item.id == id ? item.copyWith(title: name) : item,
+          ],
+        ),
+      );
+    }
     await _persist();
   }
 
@@ -191,8 +220,43 @@ class AssistantCubit extends Cubit<AssistantState> {
     final firstName = userName.trim().split(' ').first;
     final replies = await _reply(intent, l10n, firstName);
     replies.forEach(_append);
+    _setTitleIfEmpty(_topicTitle(intent, replies, l10n));
     emit(state.copyWith(isThinking: false));
     await _persist();
+  }
+
+  /// A short topic like "Donation DN-2048". Chats the person renamed keep
+  /// their name, because they already have a title.
+  String? _topicTitle(
+    Result<AssistantIntent> result,
+    List<ChatMessage> replies,
+    AppLocalizations l10n,
+  ) {
+    final intent = switch (result) {
+      Success(:final value) => value,
+      Err() => null,
+    };
+    if (intent == null) return null;
+    final reply = replies.firstOrNull;
+    return switch (intent.type) {
+      AssistantIntentType.donationStatus => reply?.donationId == null
+          ? null
+          : l10n.assistantTopicDonation(reply!.donationId!),
+      AssistantIntentType.recommendCase => l10n.assistantTopicRecommend,
+      AssistantIntentType.urgentCases => l10n.assistantTopicUrgent,
+      AssistantIntentType.healthCases => l10n.assistantTopicHealth,
+      AssistantIntentType.confirmDonation => reply?.amount == null
+          ? null
+          : l10n.assistantTopicDonate(_egp(l10n, reply!.amount!)),
+      AssistantIntentType.volunteer => l10n.assistantTopicVolunteer,
+      AssistantIntentType.medical => l10n.assistantTopicMedical,
+      AssistantIntentType.greeting || AssistantIntentType.unknown => null,
+    };
+  }
+
+  void _setTitleIfEmpty(String? title) {
+    if (title == null || state.current.title.isNotEmpty) return;
+    emit(state.copyWith(current: state.current.copyWith(title: title)));
   }
 
   Future<List<ChatMessage>> _reply(
@@ -409,15 +473,9 @@ class AssistantCubit extends Cubit<AssistantState> {
 
   void _append(ChatMessage message) {
     final current = state.current;
-    final title = current.title.isEmpty && message.role == ChatRole.user
-        ? (message.text.length > 40
-            ? '${message.text.substring(0, 40)}…'
-            : message.text)
-        : current.title;
     emit(
       state.copyWith(
         current: current.copyWith(
-          title: title,
           messages: [...current.messages, message],
           updatedAt: message.createdAt,
         ),

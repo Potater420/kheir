@@ -1259,4 +1259,87 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get assistantClearConfirm => 'Clear';
+
+  @override
+  String get assistantCurrentTag => 'Current';
+
+  @override
+  String get assistantYesterday => 'Yesterday';
+
+  @override
+  String get assistantThisWeek => 'This week';
+
+  @override
+  String get assistantRename => 'Rename';
+
+  @override
+  String get assistantRenameTitle => 'Rename chat';
+
+  @override
+  String get assistantRenameHint => 'Chat name';
+
+  @override
+  String get assistantSave => 'Save';
+
+  @override
+  String get assistantDelete => 'Delete';
+
+  @override
+  String get assistantChatDeleted => 'Chat deleted';
+
+  @override
+  String get assistantUndo => 'Undo';
+
+  @override
+  String get assistantDeleteAll => 'Delete all chats';
+
+  @override
+  String get assistantDeleteAllTitle => 'Delete all chats?';
+
+  @override
+  String get assistantDeleteAllMessage =>
+      'Every conversation will be deleted from this phone. Your donations and account are not affected.';
+
+  @override
+  String get assistantHistoryEmptyMessage =>
+      'Your conversations with the assistant will appear here.';
+
+  @override
+  String get assistantStartChat => 'Start a chat';
+
+  @override
+  String assistantTopicDonation(String id) {
+    return 'Donation $id';
+  }
+
+  @override
+  String get assistantTopicRecommend => 'Case suggestion';
+
+  @override
+  String get assistantTopicUrgent => 'Urgent cases';
+
+  @override
+  String get assistantTopicHealth => 'Health cases';
+
+  @override
+  String assistantTopicDonate(String amount) {
+    return 'Donation of $amount';
+  }
+
+  @override
+  String get assistantTopicVolunteer => 'Volunteering';
+
+  @override
+  String get assistantTopicMedical => 'Health question';
+
+  @override
+  String get settingsDiagnostics => 'Diagnostics';
+
+  @override
+  String get settingsDeveloperUnlocked => 'Developer tools unlocked';
+
+  @override
+  String settingsDeveloperTaps(int count) {
+    return '$count more taps to unlock developer tools';
+  }
 }

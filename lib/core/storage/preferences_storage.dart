@@ -37,4 +37,13 @@ class PreferencesStorage {
   Future<void> writeString(String key, String value) {
     return _prefs.setString(key, value);
   }
+
+  Future<void> remove(String key) => _prefs.remove(key);
+
+  /// True once the developer tools were unlocked in Settings.
+  bool get developerMode => _prefs.getBool('developer_mode') ?? false;
+
+  Future<void> setDeveloperMode({required bool value}) {
+    return _prefs.setBool('developer_mode', value);
+  }
 }
