@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../../../../core/l10n/generated/app_localizations.dart';
 import '../../../../core/theme/app_spacing.dart';
+import '../../../../core/widgets/pill.dart';
 
 /// The three bars at the top: amount, payment, confirmation.
 class DonationStepBar extends StatelessWidget {
@@ -183,26 +184,11 @@ class DonationStatusPill extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Container(
-      padding: const EdgeInsets.symmetric(
-        horizontal: AppSpacing.m,
-        vertical: AppSpacing.xs,
-      ),
-      decoration: BoxDecoration(
-        color: background,
-        borderRadius: BorderRadius.circular(AppRadius.pill),
-      ),
-      child: Text(
-        label,
-        textAlign: TextAlign.center,
-        textHeightBehavior: const TextHeightBehavior(
-          applyHeightToFirstAscent: false,
-          applyHeightToLastDescent: false,
-          leadingDistribution: TextLeadingDistribution.even,
-        ),
-        style: Theme.of(context).textTheme.labelMedium
-            ?.copyWith(color: foreground, height: 1.2),
-      ),
+    return Pill(
+      label: label,
+      background: background,
+      foreground: foreground,
+      horizontal: AppSpacing.m,
     );
   }
 }
