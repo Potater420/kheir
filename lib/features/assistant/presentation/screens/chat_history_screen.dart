@@ -60,32 +60,11 @@ class _ChatHistoryScreenState extends State<ChatHistoryScreen> {
   }
 
   Future<void> _rename(BuildContext context, Conversation chat) async {
-    final l10n = AppLocalizations.of(context);
     final cubit = context.read<AssistantCubit>();
-    final controller = TextEditingController(text: _titleOf(chat));
     final name = await showDialog<String>(
       context: context,
-      builder: (dialogContext) => AlertDialog(
-        title: Text(l10n.assistantRenameTitle),
-        content: TextField(
-          controller: controller,
-          autofocus: true,
-          maxLength: 40,
-          decoration: InputDecoration(hintText: l10n.assistantRenameHint),
-        ),
-        actions: [
-          TextButton(
-            onPressed: () => Navigator.of(dialogContext).pop(),
-            child: Text(l10n.assistantCancel),
-          ),
-          FilledButton(
-            onPressed: () => Navigator.of(dialogContext).pop(controller.text),
-            child: Text(l10n.assistantSave),
-          ),
-        ],
-      ),
+      builder: (_) => _RenameDialog(initial: _titleOf(chat)),
     );
-    controller.dispose();
     if (name != null) await cubit.renameConversation(chat.id, name);
   }
 
@@ -408,6 +387,55 @@ class _ChatHistoryScreenState extends State<ChatHistoryScreen> {
           },
         ),
       ),
+    );
+  }
+}
+
+/// The rename dialog. It owns its text controller, so the controller is
+/// disposed only when the dialog has fully left the screen.
+class _RenameDialog extends StatefulWidget {
+  const _RenameDialog({required this.initial});
+
+  final String initial;
+
+  @override
+  State<_RenameDialog> createState() => _RenameDialogState();
+}
+
+class _RenameDialogState extends State<_RenameDialog> {
+  late final TextEditingController _controller = TextEditingController(
+    text: widget.initial,
+  );
+
+  @override
+  void dispose() {
+    _controller.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
+    return AlertDialog(
+      title: Text(l10n.assistantRenameTitle),
+      content: TextField(
+        controller: _controller,
+        autofocus: true,
+        maxLength: 40,
+        textInputAction: TextInputAction.done,
+        onSubmitted: (value) => Navigator.of(context).pop(value),
+        decoration: InputDecoration(hintText: l10n.assistantRenameHint),
+      ),
+      actions: [
+        TextButton(
+          onPressed: () => Navigator.of(context).pop(),
+          child: Text(l10n.assistantCancel),
+        ),
+        FilledButton(
+          onPressed: () => Navigator.of(context).pop(_controller.text),
+          child: Text(l10n.assistantSave),
+        ),
+      ],
     );
   }
 }
