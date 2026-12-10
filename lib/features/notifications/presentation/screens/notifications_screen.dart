@@ -3,15 +3,18 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
+import 'package:skeletonizer/skeletonizer.dart';
 
 import '../../../../core/l10n/generated/app_localizations.dart';
 import '../../../../core/router/app_router.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/utils/formatters.dart';
 import '../../../../core/utils/localized_messages.dart';
+import '../../../../core/widgets/empty_view.dart';
 import '../../../../core/widgets/error_view.dart';
 import '../../domain/entities/app_notification.dart';
 import '../bloc/notifications/notifications_cubit.dart';
+import '../skeleton_data.dart';
 
 class NotificationsScreen extends StatelessWidget {
   const NotificationsScreen({super.key});
@@ -52,48 +55,44 @@ class NotificationsScreen extends StatelessWidget {
             final cubit = context.read<NotificationsCubit>();
             if (state.status == NotificationsStatus.failure) {
               return ErrorView(
+                failure: state.failure,
                 message: failureMessage(l10n, state.failure!),
                 onRetry: () => unawaited(cubit.load()),
               );
             }
             if (state.status == NotificationsStatus.loading &&
                 state.items.isEmpty) {
-              return const Center(child: CircularProgressIndicator());
-            }
-            if (state.items.isEmpty) {
-              return Center(
-                child: Padding(
-                  padding: const EdgeInsets.all(AppSpacing.xxl),
-                  child: Column(
-                    mainAxisSize: MainAxisSize.min,
-                    spacing: AppSpacing.s,
+              return Skeletonizer(
+                child: IgnorePointer(
+                  child: ListView(
+                    padding: const EdgeInsets.all(AppSpacing.xl),
                     children: [
-                      Icon(
-                        Icons.notifications_none,
-                        size: 48,
-                        color: scheme.onSurfaceVariant,
-                      ),
-                      Text(
-                        l10n.notificationsEmptyTitle,
-                        style: theme.textTheme.titleMedium,
-                      ),
-                      Text(
-                        l10n.notificationsEmptyMessage,
-                        textAlign: TextAlign.center,
-                        style: theme.textTheme.bodySmall,
-                      ),
+                      for (final item in skeletonNotifications)
+                        Padding(
+                          padding: const EdgeInsets.only(bottom: AppSpacing.m),
+                          child: _NotificationTile(
+                            item: item,
+                            onTap: () {},
+                            onDismiss: () {},
+                          ),
+                        ),
                     ],
                   ),
                 ),
               );
             }
+            if (state.items.isEmpty) {
+              return EmptyView(
+                icon: Icons.notifications_none,
+                title: l10n.notificationsEmptyTitle,
+                message: l10n.notificationsEmptyMessage,
+              );
+            }
 
-            final today = state.items
-                .where((item) => _isToday(item.createdAt))
-                .toList();
-            final earlier = state.items
-                .where((item) => !_isToday(item.createdAt))
-                .toList();
+            final today =
+                state.items.where((item) => _isToday(item.createdAt)).toList();
+            final earlier =
+                state.items.where((item) => !_isToday(item.createdAt)).toList();
             final unread = state.unreadCount;
 
             Widget section(String title, List<AppNotification> items) {

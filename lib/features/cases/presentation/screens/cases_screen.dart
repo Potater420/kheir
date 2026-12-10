@@ -3,15 +3,18 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
+import 'package:skeletonizer/skeletonizer.dart';
 
 import '../../../../core/l10n/generated/app_localizations.dart';
 import '../../../../core/router/app_router.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/utils/localized_messages.dart';
+import '../../../../core/widgets/empty_view.dart';
 import '../../../../core/widgets/error_view.dart';
 import '../../domain/entities/charity_case.dart';
 import '../bloc/cases/cases_cubit.dart';
 import '../case_labels.dart';
+import '../skeleton_data.dart';
 import '../widgets/case_card.dart';
 import '../widgets/case_widgets.dart';
 
@@ -33,6 +36,14 @@ class _CasesScreenState extends State<CasesScreen> {
     super.dispose();
   }
 
+  /// Clears the search text and the category.
+  void _clearFilters(CasesCubit cubit) {
+    _debounce?.cancel();
+    _searchController.clear();
+    unawaited(cubit.setQuery(''));
+    unawaited(cubit.setCategory(null));
+  }
+
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
@@ -41,9 +52,9 @@ class _CasesScreenState extends State<CasesScreen> {
     final cubit = context.read<CasesCubit>();
 
     OutlineInputBorder searchBorder() => OutlineInputBorder(
-      borderRadius: BorderRadius.circular(AppRadius.m),
-      borderSide: BorderSide(color: scheme.outline),
-    );
+          borderRadius: BorderRadius.circular(AppRadius.m),
+          borderSide: BorderSide(color: scheme.outline),
+        );
 
     return Scaffold(
       body: SafeArea(
@@ -135,39 +146,42 @@ class _CasesScreenState extends State<CasesScreen> {
                 builder: (context, state) {
                   if (state.status == CasesStatus.failure) {
                     return ErrorView(
+                      failure: state.failure,
                       message: failureMessage(l10n, state.failure!),
                       onRetry: () => unawaited(cubit.load()),
                     );
                   }
                   if (state.cases.isEmpty) {
                     if (state.status == CasesStatus.loading) {
-                      return const Center(child: CircularProgressIndicator());
-                    }
-                    return Center(
-                      child: Padding(
-                        padding: const EdgeInsets.all(AppSpacing.xxl),
-                        child: Column(
-                          mainAxisSize: MainAxisSize.min,
-                          children: [
-                            Icon(
-                              Icons.search_off,
-                              size: 48,
-                              color: scheme.onSurfaceVariant,
+                      // Gray placeholders in the shape of the real cards.
+                      return Skeletonizer(
+                        child: IgnorePointer(
+                          child: ListView(
+                            padding: const EdgeInsets.fromLTRB(
+                              AppSpacing.xl,
+                              AppSpacing.s,
+                              AppSpacing.xl,
+                              AppSpacing.xxl,
                             ),
-                            const SizedBox(height: AppSpacing.l),
-                            Text(
-                              l10n.casesEmptyTitle,
-                              style: theme.textTheme.titleMedium,
-                            ),
-                            const SizedBox(height: AppSpacing.xs),
-                            Text(
-                              l10n.casesEmptyMessage,
-                              textAlign: TextAlign.center,
-                              style: theme.textTheme.bodySmall,
-                            ),
-                          ],
+                            children: [
+                              for (final item in skeletonCases.take(3))
+                                Padding(
+                                  padding: const EdgeInsets.only(
+                                    bottom: AppSpacing.l,
+                                  ),
+                                  child: CaseCard(item: item, onTap: () {}),
+                                ),
+                            ],
+                          ),
                         ),
-                      ),
+                      );
+                    }
+                    return EmptyView(
+                      icon: Icons.inbox_outlined,
+                      title: l10n.casesEmptyTitle,
+                      message: l10n.casesEmptyMessage,
+                      actionLabel: l10n.casesClearFilters,
+                      onAction: () => _clearFilters(cubit),
                     );
                   }
                   return RefreshIndicator(

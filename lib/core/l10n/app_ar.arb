@@ -380,5 +380,18 @@
   "assistantTopicMedical": "سؤال صحي",
   "settingsDiagnostics": "التشخيص",
   "settingsDeveloperUnlocked": "تم تفعيل أدوات المطوّر",
-  "settingsDeveloperTaps": "باقي {count} ضغطات لتفعيل أدوات المطوّر"
+  "settingsDeveloperTaps": "باقي {count} ضغطات لتفعيل أدوات المطوّر",
+    "stateErrorTitle": "حصلت مشكلة بسيطة",
+  "stateOfflineTitle": "مفيش اتصال بالإنترنت",
+  "stateHelpCode": "رمز المساعدة: {code} • حاول بعد لحظات",
+  "casesClearFilters": "مسح الفلاتر",
+  "historyBrowseCases": "تصفح الحالات",
+  "offlineBanner": "إنت مش متصل بالإنترنت. ممكن حاجات ما تشتغلش لحد ما ترجع.",
+  "updateTitle": "حدّث خير عشان تكمل",
+  "updateMessage": "النسخة دي مش مدعومة. حدّث التطبيق عشان تفضل تبرعاتك وحسابك آمنين.",
+  "updateButton": "حدّث دلوقتي",
+  "updateVersion": "نسختك {current} • المطلوبة {minimum}",
+  "sessionExpiredHeading": "انتهت جلستك",
+  "sessionExpiredMessage": "لأمانك، سجّل الدخول تاني. ما ضاعش حاجة: بياناتك وتبرعاتك محفوظة.",
+  "sessionExpiredButton": "سجّل الدخول تاني"
 }

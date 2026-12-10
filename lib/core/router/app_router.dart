@@ -19,6 +19,7 @@ import '../../features/auth/presentation/screens/login_screen.dart';
 import '../../features/auth/presentation/screens/register_screen.dart';
 import '../../features/auth/presentation/screens/reset_code_screen.dart';
 import '../../features/auth/presentation/screens/reset_password_screen.dart';
+import '../../features/auth/presentation/screens/session_expired_screen.dart';
 import '../../features/auth/presentation/screens/verify_email_screen.dart';
 import '../../features/cases/domain/entities/charity_case.dart';
 import '../../features/cases/presentation/bloc/case_detail/case_detail_cubit.dart';
@@ -57,9 +58,14 @@ abstract final class AppRoutes {
   static const String login = '/login';
   static const String register = '/register';
   static const String verifyEmail = '/verify-email';
+  static const String forgotPassword = '/forgot-password';
+  static const String resetCode = '/reset-code';
+  static const String resetPassword = '/reset-password';
+  static const String sessionExpired = '/session-expired';
   static const String home = '/home';
   static const String cases = '/cases';
   static const String assistant = '/assistant';
+  static const String assistantHistory = '/assistant/history';
   static const String volunteer = '/volunteer';
   static const String profile = '/profile';
   static const String caseDetail = '/cases/:id';
@@ -74,10 +80,6 @@ abstract final class AppRoutes {
   static const String terms = '/terms';
   static const String privacy = '/privacy';
   static const String help = '/help';
-  static const String forgotPassword = '/forgot-password';
-  static const String resetCode = '/reset-code';
-  static const String resetPassword = '/reset-password';
-  static const String assistantHistory = '/assistant/history';
   static const String diagnostics = '/diagnostics';
 
   static String caseDetailPath(String id) => '/cases/$id';
@@ -115,6 +117,10 @@ GoRouter createRouter() {
           create: (_) => LoginCubit(sl()),
           child: const LoginScreen(),
         ),
+      ),
+      GoRoute(
+        path: AppRoutes.sessionExpired,
+        builder: (context, state) => const SessionExpiredScreen(),
       ),
       GoRoute(
         path: AppRoutes.register,
@@ -160,8 +166,9 @@ GoRouter createRouter() {
       ),
       GoRoute(
         path: AppRoutes.resetPassword,
-        redirect: (context, state) =>
-            state.extra is PasswordResetDraft ? null : AppRoutes.forgotPassword,
+        redirect: (context, state) => state.extra is PasswordResetDraft
+            ? null
+            : AppRoutes.forgotPassword,
         builder: (context, state) => BlocProvider(
           create: (_) => ResetPasswordCubit(sl()),
           child: ResetPasswordScreen(draft: state.extra! as PasswordResetDraft),
@@ -179,6 +186,7 @@ GoRouter createRouter() {
             ),
             // One shared instance, also used by the notifications screen.
             BlocProvider.value(value: sl<NotificationsCubit>()),
+            // One shared instance, also used by the chat history screen.
             BlocProvider.value(value: sl<AssistantCubit>()),
           ],
           child: AppShell(navigationShell: navigationShell, push: sl()),
@@ -324,16 +332,20 @@ GoRouter createRouter() {
       _rootRoute(
         AppRoutes.editProfile,
         (context, state) => BlocProvider(
-          create: (_) =>
-              AccountActionsCubit(updateProfile: sl(), deleteAccount: sl()),
+          create: (_) => AccountActionsCubit(
+            updateProfile: sl(),
+            deleteAccount: sl(),
+          ),
           child: const EditProfileScreen(),
         ),
       ),
       _rootRoute(
         AppRoutes.settings,
         (context, state) => BlocProvider(
-          create: (_) =>
-              AccountActionsCubit(updateProfile: sl(), deleteAccount: sl()),
+          create: (_) => AccountActionsCubit(
+            updateProfile: sl(),
+            deleteAccount: sl(),
+          ),
           child: const SettingsScreen(),
         ),
       ),
