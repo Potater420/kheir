@@ -11,7 +11,7 @@ import '../../../domain/usecases/logout_user.dart';
 part 'auth_session_state.dart';
 
 /// Knows whether someone is signed in. Lives for the whole app, so any
-/// screen can read it (the splash checks it, the home screen signs out).
+/// screen can read it (the splash checks it, the profile signs out).
 /// It also reacts when the network layer reports the session is over.
 class AuthSessionCubit extends Cubit<AuthSessionState> {
   AuthSessionCubit({
@@ -21,7 +21,12 @@ class AuthSessionCubit extends Cubit<AuthSessionState> {
   }) : super(const AuthSessionState()) {
     _expiredSubscription = sessionExpired.listen((_) {
       if (isClosed) return;
-      emit(const AuthSessionState(status: AuthSessionStatus.unauthenticated));
+      emit(
+        const AuthSessionState(
+          status: AuthSessionStatus.unauthenticated,
+          expired: true,
+        ),
+      );
     });
   }
 

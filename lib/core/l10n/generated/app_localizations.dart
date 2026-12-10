@@ -2387,6 +2387,84 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{count} more taps to unlock developer tools'**
   String settingsDeveloperTaps(int count);
+
+  /// No description provided for @stateErrorTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Something went wrong'**
+  String get stateErrorTitle;
+
+  /// No description provided for @stateOfflineTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'No internet connection'**
+  String get stateOfflineTitle;
+
+  /// No description provided for @stateHelpCode.
+  ///
+  /// In en, this message translates to:
+  /// **'Help code: {code} • try again in a moment'**
+  String stateHelpCode(String code);
+
+  /// No description provided for @casesClearFilters.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear filters'**
+  String get casesClearFilters;
+
+  /// No description provided for @historyBrowseCases.
+  ///
+  /// In en, this message translates to:
+  /// **'Browse cases'**
+  String get historyBrowseCases;
+
+  /// No description provided for @offlineBanner.
+  ///
+  /// In en, this message translates to:
+  /// **'You are offline. Some things will not work until you reconnect.'**
+  String get offlineBanner;
+
+  /// No description provided for @updateTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Update Kheir to continue'**
+  String get updateTitle;
+
+  /// No description provided for @updateMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'This version is no longer supported. Please update to keep your donations and account safe.'**
+  String get updateMessage;
+
+  /// No description provided for @updateButton.
+  ///
+  /// In en, this message translates to:
+  /// **'Update now'**
+  String get updateButton;
+
+  /// No description provided for @updateVersion.
+  ///
+  /// In en, this message translates to:
+  /// **'Your version {current} • required {minimum}'**
+  String updateVersion(String current, String minimum);
+
+  /// No description provided for @sessionExpiredHeading.
+  ///
+  /// In en, this message translates to:
+  /// **'Your session has ended'**
+  String get sessionExpiredHeading;
+
+  /// No description provided for @sessionExpiredMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'For your security, please sign in again. Nothing was lost: your data and donations are safe.'**
+  String get sessionExpiredMessage;
+
+  /// No description provided for @sessionExpiredButton.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign in again'**
+  String get sessionExpiredButton;
 }
 
 class _AppLocalizationsDelegate

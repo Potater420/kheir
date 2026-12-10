@@ -3,16 +3,19 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
+import 'package:skeletonizer/skeletonizer.dart';
 
 import '../../../../core/l10n/generated/app_localizations.dart';
 import '../../../../core/router/app_router.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/utils/formatters.dart';
 import '../../../../core/utils/localized_messages.dart';
+import '../../../../core/widgets/empty_view.dart';
 import '../../../../core/widgets/error_view.dart';
 import '../../domain/entities/donation.dart';
 import '../bloc/donation_history/donation_history_cubit.dart';
 import '../payment_labels.dart';
+import '../skeleton_data.dart';
 import '../widgets/donation_widgets.dart';
 
 class DonationHistoryScreen extends StatelessWidget {
@@ -64,7 +67,6 @@ class DonationHistoryScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
     final theme = Theme.of(context);
-    final scheme = theme.colorScheme;
 
     return Scaffold(
       appBar: AppBar(
@@ -79,13 +81,30 @@ class DonationHistoryScreen extends StatelessWidget {
           builder: (context, state) {
             if (state.status == HistoryStatus.failure) {
               return ErrorView(
+                failure: state.failure,
                 message: failureMessage(l10n, state.failure!),
                 onRetry: () =>
                     unawaited(context.read<DonationHistoryCubit>().load()),
               );
             }
             if (state.status == HistoryStatus.loading && state.all.isEmpty) {
-              return const Center(child: CircularProgressIndicator());
+              return Skeletonizer(
+                child: IgnorePointer(
+                  child: ListView(
+                    padding: const EdgeInsets.all(AppSpacing.xl),
+                    children: [
+                      for (final donation in skeletonDonations)
+                        Padding(
+                          padding: const EdgeInsets.only(bottom: AppSpacing.l),
+                          child: _DonationTile(
+                            donation: donation,
+                            onTap: () {},
+                          ),
+                        ),
+                    ],
+                  ),
+                ),
+              );
             }
 
             final cubit = context.read<DonationHistoryCubit>();
@@ -129,27 +148,23 @@ class DonationHistoryScreen extends StatelessWidget {
                   ),
                   const SizedBox(height: AppSpacing.l),
                   if (visible.isEmpty)
-                    Padding(
-                      padding: const EdgeInsets.only(top: AppSpacing.xxl),
-                      child: Column(
-                        spacing: AppSpacing.s,
-                        children: [
-                          Icon(
-                            Icons.volunteer_activism_outlined,
-                            size: 48,
-                            color: scheme.onSurfaceVariant,
-                          ),
-                          Text(
-                            l10n.historyEmptyTitle,
-                            style: theme.textTheme.titleMedium,
-                          ),
-                          Text(
-                            l10n.historyEmptyMessage,
-                            textAlign: TextAlign.center,
-                            style: theme.textTheme.bodySmall,
-                          ),
-                        ],
-                      ),
+                    SizedBox(
+                      height: 360,
+                      child: state.all.isEmpty
+                          ? EmptyView(
+                              icon: Icons.volunteer_activism_outlined,
+                              title: l10n.historyEmptyTitle,
+                              message: l10n.historyEmptyMessage,
+                              actionLabel: l10n.historyBrowseCases,
+                              onAction: () => context.go(AppRoutes.cases),
+                            )
+                          : EmptyView(
+                              icon: Icons.filter_alt_off_outlined,
+                              title: l10n.casesEmptyTitle,
+                              message: l10n.casesEmptyMessage,
+                              actionLabel: l10n.casesClearFilters,
+                              onAction: () => cubit.setFilter(null),
+                            ),
                     )
                   else
                     for (final donation in visible)

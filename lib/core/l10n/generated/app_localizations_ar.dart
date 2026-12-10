@@ -1330,4 +1330,50 @@ class AppLocalizationsAr extends AppLocalizations {
   String settingsDeveloperTaps(int count) {
     return 'باقي $count ضغطات لتفعيل أدوات المطوّر';
   }
+
+  @override
+  String get stateErrorTitle => 'حصلت مشكلة بسيطة';
+
+  @override
+  String get stateOfflineTitle => 'مفيش اتصال بالإنترنت';
+
+  @override
+  String stateHelpCode(String code) {
+    return 'رمز المساعدة: $code • حاول بعد لحظات';
+  }
+
+  @override
+  String get casesClearFilters => 'مسح الفلاتر';
+
+  @override
+  String get historyBrowseCases => 'تصفح الحالات';
+
+  @override
+  String get offlineBanner =>
+      'إنت مش متصل بالإنترنت. ممكن حاجات ما تشتغلش لحد ما ترجع.';
+
+  @override
+  String get updateTitle => 'حدّث خير عشان تكمل';
+
+  @override
+  String get updateMessage =>
+      'النسخة دي مش مدعومة. حدّث التطبيق عشان تفضل تبرعاتك وحسابك آمنين.';
+
+  @override
+  String get updateButton => 'حدّث دلوقتي';
+
+  @override
+  String updateVersion(String current, String minimum) {
+    return 'نسختك $current • المطلوبة $minimum';
+  }
+
+  @override
+  String get sessionExpiredHeading => 'انتهت جلستك';
+
+  @override
+  String get sessionExpiredMessage =>
+      'لأمانك، سجّل الدخول تاني. ما ضاعش حاجة: بياناتك وتبرعاتك محفوظة.';
+
+  @override
+  String get sessionExpiredButton => 'سجّل الدخول تاني';
 }

@@ -1,3 +1,4 @@
+import 'package:firebase_remote_config/firebase_remote_config.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
@@ -7,6 +8,9 @@ import 'core/l10n/generated/app_localizations.dart';
 import 'core/network/session_events.dart';
 import 'core/router/app_router.dart';
 import 'core/theme/app_theme.dart';
+import 'core/update/update_gate.dart';
+import 'core/update/update_service.dart';
+import 'core/widgets/connectivity_banner.dart';
 import 'features/auth/presentation/bloc/auth_session/auth_session_cubit.dart';
 import 'features/settings/presentation/bloc/settings/settings_cubit.dart';
 
@@ -24,6 +28,10 @@ class _KheirAppState extends State<KheirApp> with WidgetsBindingObserver {
 
   /// Created once. A new router on every rebuild would reset navigation.
   final GoRouter _router = createRouter();
+
+  final UpdateService _updateService = UpdateService(
+    FirebaseRemoteConfig.instance,
+  );
 
   /// English is the default. Arabic is used when the device language is Arabic.
   static Locale _resolve(Locale device) {
@@ -82,6 +90,12 @@ class _KheirAppState extends State<KheirApp> with WidgetsBindingObserver {
             darkTheme: AppTheme.dark(locale),
             themeMode: settings.themeMode,
             routerConfig: _router,
+            // Above every screen: the force-update cover and the offline
+            // banner.
+            builder: (context, child) => UpdateGate(
+              service: _updateService,
+              child: ConnectivityBanner(child: child ?? const SizedBox()),
+            ),
           );
         },
       ),

@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
+import 'package:skeletonizer/skeletonizer.dart';
 
 import '../../../../core/l10n/generated/app_localizations.dart';
 import '../../../../core/router/app_router.dart';
@@ -14,6 +15,7 @@ import '../../../../core/widgets/error_view.dart';
 import '../../domain/entities/charity_case.dart';
 import '../bloc/case_detail/case_detail_cubit.dart';
 import '../case_labels.dart';
+import '../skeleton_data.dart';
 import '../widgets/case_widgets.dart';
 
 class CaseDetailScreen extends StatelessWidget {
@@ -88,13 +90,16 @@ class CaseDetailScreen extends StatelessWidget {
                   ),
                 ),
           body: switch (state.status) {
-            CaseDetailStatus.loading => const Center(
-              child: CircularProgressIndicator(),
-            ),
+            CaseDetailStatus.loading => Skeletonizer(
+                child: IgnorePointer(
+                  child: _Body(item: skeletonCases.first),
+                ),
+              ),
             CaseDetailStatus.failure => ErrorView(
-              message: failureMessage(l10n, state.failure!),
-              onRetry: () => unawaited(context.read<CaseDetailCubit>().load()),
-            ),
+                failure: state.failure,
+                message: failureMessage(l10n, state.failure!),
+                onRetry: () => unawaited(context.read<CaseDetailCubit>().load()),
+              ),
             CaseDetailStatus.loaded => _Body(item: item!),
           },
         );

@@ -1342,4 +1342,50 @@ class AppLocalizationsEn extends AppLocalizations {
   String settingsDeveloperTaps(int count) {
     return '$count more taps to unlock developer tools';
   }
+
+  @override
+  String get stateErrorTitle => 'Something went wrong';
+
+  @override
+  String get stateOfflineTitle => 'No internet connection';
+
+  @override
+  String stateHelpCode(String code) {
+    return 'Help code: $code • try again in a moment';
+  }
+
+  @override
+  String get casesClearFilters => 'Clear filters';
+
+  @override
+  String get historyBrowseCases => 'Browse cases';
+
+  @override
+  String get offlineBanner =>
+      'You are offline. Some things will not work until you reconnect.';
+
+  @override
+  String get updateTitle => 'Update Kheir to continue';
+
+  @override
+  String get updateMessage =>
+      'This version is no longer supported. Please update to keep your donations and account safe.';
+
+  @override
+  String get updateButton => 'Update now';
+
+  @override
+  String updateVersion(String current, String minimum) {
+    return 'Your version $current • required $minimum';
+  }
+
+  @override
+  String get sessionExpiredHeading => 'Your session has ended';
+
+  @override
+  String get sessionExpiredMessage =>
+      'For your security, please sign in again. Nothing was lost: your data and donations are safe.';
+
+  @override
+  String get sessionExpiredButton => 'Sign in again';
 }

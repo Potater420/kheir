@@ -7,14 +7,14 @@ import 'package:go_router/go_router.dart';
 import '../../../core/l10n/generated/app_localizations.dart';
 import '../../../core/push/push_service.dart';
 import '../../../core/router/app_router.dart';
-import '../../../core/theme/app_spacing.dart';
 import '../../assistant/presentation/bloc/assistant/assistant_cubit.dart';
 import '../../auth/presentation/bloc/auth_session/auth_session_cubit.dart';
 import '../../notifications/presentation/bloc/notifications/notifications_cubit.dart';
 import '../../notifications/presentation/push_mapping.dart';
 
 /// The frame around the five main tabs. It is also:
-///  - the session guard: if the session ends anywhere, it opens the login.
+///  - the session guard: if the session ends anywhere, it opens the login
+///    (or the session-expired screen, when the server ended it).
 ///  - the push handler: it asks for notification permission, shows messages
 ///    that arrive while the app is open, and opens the right screen when a
 ///    notification is tapped.
@@ -80,7 +80,7 @@ class _AppShellState extends State<AppShell> {
           duration: const Duration(seconds: 6),
           backgroundColor: scheme.primary,
           shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(AppRadius.m),
+            borderRadius: BorderRadius.circular(12),
           ),
           content: Column(
             mainAxisSize: MainAxisSize.min,
@@ -148,7 +148,9 @@ class _AppShellState extends State<AppShell> {
       listener: (context, state) {
         // Signed out: forget the chats saved on this phone.
         unawaited(context.read<AssistantCubit>().reset());
-        context.go(AppRoutes.login);
+        context.go(
+          state.expired ? AppRoutes.sessionExpired : AppRoutes.login,
+        );
       },
       child: Scaffold(
         body: navigationShell,

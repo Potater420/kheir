@@ -2,6 +2,7 @@ import 'dart:async';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:skeletonizer/skeletonizer.dart';
 
 import '../../../../core/l10n/generated/app_localizations.dart';
 import '../../../../core/theme/app_colors.dart';
@@ -14,6 +15,7 @@ import '../../../../core/widgets/primary_button.dart';
 import '../../domain/entities/donation.dart';
 import '../bloc/donation_detail/donation_detail_cubit.dart';
 import '../payment_labels.dart';
+import '../skeleton_data.dart';
 import '../widgets/donation_widgets.dart';
 
 class DonationDetailScreen extends StatelessWidget {
@@ -63,9 +65,13 @@ class DonationDetailScreen extends StatelessWidget {
                 ),
           body: SafeArea(
             child: switch (state.status) {
-              DonationDetailStatus.loading =>
-                const Center(child: CircularProgressIndicator()),
+              DonationDetailStatus.loading => Skeletonizer(
+                  child: IgnorePointer(
+                    child: _Body(donation: skeletonDonations.first),
+                  ),
+                ),
               DonationDetailStatus.failure => ErrorView(
+                  failure: state.failure,
                   message: failureMessage(l10n, state.failure!),
                   onRetry: () =>
                       unawaited(context.read<DonationDetailCubit>().load()),
