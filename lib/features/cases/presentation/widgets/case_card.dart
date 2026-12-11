@@ -5,6 +5,7 @@ import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/utils/formatters.dart';
 import '../../domain/entities/charity_case.dart';
 import '../case_labels.dart';
+import '../case_title_style.dart';
 import 'case_widgets.dart';
 
 /// A case in a list: category and city, status, title, progress and amounts.
@@ -54,7 +55,10 @@ class CaseCard extends StatelessWidget {
                 ],
               ),
               const SizedBox(height: AppSpacing.s),
-              Text(item.title, style: theme.textTheme.titleMedium),
+              Text(
+                item.title,
+                style: caseTitleStyle(context, theme.textTheme.titleMedium),
+              ),
               const SizedBox(height: AppSpacing.m),
               FundingProgress(value: item.progress),
               const SizedBox(height: AppSpacing.m),

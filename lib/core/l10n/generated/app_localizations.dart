@@ -521,7 +521,7 @@ abstract class AppLocalizations {
   /// No description provided for @homeUrgentTitle.
   ///
   /// In en, this message translates to:
-  /// **'Urgent needs, real hope'**
+  /// **'Urgent needs. Real hope.'**
   String get homeUrgentTitle;
 
   /// No description provided for @categoryAll.
@@ -2465,6 +2465,132 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Sign in again'**
   String get sessionExpiredButton;
+
+  /// No description provided for @filtersButton.
+  ///
+  /// In en, this message translates to:
+  /// **'Filters'**
+  String get filtersButton;
+
+  /// No description provided for @filtersCasesTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Filter cases'**
+  String get filtersCasesTitle;
+
+  /// No description provided for @filtersCategory.
+  ///
+  /// In en, this message translates to:
+  /// **'Category'**
+  String get filtersCategory;
+
+  /// No description provided for @filtersPriority.
+  ///
+  /// In en, this message translates to:
+  /// **'Priority'**
+  String get filtersPriority;
+
+  /// No description provided for @filtersAllCases.
+  ///
+  /// In en, this message translates to:
+  /// **'All cases'**
+  String get filtersAllCases;
+
+  /// No description provided for @filtersUrgentOnly.
+  ///
+  /// In en, this message translates to:
+  /// **'Urgent only'**
+  String get filtersUrgentOnly;
+
+  /// No description provided for @filtersFunding.
+  ///
+  /// In en, this message translates to:
+  /// **'Funding status'**
+  String get filtersFunding;
+
+  /// No description provided for @filtersActive.
+  ///
+  /// In en, this message translates to:
+  /// **'Active'**
+  String get filtersActive;
+
+  /// No description provided for @filtersMaxRemaining.
+  ///
+  /// In en, this message translates to:
+  /// **'Remaining amount up to'**
+  String get filtersMaxRemaining;
+
+  /// No description provided for @filtersAnyAmount.
+  ///
+  /// In en, this message translates to:
+  /// **'Any amount'**
+  String get filtersAnyAmount;
+
+  /// No description provided for @filtersShowResults.
+  ///
+  /// In en, this message translates to:
+  /// **'Show results'**
+  String get filtersShowResults;
+
+  /// No description provided for @filtersShowCases.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =0{No cases match} =1{Show 1 case} other{Show {count} cases}}'**
+  String filtersShowCases(int count);
+
+  /// No description provided for @filtersDonationsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Filter donations'**
+  String get filtersDonationsTitle;
+
+  /// No description provided for @filtersDonationStatus.
+  ///
+  /// In en, this message translates to:
+  /// **'Donation status'**
+  String get filtersDonationStatus;
+
+  /// No description provided for @filtersFromDate.
+  ///
+  /// In en, this message translates to:
+  /// **'From date'**
+  String get filtersFromDate;
+
+  /// No description provided for @filtersToDate.
+  ///
+  /// In en, this message translates to:
+  /// **'To date'**
+  String get filtersToDate;
+
+  /// No description provided for @filtersSelectDate.
+  ///
+  /// In en, this message translates to:
+  /// **'Select a date'**
+  String get filtersSelectDate;
+
+  /// No description provided for @filtersShowDonations.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =0{No donations match} =1{Show 1 donation} other{Show {count} donations}}'**
+  String filtersShowDonations(int count);
+
+  /// No description provided for @caseDonateLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Help complete this case'**
+  String get caseDonateLabel;
+
+  /// No description provided for @caseDonateCaption.
+  ///
+  /// In en, this message translates to:
+  /// **'{remaining} still needed'**
+  String caseDonateCaption(String remaining);
+
+  /// No description provided for @caseStoryTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'In their own words'**
+  String get caseStoryTitle;
 }
 
 class _AppLocalizationsDelegate

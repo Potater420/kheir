@@ -242,7 +242,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get homeAssistantPrompt => 'Ask: Where is my donation?';
 
   @override
-  String get homeUrgentTitle => 'Urgent needs, real hope';
+  String get homeUrgentTitle => 'Urgent needs. Real hope.';
 
   @override
   String get categoryAll => 'All';
@@ -1388,4 +1388,87 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get sessionExpiredButton => 'Sign in again';
+
+  @override
+  String get filtersButton => 'Filters';
+
+  @override
+  String get filtersCasesTitle => 'Filter cases';
+
+  @override
+  String get filtersCategory => 'Category';
+
+  @override
+  String get filtersPriority => 'Priority';
+
+  @override
+  String get filtersAllCases => 'All cases';
+
+  @override
+  String get filtersUrgentOnly => 'Urgent only';
+
+  @override
+  String get filtersFunding => 'Funding status';
+
+  @override
+  String get filtersActive => 'Active';
+
+  @override
+  String get filtersMaxRemaining => 'Remaining amount up to';
+
+  @override
+  String get filtersAnyAmount => 'Any amount';
+
+  @override
+  String get filtersShowResults => 'Show results';
+
+  @override
+  String filtersShowCases(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Show $count cases',
+      one: 'Show 1 case',
+      zero: 'No cases match',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get filtersDonationsTitle => 'Filter donations';
+
+  @override
+  String get filtersDonationStatus => 'Donation status';
+
+  @override
+  String get filtersFromDate => 'From date';
+
+  @override
+  String get filtersToDate => 'To date';
+
+  @override
+  String get filtersSelectDate => 'Select a date';
+
+  @override
+  String filtersShowDonations(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Show $count donations',
+      one: 'Show 1 donation',
+      zero: 'No donations match',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get caseDonateLabel => 'Help complete this case';
+
+  @override
+  String caseDonateCaption(String remaining) {
+    return '$remaining still needed';
+  }
+
+  @override
+  String get caseStoryTitle => 'In their own words';
 }
