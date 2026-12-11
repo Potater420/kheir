@@ -1,3 +1,4 @@
+import '../../domain/entities/case_filter.dart';
 import '../../domain/entities/charity_case.dart';
 import '../../domain/entities/impact_summary.dart';
 
@@ -9,6 +10,8 @@ abstract interface class CasesRemoteDataSource {
     CaseCategory? category,
     String query = '',
     bool urgentOnly = false,
+    CaseFunding? funding,
+    int? maxRemaining,
   });
 
   Future<CharityCase> getCase(String id);

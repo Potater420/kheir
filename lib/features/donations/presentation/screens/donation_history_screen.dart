@@ -16,51 +16,20 @@ import '../../domain/entities/donation.dart';
 import '../bloc/donation_history/donation_history_cubit.dart';
 import '../payment_labels.dart';
 import '../skeleton_data.dart';
+import '../widgets/donation_filter_sheet.dart';
 import '../widgets/donation_widgets.dart';
 
 class DonationHistoryScreen extends StatelessWidget {
   const DonationHistoryScreen({super.key});
 
-  Future<void> _pickFilter(BuildContext context) async {
+  Future<void> _openFilters(BuildContext context) async {
     final cubit = context.read<DonationHistoryCubit>();
-    final l10n = AppLocalizations.of(context);
-    final options = <DonationStatus?>[null, ...DonationStatus.values];
-
-    final picked = await showModalBottomSheet<({DonationStatus? value})>(
-      context: context,
-      builder: (sheetContext) {
-        return SafeArea(
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              Padding(
-                padding: const EdgeInsets.all(AppSpacing.l),
-                child: Text(
-                  l10n.historyFilterTitle,
-                  style: Theme.of(sheetContext).textTheme.titleMedium,
-                ),
-              ),
-              for (final option in options)
-                ListTile(
-                  title: Text(
-                    option == null
-                        ? l10n.historyAll
-                        : donationStatusLabel(l10n, option),
-                  ),
-                  trailing: option == cubit.state.filter
-                      ? Icon(
-                          Icons.check,
-                          color: Theme.of(sheetContext).colorScheme.primary,
-                        )
-                      : null,
-                  onTap: () => Navigator.of(sheetContext).pop((value: option)),
-                ),
-            ],
-          ),
-        );
-      },
+    final result = await showDonationFilterSheet(
+      context,
+      initial: cubit.state.filter,
+      countFor: cubit.countFor,
     );
-    if (picked != null) cubit.setFilter(picked.value);
+    if (result != null) cubit.applyFilter(result);
   }
 
   @override
@@ -125,16 +94,15 @@ class DonationHistoryScreen extends StatelessWidget {
                     children: [
                       _FilterChip(
                         label: l10n.historyAll,
-                        selected: state.filter == null,
-                        onTap: () => cubit.setFilter(null),
+                        selected: !state.filter.isActive,
+                        onTap: cubit.clearFilters,
                       ),
                       _FilterChip(
-                        label: state.filter == null
-                            ? l10n.historyFilterStatus
-                            : donationStatusLabel(l10n, state.filter!),
-                        selected: state.filter != null,
-                        trailing: Icons.keyboard_arrow_down,
-                        onTap: () => unawaited(_pickFilter(context)),
+                        label: l10n.filtersButton,
+                        count: state.filter.activeCount,
+                        selected: state.filter.isActive,
+                        trailing: Icons.tune,
+                        onTap: () => unawaited(_openFilters(context)),
                       ),
                     ],
                   ),
@@ -163,7 +131,7 @@ class DonationHistoryScreen extends StatelessWidget {
                               title: l10n.casesEmptyTitle,
                               message: l10n.casesEmptyMessage,
                               actionLabel: l10n.casesClearFilters,
-                              onAction: () => cubit.setFilter(null),
+                              onAction: cubit.clearFilters,
                             ),
                     )
                   else
@@ -195,12 +163,14 @@ class _FilterChip extends StatelessWidget {
     required this.selected,
     required this.onTap,
     this.trailing,
+    this.count = 0,
   });
 
   final String label;
   final bool selected;
   final VoidCallback onTap;
   final IconData? trailing;
+  final int count;
 
   @override
   Widget build(BuildContext context) {
@@ -224,7 +194,7 @@ class _FilterChip extends StatelessWidget {
             spacing: AppSpacing.xs,
             children: [
               Text(
-                label,
+                count > 0 ? '$label ($count)' : label,
                 style: theme.textTheme.labelMedium?.copyWith(color: foreground),
               ),
               if (trailing != null) Icon(trailing, size: 18, color: foreground),

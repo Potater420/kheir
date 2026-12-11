@@ -39,8 +39,7 @@ class DonationHistoryCubit extends Cubit<DonationHistoryState> {
     }
   }
 
-  /// null means "all donations".
-  void setFilter(DonationStatus? filter) {
+  void applyFilter(DonationFilter filter) {
     emit(
       DonationHistoryState(
         status: state.status,
@@ -48,5 +47,12 @@ class DonationHistoryCubit extends Cubit<DonationHistoryState> {
         filter: filter,
       ),
     );
+  }
+
+  void clearFilters() => applyFilter(const DonationFilter());
+
+  /// How many donations a filter would show, for the "Show" button.
+  int countFor(DonationFilter filter) {
+    return state.all.where(filter.allows).length;
   }
 }

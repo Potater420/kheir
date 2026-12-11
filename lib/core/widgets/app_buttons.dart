@@ -12,16 +12,56 @@ ButtonStyle _base(BuildContext context) {
   );
 }
 
-/// The amber "donate" button. Its text is dark brown, never white.
+/// The text inside a button. Arabic letters sit a little high in their line,
+/// so in Arabic the text is moved down by about 2px to look centered. An
+/// optional [caption] adds a smaller second line.
+class ButtonLabel extends StatelessWidget {
+  const ButtonLabel(this.text, {super.key, this.caption});
+
+  final String text;
+  final String? caption;
+
+  /// Padding on top; the text moves down by half of it. Tune if needed.
+  static const double _arabicTopPadding = 4;
+
+  @override
+  Widget build(BuildContext context) {
+    final isArabic = Localizations.localeOf(context).languageCode == 'ar';
+    final theme = Theme.of(context);
+
+    return Padding(
+      padding: EdgeInsets.only(top: isArabic ? _arabicTopPadding : 0),
+      child: caption == null
+          ? Text(text)
+          : Column(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                Text(text),
+                Text(
+                  caption!,
+                  style: theme.textTheme.labelSmall?.copyWith(
+                    fontWeight: FontWeight.w400,
+                  ),
+                ),
+              ],
+            ),
+    );
+  }
+}
+
+/// The amber "donate" button. Its text is dark brown, never white. With a
+/// [caption] it is taller and shows a second line.
 class DonateButton extends StatelessWidget {
   const DonateButton({
     required this.label,
     required this.onPressed,
     super.key,
+    this.caption,
     this.isLoading = false,
   });
 
   final String label;
+  final String? caption;
   final VoidCallback? onPressed;
   final bool isLoading;
 
@@ -30,7 +70,7 @@ class DonateButton extends StatelessWidget {
     final scheme = Theme.of(context).colorScheme;
     return SizedBox(
       width: double.infinity,
-      height: 52,
+      height: caption == null ? 52 : 64,
       child: FilledButton(
         onPressed: isLoading ? null : onPressed,
         style: _base(context).copyWith(
@@ -49,7 +89,7 @@ class DonateButton extends StatelessWidget {
                   color: scheme.onSecondary,
                 ),
               )
-            : Text(label),
+            : ButtonLabel(label, caption: caption),
       ),
     );
   }
@@ -76,9 +116,9 @@ class SecondaryButton extends StatelessWidget {
         onPressed: onPressed,
         style: _base(context).copyWith(
           backgroundColor: WidgetStatePropertyAll(scheme.primaryContainer),
-          foregroundColor: WidgetStatePropertyAll(scheme.primary),
+          foregroundColor: WidgetStatePropertyAll(scheme.onPrimaryContainer),
         ),
-        child: Text(label),
+        child: ButtonLabel(label),
       ),
     );
   }
@@ -86,7 +126,11 @@ class SecondaryButton extends StatelessWidget {
 
 /// A text-only button for the least important action on a screen.
 class GhostButton extends StatelessWidget {
-  const GhostButton({required this.label, required this.onPressed, super.key});
+  const GhostButton({
+    required this.label,
+    required this.onPressed,
+    super.key,
+  });
 
   final String label;
   final VoidCallback? onPressed;
@@ -103,7 +147,7 @@ class GhostButton extends StatelessWidget {
           foregroundColor: theme.colorScheme.primary,
           textStyle: theme.textTheme.labelLarge,
         ),
-        child: Text(label),
+        child: ButtonLabel(label),
       ),
     );
   }
@@ -146,7 +190,7 @@ class DangerButton extends StatelessWidget {
                   color: scheme.onError,
                 ),
               )
-            : Text(label),
+            : ButtonLabel(label),
       ),
     );
   }

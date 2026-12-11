@@ -16,6 +16,7 @@ import '../bloc/cases/cases_cubit.dart';
 import '../case_labels.dart';
 import '../skeleton_data.dart';
 import '../widgets/case_card.dart';
+import '../widgets/case_filter_sheet.dart';
 import '../widgets/case_widgets.dart';
 
 class CasesScreen extends StatefulWidget {
@@ -36,12 +37,21 @@ class _CasesScreenState extends State<CasesScreen> {
     super.dispose();
   }
 
-  /// Clears the search text and the category.
-  void _clearFilters(CasesCubit cubit) {
+  /// Clears the search text and every filter.
+  void _clearAll(CasesCubit cubit) {
     _debounce?.cancel();
     _searchController.clear();
     unawaited(cubit.setQuery(''));
-    unawaited(cubit.setCategory(null));
+    unawaited(cubit.clearFilters());
+  }
+
+  Future<void> _openFilters(CasesCubit cubit) async {
+    final result = await showCaseFilterSheet(
+      context,
+      initial: cubit.state.filter,
+      countFor: cubit.previewCount,
+    );
+    if (result != null) await cubit.applyFilter(result);
   }
 
   @override
@@ -89,6 +99,19 @@ class _CasesScreenState extends State<CasesScreen> {
                 decoration: InputDecoration(
                   hintText: l10n.casesSearchHint,
                   prefixIcon: const Icon(Icons.search),
+                  suffixIcon: BlocBuilder<CasesCubit, CasesState>(
+                    buildWhen: (previous, current) =>
+                        previous.filter != current.filter,
+                    builder: (context, state) => IconButton(
+                      tooltip: l10n.filtersButton,
+                      onPressed: () => unawaited(_openFilters(cubit)),
+                      icon: Badge(
+                        isLabelVisible: state.filter.isActive,
+                        label: Text('${state.filter.activeCount}'),
+                        child: const Icon(Icons.tune),
+                      ),
+                    ),
+                  ),
                   filled: true,
                   fillColor: scheme.surface,
                   border: searchBorder(),
@@ -181,7 +204,7 @@ class _CasesScreenState extends State<CasesScreen> {
                       title: l10n.casesEmptyTitle,
                       message: l10n.casesEmptyMessage,
                       actionLabel: l10n.casesClearFilters,
-                      onAction: () => _clearFilters(cubit),
+                      onAction: () => _clearAll(cubit),
                     );
                   }
                   return RefreshIndicator(

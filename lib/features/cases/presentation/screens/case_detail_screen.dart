@@ -11,10 +11,12 @@ import '../../../../core/theme/app_colors.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/utils/formatters.dart';
 import '../../../../core/utils/localized_messages.dart';
+import '../../../../core/widgets/app_buttons.dart';
 import '../../../../core/widgets/error_view.dart';
 import '../../domain/entities/charity_case.dart';
 import '../bloc/case_detail/case_detail_cubit.dart';
 import '../case_labels.dart';
+import '../case_title_style.dart';
 import '../skeleton_data.dart';
 import '../widgets/case_widgets.dart';
 
@@ -47,29 +49,12 @@ class CaseDetailScreen extends StatelessWidget {
                       vertical: AppSpacing.m,
                     ),
                     child: item.acceptsDonations
-                        ? SizedBox(
-                            height: 52,
-                            child: FilledButton(
-                              style: FilledButton.styleFrom(
-                                backgroundColor: scheme.secondary,
-                                foregroundColor: scheme.onSecondary,
-                                shape: RoundedRectangleBorder(
-                                  borderRadius: BorderRadius.circular(
-                                    AppRadius.m,
-                                  ),
-                                ),
-                                textStyle: theme.textTheme.labelLarge,
-                              ),
-                              onPressed: () => unawaited(
-                                context.push(
-                                  AppRoutes.donatePath(item.id),
-                                  extra: item,
-                                ),
-                              ),
-                              child: Text(
-                                l10n.caseDonateNow(
-                                  formatEgp(context, item.remaining),
-                                ),
+                        ? DonateButton(
+                            label: l10n.caseDonateLabel,
+                            onPressed: () => unawaited(
+                              context.push(
+                                AppRoutes.donatePath(item.id),
+                                extra: item,
                               ),
                             ),
                           )
@@ -141,7 +126,7 @@ class _Body extends StatelessWidget {
               child: Icon(
                 categoryIcon(item.category),
                 size: 64,
-                color: scheme.primary,
+                color: scheme.onPrimaryContainer,
               ),
             ),
           ),
@@ -158,19 +143,26 @@ class _Body extends StatelessWidget {
             child: Row(
               mainAxisSize: MainAxisSize.min,
               children: [
-                Icon(Icons.verified_outlined, size: 18, color: scheme.primary),
+                Icon(
+                  Icons.verified_outlined,
+                  size: 18,
+                  color: scheme.onPrimaryContainer,
+                ),
                 const SizedBox(width: AppSpacing.xs),
                 Text(
                   l10n.caseVerifiedBadge,
                   style: theme.textTheme.labelMedium?.copyWith(
-                    color: scheme.primary,
+                    color: scheme.onPrimaryContainer,
                   ),
                 ),
               ],
             ),
           ),
           const SizedBox(height: AppSpacing.l),
-          Text(item.title, style: theme.textTheme.headlineSmall),
+          Text(
+            item.title,
+            style: caseTitleStyle(context, theme.textTheme.headlineSmall),
+          ),
           const SizedBox(height: AppSpacing.s),
           Row(
             children: [
@@ -233,6 +225,39 @@ class _Body extends StatelessWidget {
               color: scheme.onSurfaceVariant,
             ),
           ),
+          // The case in the beneficiary's own words.
+          if (item.story.isNotEmpty) ...[
+            const SizedBox(height: AppSpacing.xl),
+            Text(l10n.caseStoryTitle, style: theme.textTheme.titleMedium),
+            const SizedBox(height: AppSpacing.m),
+            Container(
+              width: double.infinity,
+              padding: const EdgeInsets.all(AppSpacing.l),
+              decoration: BoxDecoration(
+                color: scheme.surface,
+                borderRadius: BorderRadius.circular(AppRadius.l),
+                border: Border.all(color: scheme.outline),
+              ),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                spacing: AppSpacing.m,
+                children: [
+                  Icon(Icons.format_quote, size: 28, color: scheme.primary),
+                  Text(
+                    item.story,
+                    style: theme.textTheme.bodyMedium?.copyWith(height: 1.6),
+                  ),
+                  if (item.storyAuthor.isNotEmpty)
+                    Text(
+                      '— ${item.storyAuthor}',
+                      style: theme.textTheme.labelMedium?.copyWith(
+                        color: scheme.onSurfaceVariant,
+                      ),
+                    ),
+                ],
+              ),
+            ),
+          ],
           if (item.updates.isNotEmpty) ...[
             const SizedBox(height: AppSpacing.xl),
             Text(l10n.caseUpdatesTitle, style: theme.textTheme.titleMedium),

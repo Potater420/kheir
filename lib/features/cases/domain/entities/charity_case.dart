@@ -28,6 +28,8 @@ class CharityCase extends Equatable {
     required this.targetAmount,
     required this.raisedAmount,
     this.updates = const [],
+    this.story = '',
+    this.storyAuthor = '',
   });
 
   final String id;
@@ -40,6 +42,12 @@ class CharityCase extends Equatable {
   final int targetAmount;
   final int raisedAmount;
   final List<CaseUpdate> updates;
+
+  /// The case in the beneficiary's own words (first person), with who wrote
+  /// it. Empty when there is none. With the real backend this must come from
+  /// the beneficiary, with their consent.
+  final String story;
+  final String storyAuthor;
 
   int get remaining {
     final left = targetAmount - raisedAmount;
@@ -69,5 +77,7 @@ class CharityCase extends Equatable {
         targetAmount,
         raisedAmount,
         updates,
+        story,
+        storyAuthor,
       ];
 }

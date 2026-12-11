@@ -238,7 +238,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get homeAssistantPrompt => 'اسأل: فين تبرعي؟';
 
   @override
-  String get homeUrgentTitle => 'حالات محتاجة دعمك دلوقتي';
+  String get homeUrgentTitle => 'احتياج عاجل. أمل حقيقي.';
 
   @override
   String get categoryAll => 'الكل';
@@ -1376,4 +1376,93 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get sessionExpiredButton => 'سجّل الدخول تاني';
+
+  @override
+  String get filtersButton => 'فلاتر';
+
+  @override
+  String get filtersCasesTitle => 'فلترة الحالات';
+
+  @override
+  String get filtersCategory => 'الفئة';
+
+  @override
+  String get filtersPriority => 'الأولوية';
+
+  @override
+  String get filtersAllCases => 'كل الحالات';
+
+  @override
+  String get filtersUrgentOnly => 'عاجلة فقط';
+
+  @override
+  String get filtersFunding => 'حالة التمويل';
+
+  @override
+  String get filtersActive => 'نشطة';
+
+  @override
+  String get filtersMaxRemaining => 'المبلغ المتبقي حتى';
+
+  @override
+  String get filtersAnyAmount => 'أي مبلغ';
+
+  @override
+  String get filtersShowResults => 'عرض النتائج';
+
+  @override
+  String filtersShowCases(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'عرض $count حالة',
+      many: 'عرض $count حالة',
+      few: 'عرض $count حالات',
+      two: 'عرض حالتين',
+      one: 'عرض حالة واحدة',
+      zero: 'مفيش حالات مطابقة',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get filtersDonationsTitle => 'فلترة التبرعات';
+
+  @override
+  String get filtersDonationStatus => 'حالة التبرع';
+
+  @override
+  String get filtersFromDate => 'من تاريخ';
+
+  @override
+  String get filtersToDate => 'إلى تاريخ';
+
+  @override
+  String get filtersSelectDate => 'اختار تاريخ';
+
+  @override
+  String filtersShowDonations(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'عرض $count تبرع',
+      many: 'عرض $count تبرعًا',
+      few: 'عرض $count تبرعات',
+      two: 'عرض تبرعين',
+      one: 'عرض تبرع واحد',
+      zero: 'مفيش تبرعات مطابقة',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get caseDonateLabel => 'ساهم في إكمال الحالة';
+
+  @override
+  String caseDonateCaption(String remaining) {
+    return 'لسه محتاجة $remaining';
+  }
+
+  @override
+  String get caseStoryTitle => 'على لسان صاحب الحالة';
 }

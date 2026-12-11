@@ -111,7 +111,7 @@
     }
   },
   "homeAssistantPrompt": "Ask: Where is my donation?",
-  "homeUrgentTitle": "Urgent needs, real hope",
+  "homeUrgentTitle": "Urgent needs. Real hope.",
   "categoryAll": "All",
   "categoryHealth": "Health",
   "categoryEducation": "Education",
@@ -760,5 +760,41 @@
   },
   "sessionExpiredHeading": "Your session has ended",
   "sessionExpiredMessage": "For your security, please sign in again. Nothing was lost: your data and donations are safe.",
-  "sessionExpiredButton": "Sign in again"
+  "sessionExpiredButton": "Sign in again",
+    "filtersButton": "Filters",
+  "filtersCasesTitle": "Filter cases",
+  "filtersCategory": "Category",
+  "filtersPriority": "Priority",
+  "filtersAllCases": "All cases",
+  "filtersUrgentOnly": "Urgent only",
+  "filtersFunding": "Funding status",
+  "filtersActive": "Active",
+  "filtersMaxRemaining": "Remaining amount up to",
+  "filtersAnyAmount": "Any amount",
+  "filtersShowResults": "Show results",
+  "filtersShowCases": "{count, plural, =0{No cases match} =1{Show 1 case} other{Show {count} cases}}",
+  "@filtersShowCases": {
+    "placeholders": {
+      "count": {"type": "int"}
+    }
+  },
+  "filtersDonationsTitle": "Filter donations",
+  "filtersDonationStatus": "Donation status",
+  "filtersFromDate": "From date",
+  "filtersToDate": "To date",
+  "filtersSelectDate": "Select a date",
+  "filtersShowDonations": "{count, plural, =0{No donations match} =1{Show 1 donation} other{Show {count} donations}}",
+  "@filtersShowDonations": {
+    "placeholders": {
+      "count": {"type": "int"}
+    }
+  },
+  "caseDonateLabel": "Help complete this case",
+  "caseDonateCaption": "{remaining} still needed",
+  "@caseDonateCaption": {
+    "placeholders": {
+      "remaining": {"type": "String"}
+    }
+  },
+  "caseStoryTitle": "In their own words"
 }

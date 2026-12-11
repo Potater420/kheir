@@ -6,19 +6,20 @@ class CasesState extends Equatable {
   const CasesState({
     this.status = CasesStatus.loading,
     this.cases = const [],
-    this.category,
+    this.filter = const CaseFilter(),
     this.query = '',
     this.failure,
   });
 
   final CasesStatus status;
   final List<CharityCase> cases;
-
-  /// null means "All".
-  final CaseCategory? category;
+  final CaseFilter filter;
   final String query;
   final Failure? failure;
 
+  /// null means "All".
+  CaseCategory? get category => filter.category;
+
   @override
-  List<Object?> get props => [status, cases, category, query, failure];
+  List<Object?> get props => [status, cases, filter, query, failure];
 }

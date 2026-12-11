@@ -1,5 +1,6 @@
 import '../../../../core/error/failure_exception.dart';
 import '../../../../core/utils/results.dart';
+import '../../domain/entities/case_filter.dart';
 import '../../domain/entities/charity_case.dart';
 import '../../domain/entities/impact_summary.dart';
 import '../../domain/repositories/cases_repository.dart';
@@ -15,12 +16,16 @@ class CasesRepositoryImpl implements CasesRepository {
     CaseCategory? category,
     String query = '',
     bool urgentOnly = false,
+    CaseFunding? funding,
+    int? maxRemaining,
   }) {
     return _guard(
       () => _remote.getCases(
         category: category,
         query: query,
         urgentOnly: urgentOnly,
+        funding: funding,
+        maxRemaining: maxRemaining,
       ),
     );
   }

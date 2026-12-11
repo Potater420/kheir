@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../theme/app_spacing.dart';
+import 'app_buttons.dart';
 
 /// The full-width brand button. While [isLoading] it shows a spinner
 /// and ignores taps.
@@ -42,7 +43,7 @@ class PrimaryButton extends StatelessWidget {
                   color: scheme.onPrimary,
                 ),
               )
-            : Text(label),
+            : ButtonLabel(label),
       ),
     );
   }
