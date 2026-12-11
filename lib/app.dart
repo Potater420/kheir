@@ -11,6 +11,7 @@ import 'core/theme/app_theme.dart';
 import 'core/update/update_gate.dart';
 import 'core/update/update_service.dart';
 import 'core/widgets/connectivity_banner.dart';
+import 'core/widgets/skeleton_theme.dart';
 import 'features/auth/presentation/bloc/auth_session/auth_session_cubit.dart';
 import 'features/settings/presentation/bloc/settings/settings_cubit.dart';
 
@@ -57,7 +58,9 @@ class _KheirAppState extends State<KheirApp> with WidgetsBindingObserver {
   @override
   void didChangeLocales(List<Locale>? locales) {
     setState(() {
-      _deviceLocale = _resolve(WidgetsBinding.instance.platformDispatcher.locale);
+      _deviceLocale = _resolve(
+        WidgetsBinding.instance.platformDispatcher.locale,
+      );
     });
   }
 
@@ -90,11 +93,13 @@ class _KheirAppState extends State<KheirApp> with WidgetsBindingObserver {
             darkTheme: AppTheme.dark(locale),
             themeMode: settings.themeMode,
             routerConfig: _router,
-            // Above every screen: the force-update cover and the offline
-            // banner.
+            // Above every screen: the force-update cover, the offline
+            // banner and the loading-skeleton look.
             builder: (context, child) => UpdateGate(
               service: _updateService,
-              child: ConnectivityBanner(child: child ?? const SizedBox()),
+              child: ConnectivityBanner(
+                child: SkeletonTheme(child: child ?? const SizedBox()),
+              ),
             ),
           );
         },

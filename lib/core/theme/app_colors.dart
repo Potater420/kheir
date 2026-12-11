@@ -38,4 +38,10 @@ abstract final class AppColors {
   static const Color darkTextSecondary = Color(0xFFB4CCC4);
   // Read from the Figma dark screens (border/default).
   static const Color darkBorder = Color(0xFF35514B);
+  
+    // Loading skeletons: a slow pulse between these two tones.
+  static const Color skeletonBase = Color(0xFFE4EDEA);
+  static const Color skeletonHighlight = Color(0xFFF2F7F5);
+  static const Color darkSkeletonBase = Color(0xFF24443F);
+  static const Color darkSkeletonHighlight = Color(0xFF2E5650);
 }
