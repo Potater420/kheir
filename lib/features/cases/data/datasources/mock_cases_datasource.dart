@@ -11,9 +11,8 @@ import 'cases_remote_datasource.dart';
 class MockCasesDataSource implements CasesRemoteDataSource {
   const MockCasesDataSource();
 
-  Future<void> _latency() => Future<void>.delayed(
-        const Duration(milliseconds: 500),
-      );
+  Future<void> _latency() =>
+      Future<void>.delayed(const Duration(milliseconds: 500));
 
   @override
   Future<List<CharityCase>> getCases({
@@ -23,20 +22,21 @@ class MockCasesDataSource implements CasesRemoteDataSource {
   }) async {
     await _latency();
     final text = query.trim().toLowerCase();
-    final result = _build().where((item) {
-      if (category != null && item.category != category) return false;
-      if (urgentOnly && item.status != CaseStatus.urgent) return false;
-      if (text.isNotEmpty &&
-          !'${item.title} ${item.city}'.toLowerCase().contains(text)) {
-        return false;
-      }
-      return true;
-    }).toList()
-      ..sort((a, b) {
-        final urgent = (b.status == CaseStatus.urgent ? 1 : 0) -
-            (a.status == CaseStatus.urgent ? 1 : 0);
-        return urgent != 0 ? urgent : b.remaining.compareTo(a.remaining);
-      });
+    final result =
+        _build().where((item) {
+          if (category != null && item.category != category) return false;
+          if (urgentOnly && item.status != CaseStatus.urgent) return false;
+          if (text.isNotEmpty &&
+              !'${item.title} ${item.city}'.toLowerCase().contains(text)) {
+            return false;
+          }
+          return true;
+        }).toList()..sort((a, b) {
+          final urgent =
+              (b.status == CaseStatus.urgent ? 1 : 0) -
+              (a.status == CaseStatus.urgent ? 1 : 0);
+          return urgent != 0 ? urgent : b.remaining.compareTo(a.remaining);
+        });
     return result;
   }
 
@@ -87,7 +87,10 @@ class MockCasesDataSource implements CasesRemoteDataSource {
           ),
           CaseUpdate(
             date: DateTime(2026, 11, 27),
-            text: t('Donations opened for this case', 'فتح باب التبرعات للحالة'),
+            text: t(
+              'Donations opened for this case',
+              'فتح باب التبرعات للحالة',
+            ),
           ),
         ],
       ),
@@ -114,10 +117,7 @@ class MockCasesDataSource implements CasesRemoteDataSource {
       CharityCase(
         id: '3',
         code: 'C-1042',
-        title: t(
-          'School fees for three siblings',
-          'مصاريف مدرسة لثلاثة إخوة',
-        ),
+        title: t('School fees for three siblings', 'مصاريف مدرسة لثلاثة إخوة'),
         description: t(
           'Three siblings are at risk of leaving school because their family '
               'cannot cover this year\'s fees and supplies.',
