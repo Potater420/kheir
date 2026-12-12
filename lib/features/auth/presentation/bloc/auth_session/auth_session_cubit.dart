@@ -10,9 +10,10 @@ import '../../../domain/usecases/logout_user.dart';
 
 part 'auth_session_state.dart';
 
-/// Knows whether someone is signed in. Lives for the whole app, so any
-/// screen can read it (the splash checks it, the profile signs out).
-/// It also reacts when the network layer reports the session is over.
+/// Knows whether someone is signed in. Not signed in means "guest": the
+/// person can browse, and is asked to sign in when they try to donate.
+/// Lives for the whole app, so any screen can read it. It also reacts when
+/// the network layer reports the session is over.
 class AuthSessionCubit extends Cubit<AuthSessionState> {
   AuthSessionCubit({
     required this._getCurrentUser,
@@ -33,6 +34,21 @@ class AuthSessionCubit extends Cubit<AuthSessionState> {
   final GetCurrentUser _getCurrentUser;
   final LogoutUser _logoutUser;
   late final StreamSubscription<void> _expiredSubscription;
+
+  String? _returnTo;
+
+  bool get isSignedIn => state.status == AuthSessionStatus.authenticated;
+
+  /// Remembers the screen to open after the person signs in or signs up, for
+  /// example the case they wanted to donate to.
+  void setReturnTo(String? location) => _returnTo = location;
+
+  /// Gives back (and forgets) the remembered screen.
+  String? takeReturnTo() {
+    final location = _returnTo;
+    _returnTo = null;
+    return location;
+  }
 
   /// Called once at startup (by the splash screen).
   Future<void> checkSession() async {

@@ -37,6 +37,7 @@ import '../../features/donations/presentation/screens/donation_flow_screen.dart'
 import '../../features/donations/presentation/screens/donation_history_screen.dart';
 import '../../features/notifications/presentation/bloc/notifications/notifications_cubit.dart';
 import '../../features/notifications/presentation/screens/notifications_screen.dart';
+import '../../features/onboarding/presentation/screens/onboarding_screen.dart';
 import '../../features/profile/presentation/bloc/account_actions/account_actions_cubit.dart';
 import '../../features/profile/presentation/bloc/profile/profile_cubit.dart';
 import '../../features/profile/presentation/screens/edit_profile_screen.dart';
@@ -51,10 +52,12 @@ import '../../features/splash/presentation/screens/splash_screen.dart';
 import '../di/injection_container.dart';
 import '../diagnostics/diagnostics_service.dart';
 import '../push/push_service.dart';
+import '../storage/preferences_storage.dart';
 
 /// Every screen address in one place, so nobody types a path by hand.
 abstract final class AppRoutes {
   static const String splash = '/';
+  static const String onboarding = '/onboarding';
   static const String login = '/login';
   static const String register = '/register';
   static const String verifyEmail = '/verify-email';
@@ -110,6 +113,11 @@ GoRouter createRouter() {
       GoRoute(
         path: AppRoutes.splash,
         builder: (context, state) => const SplashScreen(),
+      ),
+      GoRoute(
+        path: AppRoutes.onboarding,
+        builder: (context, state) =>
+            OnboardingScreen(preferences: sl<PreferencesStorage>()),
       ),
       GoRoute(
         path: AppRoutes.login,

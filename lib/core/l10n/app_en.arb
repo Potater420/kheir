@@ -796,5 +796,27 @@
       "remaining": {"type": "String"}
     }
   },
-  "caseStoryTitle": "In their own words"
+  "caseStoryTitle": "In their own words",
+    "guestBrowse": "Browse without an account",
+  "guestGateTitle": "Sign in to continue",
+  "guestGateMessage": "Create a free account or log in to donate. Browsing cases never needs an account.",
+  "guestNotNow": "Not now",
+  "guestCardTitle": "Be part of the story",
+  "guestCardMessage": "Create an account to donate, follow every donation and see your impact.",
+  "guestProfileTitle": "Join Kheir",
+  "homeGreetingGuest": "Welcome to Kheir",
+  "assistantGuestDonation": "To see your donations you need to sign in first. I can still help you find a case.",
+  "assistantSignIn": "Sign in or create an account",
+  "onboardingWelcome": "Welcome to Kheir",
+  "onboardingSkip": "Skip",
+  "onboardingNext": "Next",
+  "onboardingCaption1": "A verified case.. and new hope",
+  "onboardingTitle1": "Good is closer than you think",
+  "onboardingBody1": "Cases verified by trusted charities. Pick a cause close to your heart and start a story of good.",
+  "onboardingCaption2": "Your kheir is in safe hands",
+  "onboardingTitle2": "Give safely.. and relax",
+  "onboardingBody2": "Secure payment methods and clear details for every case. Your card details are never stored with us.",
+  "onboardingCaption3": "Every donation.. a story that continues",
+  "onboardingTitle3": "See the impact of every contribution",
+  "onboardingBody3": "From your first donation until the support arrives, follow every step and see how you changed someone's life."
 }

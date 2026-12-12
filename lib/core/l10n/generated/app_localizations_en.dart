@@ -1471,4 +1471,76 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get caseStoryTitle => 'In their own words';
+
+  @override
+  String get guestBrowse => 'Browse without an account';
+
+  @override
+  String get guestGateTitle => 'Sign in to continue';
+
+  @override
+  String get guestGateMessage =>
+      'Create a free account or log in to donate. Browsing cases never needs an account.';
+
+  @override
+  String get guestNotNow => 'Not now';
+
+  @override
+  String get guestCardTitle => 'Be part of the story';
+
+  @override
+  String get guestCardMessage =>
+      'Create an account to donate, follow every donation and see your impact.';
+
+  @override
+  String get guestProfileTitle => 'Join Kheir';
+
+  @override
+  String get homeGreetingGuest => 'Welcome to Kheir';
+
+  @override
+  String get assistantGuestDonation =>
+      'To see your donations you need to sign in first. I can still help you find a case.';
+
+  @override
+  String get assistantSignIn => 'Sign in or create an account';
+
+  @override
+  String get onboardingWelcome => 'Welcome to Kheir';
+
+  @override
+  String get onboardingSkip => 'Skip';
+
+  @override
+  String get onboardingNext => 'Next';
+
+  @override
+  String get onboardingCaption1 => 'A verified case.. and new hope';
+
+  @override
+  String get onboardingTitle1 => 'Good is closer than you think';
+
+  @override
+  String get onboardingBody1 =>
+      'Cases verified by trusted charities. Pick a cause close to your heart and start a story of good.';
+
+  @override
+  String get onboardingCaption2 => 'Your kheir is in safe hands';
+
+  @override
+  String get onboardingTitle2 => 'Give safely.. and relax';
+
+  @override
+  String get onboardingBody2 =>
+      'Secure payment methods and clear details for every case. Your card details are never stored with us.';
+
+  @override
+  String get onboardingCaption3 => 'Every donation.. a story that continues';
+
+  @override
+  String get onboardingTitle3 => 'See the impact of every contribution';
+
+  @override
+  String get onboardingBody3 =>
+      'From your first donation until the support arrives, follow every step and see how you changed someone\'s life.';
 }

@@ -13,6 +13,7 @@ import '../../../../core/utils/formatters.dart';
 import '../../../../core/utils/localized_messages.dart';
 import '../../../../core/widgets/app_buttons.dart';
 import '../../../../core/widgets/error_view.dart';
+import '../../../auth/presentation/require_account.dart';
 import '../../domain/entities/charity_case.dart';
 import '../bloc/case_detail/case_detail_cubit.dart';
 import '../case_labels.dart';
@@ -22,6 +23,17 @@ import '../widgets/case_widgets.dart';
 
 class CaseDetailScreen extends StatelessWidget {
   const CaseDetailScreen({super.key});
+
+  /// Guests are asked to sign in first, and come back to this case after.
+  Future<void> _donate(BuildContext context, CharityCase item) async {
+    final router = GoRouter.of(context);
+    final allowed = await requireAccount(
+      context,
+      returnTo: AppRoutes.caseDetailPath(item.id),
+    );
+    if (!allowed) return;
+    unawaited(router.push<void>(AppRoutes.donatePath(item.id), extra: item));
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -51,12 +63,7 @@ class CaseDetailScreen extends StatelessWidget {
                     child: item.acceptsDonations
                         ? DonateButton(
                             label: l10n.caseDonateLabel,
-                            onPressed: () => unawaited(
-                              context.push(
-                                AppRoutes.donatePath(item.id),
-                                extra: item,
-                              ),
-                            ),
+                            onPressed: () => unawaited(_donate(context, item)),
                           )
                         : Padding(
                             padding: const EdgeInsets.symmetric(

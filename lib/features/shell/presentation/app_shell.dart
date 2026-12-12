@@ -13,11 +13,13 @@ import '../../notifications/presentation/bloc/notifications/notifications_cubit.
 import '../../notifications/presentation/push_mapping.dart';
 
 /// The frame around the five main tabs. It is also:
-///  - the session guard: if the session ends anywhere, it opens the login
-///    (or the session-expired screen, when the server ended it).
+///  - the session guard: if a signed-in session ends, it opens the guest
+///    home (after "Log out") or the session-expired screen (when the server
+///    ended it).
 ///  - the push handler: it asks for notification permission, shows messages
 ///    that arrive while the app is open, and opens the right screen when a
-///    notification is tapped.
+///    notification is tapped. Guests have no notifications, so this only
+///    runs for signed-in people.
 class AppShell extends StatefulWidget {
   const AppShell({
     required this.navigationShell,
@@ -38,14 +40,17 @@ class _AppShellState extends State<AppShell> {
   @override
   void initState() {
     super.initState();
-    // The bell on Home needs the unread count as soon as the tabs open.
-    unawaited(context.read<NotificationsCubit>().load());
+    final signedIn = context.read<AuthSessionCubit>().isSignedIn;
     unawaited(context.read<AssistantCubit>().init());
 
-    _subscriptions
-      ..add(widget.push.foreground.listen(_onForeground))
-      ..add(widget.push.opened.listen(_onOpened));
-    unawaited(_startPush());
+    if (signedIn) {
+      // The bell on Home needs the unread count as soon as the tabs open.
+      unawaited(context.read<NotificationsCubit>().load());
+      _subscriptions
+        ..add(widget.push.foreground.listen(_onForeground))
+        ..add(widget.push.opened.listen(_onOpened));
+      unawaited(_startPush());
+    }
   }
 
   @override
@@ -148,9 +153,9 @@ class _AppShellState extends State<AppShell> {
       listener: (context, state) {
         // Signed out: forget the chats saved on this phone.
         unawaited(context.read<AssistantCubit>().reset());
-        context.go(
-          state.expired ? AppRoutes.sessionExpired : AppRoutes.login,
-        );
+        // Logging out lands on the guest home. If the server ended the
+        // session, show the "session ended" screen instead.
+        context.go(state.expired ? AppRoutes.sessionExpired : AppRoutes.home);
       },
       child: Scaffold(
         body: navigationShell,

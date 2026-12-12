@@ -9,6 +9,8 @@ import '../../../../core/router/app_router.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/utils/formatters.dart';
 import '../../../auth/presentation/bloc/auth_session/auth_session_cubit.dart';
+import '../../../auth/presentation/require_account.dart';
+import '../../../cases/domain/entities/charity_case.dart';
 import '../../domain/entities/chat.dart';
 import '../assistant_labels.dart';
 import '../bloc/assistant/assistant_cubit.dart';
@@ -37,18 +39,40 @@ class _AssistantScreenState extends State<AssistantScreen> {
   String get _userName =>
       context.read<AuthSessionCubit>().state.user?.fullName ?? '';
 
+  bool get _isGuest => !context.read<AuthSessionCubit>().isSignedIn;
+
+  /// Opens the donation confirmation. Guests are asked to sign in first.
+  Future<void> _review(CharityCase item, int amount) async {
+    final allowed = await requireAccount(
+      context,
+      returnTo: AppRoutes.assistant,
+    );
+    if (!allowed || !mounted) return;
+    await showConfirmDonationSheet(
+      context,
+      item: item,
+      amount: amount,
+      donorName: _userName,
+    );
+  }
+
   void _send(String text) {
     unawaited(
       context.read<AssistantCubit>().send(
         text,
         l10n: AppLocalizations.of(context),
         userName: _userName,
+        isGuest: _isGuest,
       ),
     );
     _controller.clear();
   }
 
   void _onSuggestion(ChatSuggestion suggestion) {
+    if (suggestion == ChatSuggestion.signIn) {
+      unawaited(requireAccount(context, returnTo: AppRoutes.assistant));
+      return;
+    }
     if (suggestion == ChatSuggestion.contactSupport) {
       unawaited(context.push(AppRoutes.help));
       return;
@@ -124,14 +148,7 @@ class _AssistantScreenState extends State<AssistantScreen> {
             ConfirmDonationCard(
               item: item,
               amount: amount,
-              onReview: () => unawaited(
-                showConfirmDonationSheet(
-                  context,
-                  item: item,
-                  amount: amount,
-                  donorName: _userName,
-                ),
-              ),
+              onReview: () => unawaited(_review(item, amount)),
             ),
           );
         }

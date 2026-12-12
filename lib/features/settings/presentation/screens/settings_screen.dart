@@ -11,6 +11,7 @@ import '../../../../core/router/app_router.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/utils/localized_messages.dart';
 import '../../../../core/widgets/app_buttons.dart';
+import '../../../../core/widgets/guest_card.dart';
 import '../../../../core/widgets/menu_card.dart';
 import '../../../auth/presentation/bloc/auth_session/auth_session_cubit.dart';
 import '../../../profile/presentation/bloc/account_actions/account_actions_cubit.dart';
@@ -94,6 +95,9 @@ class SettingsScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
     final theme = Theme.of(context);
+    final isGuest = context.select<AuthSessionCubit, bool>(
+      (session) => !session.isSignedIn,
+    );
 
     return Scaffold(
       appBar: AppBar(
@@ -190,15 +194,19 @@ class SettingsScreen extends StatelessWidget {
                   style: theme.textTheme.titleLarge,
                 ),
                 const SizedBox(height: AppSpacing.m),
-                SecondaryButton(
-                  label: l10n.logoutButton,
-                  onPressed: () => unawaited(_confirmLogout(context)),
-                ),
-                const SizedBox(height: AppSpacing.m),
-                DangerButton(
-                  label: l10n.settingsDelete,
-                  onPressed: () => _confirmDelete(context),
-                ),
+                if (isGuest)
+                  const GuestSignInCard()
+                else ...[
+                  SecondaryButton(
+                    label: l10n.logoutButton,
+                    onPressed: () => unawaited(_confirmLogout(context)),
+                  ),
+                  const SizedBox(height: AppSpacing.m),
+                  DangerButton(
+                    label: l10n.settingsDelete,
+                    onPressed: () => _confirmDelete(context),
+                  ),
+                ],
                 const SizedBox(height: AppSpacing.l),
                 // Debug builds always show it. In release builds it appears
                 // after tapping the version 7 times.

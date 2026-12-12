@@ -1465,4 +1465,76 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get caseStoryTitle => 'على لسان صاحب الحالة';
+
+  @override
+  String get guestBrowse => 'تصفح بدون حساب';
+
+  @override
+  String get guestGateTitle => 'سجّل الدخول عشان تكمل';
+
+  @override
+  String get guestGateMessage =>
+      'اعمل حساب مجاني أو سجّل دخولك عشان تتبرع. تصفح الحالات مش محتاج حساب.';
+
+  @override
+  String get guestNotNow => 'مش دلوقتي';
+
+  @override
+  String get guestCardTitle => 'كن جزءًا من الحكاية';
+
+  @override
+  String get guestCardMessage =>
+      'اعمل حساب عشان تتبرع وتتابع كل تبرع وتشوف أثرك.';
+
+  @override
+  String get guestProfileTitle => 'انضم لخير';
+
+  @override
+  String get homeGreetingGuest => 'أهلًا بيك في خير';
+
+  @override
+  String get assistantGuestDonation =>
+      'عشان تشوف تبرعاتك لازم تسجّل الدخول الأول. لسه أقدر أساعدك تلاقي حالة.';
+
+  @override
+  String get assistantSignIn => 'سجّل الدخول أو اعمل حساب';
+
+  @override
+  String get onboardingWelcome => 'أهلًا بيك في خير';
+
+  @override
+  String get onboardingSkip => 'تخطي';
+
+  @override
+  String get onboardingNext => 'التالي';
+
+  @override
+  String get onboardingCaption1 => 'حالة موثّقة.. وأمل جديد';
+
+  @override
+  String get onboardingTitle1 => 'الخير أقرب مما تتخيل';
+
+  @override
+  String get onboardingBody1 =>
+      'حالات موثّقة من جمعيات موثوقة. اختار القضية اللي قريبة من قلبك وابدأ حكاية خير.';
+
+  @override
+  String get onboardingCaption2 => 'خيرك في أيد أمينة';
+
+  @override
+  String get onboardingTitle2 => 'تبرع بأمان.. واطمئن';
+
+  @override
+  String get onboardingBody2 =>
+      'طرق دفع آمنة وتفاصيل واضحة لكل حالة. بيانات بطاقتك لا تُحفظ عندنا أبدًا.';
+
+  @override
+  String get onboardingCaption3 => 'كل تبرع.. حكاية بتكمل';
+
+  @override
+  String get onboardingTitle3 => 'شوف أثر كل مساهمة';
+
+  @override
+  String get onboardingBody3 =>
+      'من أول تبرع لحد وصول الدعم، تابع كل خطوة واعرف إزاي فرّقت في حياة إنسان.';
 }
