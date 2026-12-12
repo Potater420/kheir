@@ -2723,6 +2723,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'From your first donation until the support arrives, follow every step and see how you changed someone\'s life.'**
   String get onboardingBody3;
+
+  /// No description provided for @guestSignUp.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign up'**
+  String get guestSignUp;
 }
 
 class _AppLocalizationsDelegate

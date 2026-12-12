@@ -1537,4 +1537,7 @@ class AppLocalizationsAr extends AppLocalizations {
   @override
   String get onboardingBody3 =>
       'من أول تبرع لحد وصول الدعم، تابع كل خطوة واعرف إزاي فرّقت في حياة إنسان.';
+
+  @override
+  String get guestSignUp => 'إنشاء حساب';
 }

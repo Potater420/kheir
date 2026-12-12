@@ -190,9 +190,7 @@ class _HomeBody extends StatelessWidget {
               return CategoryChip(
                 label: categoryLabel(l10n, category),
                 onTap: () {
-                  unawaited(
-                    context.read<CasesCubit>().setCategory(category),
-                  );
+                  unawaited(context.read<CasesCubit>().setCategory(category));
                   context.go(AppRoutes.cases);
                 },
               );
@@ -205,9 +203,8 @@ class _HomeBody extends StatelessWidget {
         for (final item in cases) ...[
           CaseCard(
             item: item,
-            onTap: () => unawaited(
-              context.push(AppRoutes.caseDetailPath(item.id)),
-            ),
+            onTap: () =>
+                unawaited(context.push(AppRoutes.caseDetailPath(item.id))),
           ),
           const SizedBox(height: AppSpacing.l),
         ],
@@ -261,24 +258,36 @@ class _GuestCard extends StatelessWidget {
                     backgroundColor: scheme.onPrimary,
                     foregroundColor: scheme.primary,
                     minimumSize: const Size.fromHeight(48),
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: AppSpacing.m,
+                    ),
                     shape: shape,
                     textStyle: theme.textTheme.labelLarge,
                   ),
-                  child: ButtonLabel(l10n.loginButton),
+                  // Shrinks a long label to fit on one line.
+                  child: FittedBox(
+                    fit: BoxFit.scaleDown,
+                    child: ButtonLabel(l10n.loginButton),
+                  ),
                 ),
               ),
               Expanded(
                 child: OutlinedButton(
-                  onPressed: () =>
-                      unawaited(context.push(AppRoutes.register)),
+                  onPressed: () => unawaited(context.push(AppRoutes.register)),
                   style: OutlinedButton.styleFrom(
                     foregroundColor: scheme.onPrimary,
                     side: BorderSide(color: scheme.onPrimary),
                     minimumSize: const Size.fromHeight(48),
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: AppSpacing.m,
+                    ),
                     shape: shape,
                     textStyle: theme.textTheme.labelLarge,
                   ),
-                  child: ButtonLabel(l10n.registerButton),
+                  child: FittedBox(
+                    fit: BoxFit.scaleDown,
+                    child: ButtonLabel(l10n.guestSignUp),
+                  ),
                 ),
               ),
             ],
