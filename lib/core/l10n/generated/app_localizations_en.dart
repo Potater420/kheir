@@ -1543,4 +1543,7 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get onboardingBody3 =>
       'From your first donation until the support arrives, follow every step and see how you changed someone\'s life.';
+
+  @override
+  String get guestSignUp => 'Sign up';
 }

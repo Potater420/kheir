@@ -818,5 +818,6 @@
   "onboardingBody2": "Secure payment methods and clear details for every case. Your card details are never stored with us.",
   "onboardingCaption3": "Every donation.. a story that continues",
   "onboardingTitle3": "See the impact of every contribution",
-  "onboardingBody3": "From your first donation until the support arrives, follow every step and see how you changed someone's life."
+  "onboardingBody3": "From your first donation until the support arrives, follow every step and see how you changed someone's life.",
+    "guestSignUp": "Sign up"
 }
