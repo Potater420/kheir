@@ -12,6 +12,7 @@ enum ChatSuggestion {
   urgentCases,
   healthCases,
   contactSupport,
+  signIn,
 }
 
 class ChatMessage extends Equatable {

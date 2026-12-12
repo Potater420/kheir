@@ -188,6 +188,7 @@ class AssistantCubit extends Cubit<AssistantState> {
     String text, {
     required AppLocalizations l10n,
     required String userName,
+    bool isGuest = false,
   }) async {
     final trimmed = text.trim();
     if (trimmed.isEmpty || state.isThinking || state.isRateLimited) return;
@@ -218,7 +219,7 @@ class AssistantCubit extends Cubit<AssistantState> {
     if (isClosed) return;
 
     final firstName = userName.trim().split(' ').first;
-    final replies = await _reply(intent, l10n, firstName);
+    final replies = await _reply(intent, l10n, firstName, isGuest: isGuest);
     replies.forEach(_append);
     _setTitleIfEmpty(_topicTitle(intent, replies, l10n));
     emit(state.copyWith(isThinking: false));
@@ -262,8 +263,9 @@ class AssistantCubit extends Cubit<AssistantState> {
   Future<List<ChatMessage>> _reply(
     Result<AssistantIntent> result,
     AppLocalizations l10n,
-    String name,
-  ) async {
+    String name, {
+    bool isGuest = false,
+  }) async {
     final intent = switch (result) {
       Success(:final value) => value,
       Err() => null,
@@ -287,6 +289,20 @@ class AssistantCubit extends Cubit<AssistantState> {
         ];
 
       case AssistantIntentType.donationStatus:
+        if (isGuest) {
+          return [
+            _message(
+              ChatRole.assistant,
+              l10n.assistantGuestDonation,
+              kind: ChatMessageKind.outOfScope,
+              suggestions: const [
+                ChatSuggestion.signIn,
+                ChatSuggestion.recommendCase,
+                ChatSuggestion.urgentCases,
+              ],
+            ),
+          ];
+        }
         final donations = await _getDonations();
         final latest = switch (donations) {
           Success(:final value) => value.firstOrNull,

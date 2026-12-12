@@ -46,4 +46,9 @@ class PreferencesStorage {
   Future<void> setDeveloperMode({required bool value}) {
     return _prefs.setBool('developer_mode', value);
   }
+
+  /// True once the intro slides were shown (or skipped).
+  bool get onboardingSeen => _prefs.getBool('onboarding_seen') ?? false;
+
+  Future<void> setOnboardingSeen() => _prefs.setBool('onboarding_seen', true);
 }

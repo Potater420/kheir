@@ -12,6 +12,7 @@ import '../../../../core/theme/app_colors.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/utils/formatters.dart';
 import '../../../../core/utils/localized_messages.dart';
+import '../../../../core/widgets/app_buttons.dart';
 import '../../../../core/widgets/error_view.dart';
 import '../../../auth/presentation/bloc/auth_session/auth_session_cubit.dart';
 import '../../../notifications/presentation/bloc/notifications/notifications_cubit.dart';
@@ -33,6 +34,9 @@ class HomeScreen extends StatelessWidget {
     final fullName = context.select<AuthSessionCubit, String>(
       (cubit) => cubit.state.user?.fullName ?? '',
     );
+    final isGuest = context.select<AuthSessionCubit, bool>(
+      (cubit) => !cubit.isSignedIn,
+    );
     final firstName = fullName.trim().split(' ').first;
 
     return Scaffold(
@@ -45,6 +49,7 @@ class HomeScreen extends StatelessWidget {
                   child: IgnorePointer(
                     child: _HomeBody(
                       firstName: firstName,
+                      isGuest: isGuest,
                       summary: skeletonImpact,
                       cases: skeletonCases.take(2).toList(),
                     ),
@@ -61,6 +66,7 @@ class HomeScreen extends StatelessWidget {
                   onRefresh: context.read<HomeCubit>().load,
                   child: _HomeBody(
                     firstName: firstName,
+                    isGuest: isGuest,
                     summary: state.summary!,
                     cases: state.urgentCases,
                   ),
@@ -78,11 +84,13 @@ class HomeScreen extends StatelessWidget {
 class _HomeBody extends StatelessWidget {
   const _HomeBody({
     required this.firstName,
+    required this.isGuest,
     required this.summary,
     required this.cases,
   });
 
   final String firstName;
+  final bool isGuest;
   final ImpactSummary summary;
   final List<CharityCase> cases;
 
@@ -104,60 +112,65 @@ class _HomeBody extends StatelessWidget {
           children: [
             Expanded(
               child: Text(
-                l10n.homeGreeting(firstName),
+                isGuest ? l10n.homeGreetingGuest : l10n.homeGreeting(firstName),
                 style: theme.textTheme.headlineSmall,
               ),
             ),
-            BlocBuilder<NotificationsCubit, NotificationsState>(
-              builder: (context, notifications) => IconButton(
-                tooltip: l10n.notificationsTitle,
-                onPressed: () =>
-                    unawaited(context.push(AppRoutes.notifications)),
-                icon: Badge(
-                  isLabelVisible: notifications.unreadCount > 0,
-                  label: Text('${notifications.unreadCount}'),
-                  child: const Icon(Icons.notifications_none, size: 26),
+            // Notifications belong to an account, so guests have no bell.
+            if (!isGuest)
+              BlocBuilder<NotificationsCubit, NotificationsState>(
+                builder: (context, notifications) => IconButton(
+                  tooltip: l10n.notificationsTitle,
+                  onPressed: () =>
+                      unawaited(context.push(AppRoutes.notifications)),
+                  icon: Badge(
+                    isLabelVisible: notifications.unreadCount > 0,
+                    label: Text('${notifications.unreadCount}'),
+                    child: const Icon(Icons.notifications_none, size: 26),
+                  ),
                 ),
               ),
-            ),
           ],
         ),
         const SizedBox(height: AppSpacing.l),
-        Container(
-          padding: const EdgeInsets.all(AppSpacing.xl),
-          decoration: BoxDecoration(
-            color: scheme.primary,
-            borderRadius: BorderRadius.circular(AppRadius.xl),
+        if (isGuest)
+          const _GuestCard()
+        else
+          Container(
+            padding: const EdgeInsets.all(AppSpacing.xl),
+            decoration: BoxDecoration(
+              color: scheme.primary,
+              borderRadius: BorderRadius.circular(AppRadius.xl),
+            ),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  l10n.homeImpactTitle,
+                  style: theme.textTheme.bodyLarge?.copyWith(
+                    color: AppColors.onBrandMuted,
+                  ),
+                ),
+                const SizedBox(height: AppSpacing.s),
+                Text(
+                  formatEgp(context, summary.totalDonated),
+                  style: theme.textTheme.displaySmall?.copyWith(
+                    color: scheme.onPrimary,
+                  ),
+                ),
+                const SizedBox(height: AppSpacing.s),
+                Text(
+                  l10n.homeImpactDetail(
+                    summary.casesCount,
+                    summary.volunteerHours,
+                  ),
+                  style: theme.textTheme.bodySmall?.copyWith(
+                    color: AppColors.onBrandMuted,
+                  ),
+                ),
+              ],
+            ),
           ),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Text(
-                l10n.homeImpactTitle,
-                style: theme.textTheme.bodyLarge?.copyWith(
-                  color: AppColors.onBrandMuted,
-                ),
-              ),
-              const SizedBox(height: AppSpacing.s),
-              Text(
-                formatEgp(context, summary.totalDonated),
-                style: theme.textTheme.displaySmall?.copyWith(
-                  color: scheme.onPrimary,
-                ),
-              ),
-              const SizedBox(height: AppSpacing.s),
-              Text(
-                l10n.homeImpactDetail(
-                  summary.casesCount,
-                  summary.volunteerHours,
-                ),
-                style: theme.textTheme.bodySmall?.copyWith(
-                  color: AppColors.onBrandMuted,
-                ),
-              ),
-            ],
-          ),
-        ),
         const SizedBox(height: AppSpacing.l),
         _AssistantPrompt(
           label: l10n.homeAssistantPrompt,
@@ -199,6 +212,79 @@ class _HomeBody extends StatelessWidget {
           const SizedBox(height: AppSpacing.l),
         ],
       ],
+    );
+  }
+}
+
+/// "Be part of the story": replaces the impact card for guests.
+class _GuestCard extends StatelessWidget {
+  const _GuestCard();
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
+    final theme = Theme.of(context);
+    final scheme = theme.colorScheme;
+    final shape = RoundedRectangleBorder(
+      borderRadius: BorderRadius.circular(AppRadius.m),
+    );
+
+    return Container(
+      padding: const EdgeInsets.all(AppSpacing.xl),
+      decoration: BoxDecoration(
+        color: scheme.primary,
+        borderRadius: BorderRadius.circular(AppRadius.xl),
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        spacing: AppSpacing.m,
+        children: [
+          Text(
+            l10n.guestCardTitle,
+            style: theme.textTheme.titleLarge?.copyWith(
+              color: scheme.onPrimary,
+            ),
+          ),
+          Text(
+            l10n.guestCardMessage,
+            style: theme.textTheme.bodyMedium?.copyWith(
+              color: AppColors.onBrandMuted,
+            ),
+          ),
+          Row(
+            spacing: AppSpacing.m,
+            children: [
+              Expanded(
+                child: FilledButton(
+                  onPressed: () => unawaited(context.push(AppRoutes.login)),
+                  style: FilledButton.styleFrom(
+                    backgroundColor: scheme.onPrimary,
+                    foregroundColor: scheme.primary,
+                    minimumSize: const Size.fromHeight(48),
+                    shape: shape,
+                    textStyle: theme.textTheme.labelLarge,
+                  ),
+                  child: ButtonLabel(l10n.loginButton),
+                ),
+              ),
+              Expanded(
+                child: OutlinedButton(
+                  onPressed: () =>
+                      unawaited(context.push(AppRoutes.register)),
+                  style: OutlinedButton.styleFrom(
+                    foregroundColor: scheme.onPrimary,
+                    side: BorderSide(color: scheme.onPrimary),
+                    minimumSize: const Size.fromHeight(48),
+                    shape: shape,
+                    textStyle: theme.textTheme.labelLarge,
+                  ),
+                  child: ButtonLabel(l10n.registerButton),
+                ),
+              ),
+            ],
+          ),
+        ],
+      ),
     );
   }
 }

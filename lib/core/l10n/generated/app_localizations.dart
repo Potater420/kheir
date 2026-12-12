@@ -2591,6 +2591,138 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'In their own words'**
   String get caseStoryTitle;
+
+  /// No description provided for @guestBrowse.
+  ///
+  /// In en, this message translates to:
+  /// **'Browse without an account'**
+  String get guestBrowse;
+
+  /// No description provided for @guestGateTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign in to continue'**
+  String get guestGateTitle;
+
+  /// No description provided for @guestGateMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Create a free account or log in to donate. Browsing cases never needs an account.'**
+  String get guestGateMessage;
+
+  /// No description provided for @guestNotNow.
+  ///
+  /// In en, this message translates to:
+  /// **'Not now'**
+  String get guestNotNow;
+
+  /// No description provided for @guestCardTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Be part of the story'**
+  String get guestCardTitle;
+
+  /// No description provided for @guestCardMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Create an account to donate, follow every donation and see your impact.'**
+  String get guestCardMessage;
+
+  /// No description provided for @guestProfileTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Join Kheir'**
+  String get guestProfileTitle;
+
+  /// No description provided for @homeGreetingGuest.
+  ///
+  /// In en, this message translates to:
+  /// **'Welcome to Kheir'**
+  String get homeGreetingGuest;
+
+  /// No description provided for @assistantGuestDonation.
+  ///
+  /// In en, this message translates to:
+  /// **'To see your donations you need to sign in first. I can still help you find a case.'**
+  String get assistantGuestDonation;
+
+  /// No description provided for @assistantSignIn.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign in or create an account'**
+  String get assistantSignIn;
+
+  /// No description provided for @onboardingWelcome.
+  ///
+  /// In en, this message translates to:
+  /// **'Welcome to Kheir'**
+  String get onboardingWelcome;
+
+  /// No description provided for @onboardingSkip.
+  ///
+  /// In en, this message translates to:
+  /// **'Skip'**
+  String get onboardingSkip;
+
+  /// No description provided for @onboardingNext.
+  ///
+  /// In en, this message translates to:
+  /// **'Next'**
+  String get onboardingNext;
+
+  /// No description provided for @onboardingCaption1.
+  ///
+  /// In en, this message translates to:
+  /// **'A verified case.. and new hope'**
+  String get onboardingCaption1;
+
+  /// No description provided for @onboardingTitle1.
+  ///
+  /// In en, this message translates to:
+  /// **'Good is closer than you think'**
+  String get onboardingTitle1;
+
+  /// No description provided for @onboardingBody1.
+  ///
+  /// In en, this message translates to:
+  /// **'Cases verified by trusted charities. Pick a cause close to your heart and start a story of good.'**
+  String get onboardingBody1;
+
+  /// No description provided for @onboardingCaption2.
+  ///
+  /// In en, this message translates to:
+  /// **'Your kheir is in safe hands'**
+  String get onboardingCaption2;
+
+  /// No description provided for @onboardingTitle2.
+  ///
+  /// In en, this message translates to:
+  /// **'Give safely.. and relax'**
+  String get onboardingTitle2;
+
+  /// No description provided for @onboardingBody2.
+  ///
+  /// In en, this message translates to:
+  /// **'Secure payment methods and clear details for every case. Your card details are never stored with us.'**
+  String get onboardingBody2;
+
+  /// No description provided for @onboardingCaption3.
+  ///
+  /// In en, this message translates to:
+  /// **'Every donation.. a story that continues'**
+  String get onboardingCaption3;
+
+  /// No description provided for @onboardingTitle3.
+  ///
+  /// In en, this message translates to:
+  /// **'See the impact of every contribution'**
+  String get onboardingTitle3;
+
+  /// No description provided for @onboardingBody3.
+  ///
+  /// In en, this message translates to:
+  /// **'From your first donation until the support arrives, follow every step and see how you changed someone\'s life.'**
+  String get onboardingBody3;
 }
 
 class _AppLocalizationsDelegate

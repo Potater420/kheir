@@ -6,8 +6,10 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 
+import '../../../../core/di/injection_container.dart';
 import '../../../../core/l10n/generated/app_localizations.dart';
 import '../../../../core/router/app_router.dart';
+import '../../../../core/storage/preferences_storage.dart';
 import '../../../../core/theme/app_colors.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../auth/presentation/bloc/auth_session/auth_session_cubit.dart';
@@ -36,7 +38,12 @@ class _SplashScreenState extends State<SplashScreen> {
     ]);
     if (!mounted) return;
     final signedIn = session.state.status == AuthSessionStatus.authenticated;
-    context.go(signedIn ? AppRoutes.home : AppRoutes.login);
+    final seenIntro = sl<PreferencesStorage>().onboardingSeen;
+    // Signed in: home. First time: the intro slides. Otherwise: the guest
+    // home, where signing in is always one tap away.
+    context.go(
+      signedIn || seenIntro ? AppRoutes.home : AppRoutes.onboarding,
+    );
   }
 
   @override

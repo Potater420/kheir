@@ -15,6 +15,7 @@ import '../../../../core/widgets/inline_notice.dart';
 import '../../../../core/widgets/primary_button.dart';
 import '../bloc/auth_session/auth_session_cubit.dart';
 import '../bloc/login/login_cubit.dart';
+import '../require_account.dart';
 import '../widgets/auth_app_bar.dart';
 
 class LoginScreen extends StatefulWidget {
@@ -69,7 +70,7 @@ class _LoginScreenState extends State<LoginScreen> {
       listener: (context, state) {
         if (state.status == LoginStatus.success) {
           context.read<AuthSessionCubit>().signedIn(state.user!);
-          context.go(AppRoutes.home);
+          finishSignIn(context);
         } else if (state.status == LoginStatus.failure) {
           ScaffoldMessenger.of(context)
             ..hideCurrentSnackBar()
@@ -179,6 +180,10 @@ class _LoginScreenState extends State<LoginScreen> {
                               child: Text(l10n.createAccountAction),
                             ),
                           ],
+                        ),
+                        TextButton(
+                          onPressed: () => context.go(AppRoutes.home),
+                          child: Text(l10n.guestBrowse),
                         ),
                       ],
                     ),

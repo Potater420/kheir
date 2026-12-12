@@ -10,5 +10,6 @@ String suggestionLabel(AppLocalizations l10n, ChatSuggestion suggestion) {
     ChatSuggestion.urgentCases => l10n.assistantPromptUrgent,
     ChatSuggestion.healthCases => l10n.assistantPromptHealth,
     ChatSuggestion.contactSupport => l10n.assistantContactSupport,
+    ChatSuggestion.signIn => l10n.assistantSignIn,
   };
 }

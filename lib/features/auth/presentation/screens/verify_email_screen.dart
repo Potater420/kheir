@@ -7,13 +7,13 @@ import 'package:lucide_icons_flutter/lucide_icons.dart';
 
 import '../../../../core/config/app_config.dart';
 import '../../../../core/l10n/generated/app_localizations.dart';
-import '../../../../core/router/app_router.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/utils/localized_messages.dart';
 import '../../../../core/widgets/inline_notice.dart';
 import '../../../../core/widgets/primary_button.dart';
 import '../bloc/auth_session/auth_session_cubit.dart';
 import '../bloc/verify_code/verify_code_cubit.dart';
+import '../require_account.dart';
 import '../widgets/auth_app_bar.dart';
 import '../widgets/otp_code_field.dart';
 
@@ -89,7 +89,7 @@ class _VerifyEmailScreenState extends State<VerifyEmailScreen> {
         switch (state.status) {
           case VerifyCodeStatus.success:
             context.read<AuthSessionCubit>().signedIn(state.user!);
-            context.go(AppRoutes.home);
+            finishSignIn(context);
           case VerifyCodeStatus.resent:
             _codeController.clear();
             setState(_startTimer);

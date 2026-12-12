@@ -8,6 +8,7 @@ import '../../../../core/l10n/generated/app_localizations.dart';
 import '../../../../core/router/app_router.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/utils/formatters.dart';
+import '../../../../core/widgets/guest_card.dart';
 import '../../../../core/widgets/inline_notice.dart';
 import '../../../../core/widgets/menu_card.dart';
 import '../../../auth/domain/entities/app_user.dart';
@@ -25,6 +26,59 @@ class ProfileScreen extends StatelessWidget {
     final user = context.select<AuthSessionCubit, AppUser?>(
       (session) => session.state.user,
     );
+    final isGuest = context.select<AuthSessionCubit, bool>(
+      (session) => !session.isSignedIn,
+    );
+
+    // Guests see an invitation and the settings, nothing personal.
+    if (isGuest) {
+      return Scaffold(
+        body: SafeArea(
+          child: ListView(
+            padding: const EdgeInsets.fromLTRB(
+              AppSpacing.xl,
+              AppSpacing.l,
+              AppSpacing.xl,
+              AppSpacing.xxl,
+            ),
+            children: [
+              Text(l10n.guestProfileTitle, style: theme.textTheme.headlineSmall),
+              const SizedBox(height: AppSpacing.xl),
+              Center(
+                child: CircleAvatar(
+                  radius: 48,
+                  backgroundColor: scheme.primaryContainer,
+                  child: Icon(
+                    Icons.favorite_border,
+                    size: 44,
+                    color: scheme.onPrimaryContainer,
+                  ),
+                ),
+              ),
+              const SizedBox(height: AppSpacing.xl),
+              const GuestSignInCard(),
+              const SizedBox(height: AppSpacing.l),
+              MenuCard(
+                children: [
+                  MenuRow(
+                    icon: Icons.settings_outlined,
+                    title: l10n.profileMenuSettings,
+                    subtitle: l10n.profileMenuSettingsHint,
+                    onTap: () => unawaited(context.push(AppRoutes.settings)),
+                  ),
+                  MenuRow(
+                    icon: Icons.help_outline,
+                    title: l10n.settingsHelp,
+                    onTap: () => unawaited(context.push(AppRoutes.help)),
+                  ),
+                ],
+              ),
+            ],
+          ),
+        ),
+      );
+    }
+
     final role = switch (user?.type) {
       'donor' => l10n.profileRoleDonor,
       'volunteer' => l10n.profileRoleVolunteer,
@@ -108,9 +162,8 @@ class ProfileScreen extends StatelessWidget {
                     ),
                     Expanded(
                       child: _StatTile(
-                        value: summary == null
-                            ? '—'
-                            : '${summary.volunteerHours}',
+                        value:
+                            summary == null ? '—' : '${summary.volunteerHours}',
                         caption: l10n.profileStatHours,
                       ),
                     ),
