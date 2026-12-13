@@ -16,6 +16,7 @@ import '../../../../core/widgets/app_buttons.dart';
 import '../../../../core/widgets/error_view.dart';
 import '../../../auth/presentation/bloc/auth_session/auth_session_cubit.dart';
 import '../../../notifications/presentation/bloc/notifications/notifications_cubit.dart';
+import '../../../thanks/presentation/widgets/thanks_home_card.dart';
 import '../../domain/entities/charity_case.dart';
 import '../../domain/entities/impact_summary.dart';
 import '../bloc/cases/cases_cubit.dart';
@@ -171,6 +172,8 @@ class _HomeBody extends StatelessWidget {
               ],
             ),
           ),
+        // The newest unread thank-you from someone the donor helped.
+        if (!isGuest) const ThanksHomeCard(),
         const SizedBox(height: AppSpacing.l),
         _AssistantPrompt(
           label: l10n.homeAssistantPrompt,
@@ -190,7 +193,9 @@ class _HomeBody extends StatelessWidget {
               return CategoryChip(
                 label: categoryLabel(l10n, category),
                 onTap: () {
-                  unawaited(context.read<CasesCubit>().setCategory(category));
+                  unawaited(
+                    context.read<CasesCubit>().setCategory(category),
+                  );
                   context.go(AppRoutes.cases);
                 },
               );
@@ -203,8 +208,9 @@ class _HomeBody extends StatelessWidget {
         for (final item in cases) ...[
           CaseCard(
             item: item,
-            onTap: () =>
-                unawaited(context.push(AppRoutes.caseDetailPath(item.id))),
+            onTap: () => unawaited(
+              context.push(AppRoutes.caseDetailPath(item.id)),
+            ),
           ),
           const SizedBox(height: AppSpacing.l),
         ],
@@ -273,7 +279,8 @@ class _GuestCard extends StatelessWidget {
               ),
               Expanded(
                 child: OutlinedButton(
-                  onPressed: () => unawaited(context.push(AppRoutes.register)),
+                  onPressed: () =>
+                      unawaited(context.push(AppRoutes.register)),
                   style: OutlinedButton.styleFrom(
                     foregroundColor: scheme.onPrimary,
                     side: BorderSide(color: scheme.onPrimary),

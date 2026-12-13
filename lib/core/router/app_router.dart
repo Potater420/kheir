@@ -49,6 +49,9 @@ import '../../features/settings/presentation/screens/settings_screen.dart';
 import '../../features/shell/presentation/app_shell.dart';
 import '../../features/shell/presentation/screens/coming_soon_screen.dart';
 import '../../features/splash/presentation/screens/splash_screen.dart';
+import '../../features/thanks/presentation/bloc/thanks/thanks_cubit.dart';
+import '../../features/thanks/presentation/screens/thank_you_detail_screen.dart';
+import '../../features/thanks/presentation/screens/thanks_screen.dart';
 import '../di/injection_container.dart';
 import '../diagnostics/diagnostics_service.dart';
 import '../push/push_service.dart';
@@ -84,12 +87,16 @@ abstract final class AppRoutes {
   static const String privacy = '/privacy';
   static const String help = '/help';
   static const String diagnostics = '/diagnostics';
+  static const String thanks = '/thanks';
+  static const String thankYouDetail = '/thanks/:id';
 
   static String caseDetailPath(String id) => '/cases/$id';
 
   static String donatePath(String id) => '/cases/$id/donate';
 
   static String donationDetailPath(String id) => '/donations/$id';
+
+  static String thankYouPath(String id) => '/thanks/$id';
 }
 
 final GlobalKey<NavigatorState> _rootNavigatorKey = GlobalKey<NavigatorState>(
@@ -196,6 +203,8 @@ GoRouter createRouter() {
             BlocProvider.value(value: sl<NotificationsCubit>()),
             // One shared instance, also used by the chat history screen.
             BlocProvider.value(value: sl<AssistantCubit>()),
+            // One shared instance, also used by the thank-you inbox.
+            BlocProvider.value(value: sl<ThanksCubit>()),
           ],
           child: AppShell(navigationShell: navigationShell, push: sl()),
         ),
@@ -370,6 +379,22 @@ GoRouter createRouter() {
         (context, state) => DiagnosticsScreen(
           service: sl<DiagnosticsService>(),
           push: sl<PushService>(),
+        ),
+      ),
+      _rootRoute(
+        AppRoutes.thanks,
+        (context, state) => BlocProvider.value(
+          value: sl<ThanksCubit>(),
+          child: const ThanksScreen(),
+        ),
+      ),
+      _rootRoute(
+        AppRoutes.thankYouDetail,
+        (context, state) => BlocProvider.value(
+          value: sl<ThanksCubit>(),
+          child: ThankYouDetailScreen(
+            messageId: state.pathParameters['id']!,
+          ),
         ),
       ),
     ],

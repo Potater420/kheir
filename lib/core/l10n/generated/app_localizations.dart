@@ -2729,6 +2729,84 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Sign up'**
   String get guestSignUp;
+
+  /// No description provided for @thanksTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Thank-you messages'**
+  String get thanksTitle;
+
+  /// No description provided for @thanksProfileHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Notes from the people you helped'**
+  String get thanksProfileHint;
+
+  /// No description provided for @thanksEmptyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'No thank-you messages yet'**
+  String get thanksEmptyTitle;
+
+  /// No description provided for @thanksEmptyMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'When someone you helped says thank you, their message will appear here.'**
+  String get thanksEmptyMessage;
+
+  /// No description provided for @thanksNotFound.
+  ///
+  /// In en, this message translates to:
+  /// **'This message is no longer available'**
+  String get thanksNotFound;
+
+  /// No description provided for @thanksHomeTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} sent you a thank-you'**
+  String thanksHomeTitle(String name);
+
+  /// No description provided for @thanksRoleBeneficiary.
+  ///
+  /// In en, this message translates to:
+  /// **'Beneficiary'**
+  String get thanksRoleBeneficiary;
+
+  /// No description provided for @thanksRoleFamily.
+  ///
+  /// In en, this message translates to:
+  /// **'Family'**
+  String get thanksRoleFamily;
+
+  /// No description provided for @thanksRoleCharity.
+  ///
+  /// In en, this message translates to:
+  /// **'Charity team'**
+  String get thanksRoleCharity;
+
+  /// No description provided for @thanksAboutCase.
+  ///
+  /// In en, this message translates to:
+  /// **'About this case'**
+  String get thanksAboutCase;
+
+  /// No description provided for @thanksViewCase.
+  ///
+  /// In en, this message translates to:
+  /// **'View the case'**
+  String get thanksViewCase;
+
+  /// No description provided for @thanksViewDonation.
+  ///
+  /// In en, this message translates to:
+  /// **'View your donation'**
+  String get thanksViewDonation;
+
+  /// No description provided for @thanksFooter.
+  ///
+  /// In en, this message translates to:
+  /// **'Thank you for being part of the story.'**
+  String get thanksFooter;
 }
 
 class _AppLocalizationsDelegate
