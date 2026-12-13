@@ -1546,4 +1546,46 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get guestSignUp => 'Sign up';
+
+  @override
+  String get thanksTitle => 'Thank-you messages';
+
+  @override
+  String get thanksProfileHint => 'Notes from the people you helped';
+
+  @override
+  String get thanksEmptyTitle => 'No thank-you messages yet';
+
+  @override
+  String get thanksEmptyMessage =>
+      'When someone you helped says thank you, their message will appear here.';
+
+  @override
+  String get thanksNotFound => 'This message is no longer available';
+
+  @override
+  String thanksHomeTitle(String name) {
+    return '$name sent you a thank-you';
+  }
+
+  @override
+  String get thanksRoleBeneficiary => 'Beneficiary';
+
+  @override
+  String get thanksRoleFamily => 'Family';
+
+  @override
+  String get thanksRoleCharity => 'Charity team';
+
+  @override
+  String get thanksAboutCase => 'About this case';
+
+  @override
+  String get thanksViewCase => 'View the case';
+
+  @override
+  String get thanksViewDonation => 'View your donation';
+
+  @override
+  String get thanksFooter => 'Thank you for being part of the story.';
 }

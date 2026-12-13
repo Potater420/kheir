@@ -11,15 +11,17 @@ import '../../assistant/presentation/bloc/assistant/assistant_cubit.dart';
 import '../../auth/presentation/bloc/auth_session/auth_session_cubit.dart';
 import '../../notifications/presentation/bloc/notifications/notifications_cubit.dart';
 import '../../notifications/presentation/push_mapping.dart';
+import '../../thanks/presentation/bloc/thanks/thanks_cubit.dart';
 
-/// The frame around the five main tabs. It is also:
-///  - the session guard: if a signed-in session ends, it opens the guest
+/// The frame around the five main tabs. It lives as long as the tabs do, so
+/// it can see the person sign in or out while it is on screen. It is also:
+///  - the session guard: when a signed-in session ends, it opens the guest
 ///    home (after "Log out") or the session-expired screen (when the server
 ///    ended it).
-///  - the push handler: it asks for notification permission, shows messages
-///    that arrive while the app is open, and opens the right screen when a
-///    notification is tapped. Guests have no notifications, so this only
-///    runs for signed-in people.
+///  - the account services starter: when someone signs in, it loads their
+///    notifications and thank-you messages, asks for notification
+///    permission and starts listening for push messages. When they sign
+///    out, it stops all of that.
 class AppShell extends StatefulWidget {
   const AppShell({
     required this.navigationShell,
@@ -36,29 +38,44 @@ class AppShell extends StatefulWidget {
 
 class _AppShellState extends State<AppShell> {
   final List<StreamSubscription<PushMessage>> _subscriptions = [];
+  bool _accountServicesStarted = false;
 
   @override
   void initState() {
     super.initState();
-    final signedIn = context.read<AuthSessionCubit>().isSignedIn;
     unawaited(context.read<AssistantCubit>().init());
-
-    if (signedIn) {
-      // The bell on Home needs the unread count as soon as the tabs open.
-      unawaited(context.read<NotificationsCubit>().load());
-      _subscriptions
-        ..add(widget.push.foreground.listen(_onForeground))
-        ..add(widget.push.opened.listen(_onOpened));
-      unawaited(_startPush());
-    }
+    // Opened while already signed in (for example after a restart).
+    if (context.read<AuthSessionCubit>().isSignedIn) _startAccountServices();
   }
 
   @override
   void dispose() {
+    _stopAccountServices();
+    super.dispose();
+  }
+
+  /// Loads what belongs to an account and starts the push handling. Safe to
+  /// call more than once: it only starts once per sign-in.
+  void _startAccountServices() {
+    if (_accountServicesStarted) return;
+    _accountServicesStarted = true;
+
+    // The bell and the thank-you badge need their numbers right away.
+    unawaited(context.read<NotificationsCubit>().load());
+    unawaited(context.read<ThanksCubit>().load());
+
+    _subscriptions
+      ..add(widget.push.foreground.listen(_onForeground))
+      ..add(widget.push.opened.listen(_onOpened));
+    unawaited(_startPush());
+  }
+
+  void _stopAccountServices() {
+    _accountServicesStarted = false;
     for (final subscription in _subscriptions) {
       unawaited(subscription.cancel());
     }
-    super.dispose();
+    _subscriptions.clear();
   }
 
   Future<void> _startPush() async {
@@ -148,14 +165,24 @@ class _AppShellState extends State<AppShell> {
     final selectedColor = isDark ? scheme.onPrimary : scheme.primary;
 
     return BlocListener<AuthSessionCubit, AuthSessionState>(
-      listenWhen: (previous, current) =>
-          current.status == AuthSessionStatus.unauthenticated,
+      listenWhen: (previous, current) => previous.status != current.status,
       listener: (context, state) {
-        // Signed out: forget the chats saved on this phone.
-        unawaited(context.read<AssistantCubit>().reset());
-        // Logging out lands on the guest home. If the server ended the
-        // session, show the "session ended" screen instead.
-        context.go(state.expired ? AppRoutes.sessionExpired : AppRoutes.home);
+        if (state.status == AuthSessionStatus.authenticated) {
+          // A guest just signed in or signed up.
+          _startAccountServices();
+        } else if (state.status == AuthSessionStatus.unauthenticated) {
+          // Signed out: stop the account services and forget everything kept
+          // for this person.
+          _stopAccountServices();
+          unawaited(context.read<AssistantCubit>().reset());
+          context.read<NotificationsCubit>().reset();
+          context.read<ThanksCubit>().reset();
+          // Logging out lands on the guest home. If the server ended the
+          // session, show the "session ended" screen instead.
+          context.go(
+            state.expired ? AppRoutes.sessionExpired : AppRoutes.home,
+          );
+        }
       },
       child: Scaffold(
         body: navigationShell,

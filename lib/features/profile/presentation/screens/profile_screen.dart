@@ -13,6 +13,7 @@ import '../../../../core/widgets/inline_notice.dart';
 import '../../../../core/widgets/menu_card.dart';
 import '../../../auth/domain/entities/app_user.dart';
 import '../../../auth/presentation/bloc/auth_session/auth_session_cubit.dart';
+import '../../../thanks/presentation/bloc/thanks/thanks_cubit.dart';
 import '../bloc/profile/profile_cubit.dart';
 
 class ProfileScreen extends StatelessWidget {
@@ -23,6 +24,7 @@ class ProfileScreen extends StatelessWidget {
     final l10n = AppLocalizations.of(context);
     final theme = Theme.of(context);
     final scheme = theme.colorScheme;
+    final isRtl = Directionality.of(context) == TextDirection.rtl;
     final user = context.select<AuthSessionCubit, AppUser?>(
       (session) => session.state.user,
     );
@@ -179,6 +181,27 @@ class ProfileScreen extends StatelessWidget {
                   title: l10n.profileMyDonations,
                   subtitle: l10n.profileMenuDonationsHint,
                   onTap: () => unawaited(context.push(AppRoutes.donations)),
+                ),
+                BlocBuilder<ThanksCubit, ThanksState>(
+                  builder: (context, thanks) => MenuRow(
+                    icon: Icons.mail_outline,
+                    title: l10n.thanksTitle,
+                    subtitle: l10n.thanksProfileHint,
+                    trailing: Row(
+                      mainAxisSize: MainAxisSize.min,
+                      spacing: AppSpacing.s,
+                      children: [
+                        if (thanks.unreadCount > 0)
+                          Badge(label: Text('${thanks.unreadCount}')),
+                        Icon(
+                          isRtl ? Icons.chevron_left : Icons.chevron_right,
+                          size: 20,
+                          color: scheme.onSurfaceVariant,
+                        ),
+                      ],
+                    ),
+                    onTap: () => unawaited(context.push(AppRoutes.thanks)),
+                  ),
                 ),
                 MenuRow(
                   icon: Icons.person_outline,

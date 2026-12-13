@@ -27,6 +27,12 @@ class NotificationsCubit extends Cubit<NotificationsState> {
   /// notifications list, they are kept here and shown above the loaded ones.
   final List<AppNotification> _local = [];
 
+  /// Signed out: forget everything kept for this person.
+  void reset() {
+    _local.clear();
+    emit(const NotificationsState());
+  }
+
   Future<void> load() async {
     if (state.status == NotificationsStatus.failure) {
       emit(const NotificationsState());

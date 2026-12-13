@@ -47,6 +47,12 @@ import '../../features/profile/data/repositories/profile_repository_impl.dart';
 import '../../features/profile/domain/repositories/profile_repository.dart';
 import '../../features/profile/domain/usecases/delete_account.dart';
 import '../../features/profile/domain/usecases/update_profile.dart';
+import '../../features/thanks/data/datasources/mock_thanks_datasource.dart';
+import '../../features/thanks/data/datasources/thanks_remote_datasource.dart';
+import '../../features/thanks/data/repositories/thanks_repository_impl.dart';
+import '../../features/thanks/domain/repositories/thanks_repository.dart';
+import '../../features/thanks/domain/usecases/thanks_usecases.dart';
+import '../../features/thanks/presentation/bloc/thanks/thanks_cubit.dart';
 import '../diagnostics/diagnostics_service.dart';
 import '../network/api_client.dart';
 import '../network/session_events.dart';
@@ -68,6 +74,7 @@ Future<void> initDependencies() async {
   _registerNotifications();
   _registerProfile();
   _registerAssistant();
+  _registerThanks();
 }
 
 void _registerCore() {
@@ -183,5 +190,21 @@ void _registerAssistant() {
         getCase: sl(),
         getDonations: sl(),
       ),
+    );
+}
+
+void _registerThanks() {
+  sl
+    // Later: replace the mock with the Dio implementation.
+    ..registerLazySingleton<ThanksRemoteDataSource>(MockThanksDataSource.new)
+    ..registerLazySingleton<ThanksRepository>(
+      () => ThanksRepositoryImpl(sl()),
+    )
+    ..registerLazySingleton(() => GetThankYouMessages(sl()))
+    ..registerLazySingleton(() => MarkThankYouRead(sl()))
+    // A single cubit for the app: the Profile row, the Home card and the
+    // inbox share it.
+    ..registerLazySingleton(
+      () => ThanksCubit(getMessages: sl(), markRead: sl()),
     );
 }

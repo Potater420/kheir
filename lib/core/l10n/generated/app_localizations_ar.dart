@@ -1540,4 +1540,46 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get guestSignUp => 'إنشاء حساب';
+
+  @override
+  String get thanksTitle => 'رسائل الشكر';
+
+  @override
+  String get thanksProfileHint => 'رسائل من اللي ساعدتهم';
+
+  @override
+  String get thanksEmptyTitle => 'لسه مفيش رسائل شكر';
+
+  @override
+  String get thanksEmptyMessage =>
+      'لما حد ساعدته يبعتلك شكر، رسالته هتظهر هنا.';
+
+  @override
+  String get thanksNotFound => 'الرسالة دي مش متاحة';
+
+  @override
+  String thanksHomeTitle(String name) {
+    return '$name بعتلك رسالة شكر';
+  }
+
+  @override
+  String get thanksRoleBeneficiary => 'صاحب الحالة';
+
+  @override
+  String get thanksRoleFamily => 'من الأسرة';
+
+  @override
+  String get thanksRoleCharity => 'فريق الجمعية';
+
+  @override
+  String get thanksAboutCase => 'عن الحالة';
+
+  @override
+  String get thanksViewCase => 'عرض الحالة';
+
+  @override
+  String get thanksViewDonation => 'عرض تبرعك';
+
+  @override
+  String get thanksFooter => 'شكرًا لأنك جزء من الحكاية.';
 }

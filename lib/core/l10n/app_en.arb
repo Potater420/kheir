@@ -797,7 +797,7 @@
     }
   },
   "caseStoryTitle": "In their own words",
-    "guestBrowse": "Browse without an account",
+  "guestBrowse": "Browse without an account",
   "guestGateTitle": "Sign in to continue",
   "guestGateMessage": "Create a free account or log in to donate. Browsing cases never needs an account.",
   "guestNotNow": "Not now",
@@ -819,5 +819,24 @@
   "onboardingCaption3": "Every donation.. a story that continues",
   "onboardingTitle3": "See the impact of every contribution",
   "onboardingBody3": "From your first donation until the support arrives, follow every step and see how you changed someone's life.",
-    "guestSignUp": "Sign up"
+  "guestSignUp": "Sign up",
+  "guestSignUp": "Sign up",
+  "thanksTitle": "Thank-you messages",
+  "thanksProfileHint": "Notes from the people you helped",
+  "thanksEmptyTitle": "No thank-you messages yet",
+  "thanksEmptyMessage": "When someone you helped says thank you, their message will appear here.",
+  "thanksNotFound": "This message is no longer available",
+  "thanksHomeTitle": "{name} sent you a thank-you",
+  "@thanksHomeTitle": {
+    "placeholders": {
+      "name": {"type": "String"}
+    }
+  },
+  "thanksRoleBeneficiary": "Beneficiary",
+  "thanksRoleFamily": "Family",
+  "thanksRoleCharity": "Charity team",
+  "thanksAboutCase": "About this case",
+  "thanksViewCase": "View the case",
+  "thanksViewDonation": "View your donation",
+  "thanksFooter": "Thank you for being part of the story."
 }
